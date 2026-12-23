@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BroadPhaseQuery | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BroadPhaseQuery | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.BroadPhaseQuery">
+
+
+
+  <h1 id="Jolt_Physics_BroadPhaseQuery" data-uid="Jolt.Physics.BroadPhaseQuery" class="text-break">
+    <span dir="auto">Class BroadPhaseQuery</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class BroadPhaseQuery : NativeHandle&lt;JPH_BroadPhaseQuery&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_BroadPhaseQuery.html">JPH_BroadPhaseQuery</a>&gt;</div>
+      <div><span class="xref">BroadPhaseQuery</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Jolt.Physics.BroadPhase.html">BroadPhase</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeNative">NativeHandle.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery__ctor_" data-uid="Jolt.Physics.BroadPhaseQuery.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.BroadPhaseQuery.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">BroadPhaseQuery(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadPhaseQuery(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CastAABox_" data-uid="Jolt.Physics.BroadPhaseQuery.CastAABox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CastAABox_Jolt_Physics_AABoxCast__Jolt_Physics_BroadPhaseLayerFilter_Jolt_Physics_ObjectLayerFilter_System_Span_Jolt_Physics_BroadPhaseCastResult__" data-uid="Jolt.Physics.BroadPhaseQuery.CastAABox(Jolt.Physics.AABoxCast@,Jolt.Physics.BroadPhaseLayerFilter,Jolt.Physics.ObjectLayerFilter,System.Span{Jolt.Physics.BroadPhaseCastResult})">
+    <span dir="auto">CastAABox(in AABoxCast, BroadPhaseLayerFilter, ObjectLayerFilter, Span&lt;BroadPhaseCastResult&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cast a box along a line and return every body whose bounds it hits (unsorted). Filters may be null. Returns the total number of hits (only capacity are written).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CastAABox(in AABoxCast boxCast, BroadPhaseLayerFilter bpf, ObjectLayerFilter olf, Span&lt;BroadPhaseCastResult&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>boxCast</code> <a class="xref" href="Jolt.Physics.AABoxCast.html">AABoxCast</a></dt>
+    <dd></dd>
+    <dt><code>bpf</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olf</code> <a class="xref" href="Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BroadPhaseCastResult.html">BroadPhaseCastResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CastRay_" data-uid="Jolt.Physics.BroadPhaseQuery.CastRay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CastRay_Jolt_Physics_RayCast__Jolt_Physics_BroadPhaseCastResult__" data-uid="Jolt.Physics.BroadPhaseQuery.CastRay(Jolt.Physics.RayCast@,Jolt.Physics.BroadPhaseCastResult@)">
+    <span dir="auto">CastRay(in RayCast, ref BroadPhaseCastResult)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cast a ray and add any hits to ioCollector</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CastRay(in RayCast ray, ref BroadPhaseCastResult outResult)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="Jolt.Physics.RayCast.html">RayCast</a></dt>
+    <dd></dd>
+    <dt><code>outResult</code> <a class="xref" href="Jolt.Physics.BroadPhaseCastResult.html">BroadPhaseCastResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideAABox_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideAABox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideAABox_Unity_Mathematics_Geometry_MinMaxAABB__System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideAABox(Unity.Mathematics.Geometry.MinMaxAABB@,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideAABox(in MinMaxAABB, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with inBox and any hits to ioCollector</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideAABox(in MinMaxAABB box, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>box</code> <span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideAABoxFiltered_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideAABoxFiltered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideAABoxFiltered_Unity_Mathematics_Geometry_MinMaxAABB__Jolt_Physics_BroadPhaseLayerFilter_Jolt_Physics_ObjectLayerFilter_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideAABoxFiltered(Unity.Mathematics.Geometry.MinMaxAABB@,Jolt.Physics.BroadPhaseLayerFilter,Jolt.Physics.ObjectLayerFilter,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideAABoxFiltered(in MinMaxAABB, BroadPhaseLayerFilter, ObjectLayerFilter, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with inBox, with filters (may be null). Returns the total number of hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideAABoxFiltered(in MinMaxAABB box, BroadPhaseLayerFilter bpf, ObjectLayerFilter olf, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>box</code> <span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+    <dt><code>bpf</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olf</code> <a class="xref" href="Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideOrientedBox_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideOrientedBox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideOrientedBox_Jolt_Physics_OrientedBox__System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideOrientedBox(Jolt.Physics.OrientedBox@,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideOrientedBox(in OrientedBox, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with an oriented box and any hits to ioCollector</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideOrientedBox(in OrientedBox box, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>box</code> <a class="xref" href="Jolt.Physics.OrientedBox.html">OrientedBox</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideOrientedBoxFiltered_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideOrientedBoxFiltered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideOrientedBoxFiltered_Jolt_Physics_OrientedBox__Jolt_Physics_BroadPhaseLayerFilter_Jolt_Physics_ObjectLayerFilter_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideOrientedBoxFiltered(Jolt.Physics.OrientedBox@,Jolt.Physics.BroadPhaseLayerFilter,Jolt.Physics.ObjectLayerFilter,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideOrientedBoxFiltered(in OrientedBox, BroadPhaseLayerFilter, ObjectLayerFilter, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with an oriented box, with filters (may be null). Returns the total number of hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideOrientedBoxFiltered(in OrientedBox box, BroadPhaseLayerFilter bpf, ObjectLayerFilter olf, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>box</code> <a class="xref" href="Jolt.Physics.OrientedBox.html">OrientedBox</a></dt>
+    <dd></dd>
+    <dt><code>bpf</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olf</code> <a class="xref" href="Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollidePoint_" data-uid="Jolt.Physics.BroadPhaseQuery.CollidePoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollidePoint_Unity_Mathematics_float3__System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollidePoint(Unity.Mathematics.float3@,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollidePoint(in float3, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with a point and any hits to ioCollector</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollidePoint(in float3 point, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollidePointFiltered_" data-uid="Jolt.Physics.BroadPhaseQuery.CollidePointFiltered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollidePointFiltered_Unity_Mathematics_float3__Jolt_Physics_BroadPhaseLayerFilter_Jolt_Physics_ObjectLayerFilter_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollidePointFiltered(Unity.Mathematics.float3@,Jolt.Physics.BroadPhaseLayerFilter,Jolt.Physics.ObjectLayerFilter,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollidePointFiltered(in float3, BroadPhaseLayerFilter, ObjectLayerFilter, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with a point, with filters (may be null). Returns the total number of hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollidePointFiltered(in float3 point, BroadPhaseLayerFilter bpf, ObjectLayerFilter olf, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>bpf</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olf</code> <a class="xref" href="Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideSphere_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideSphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideSphere_Unity_Mathematics_float3__System_Single_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideSphere(Unity.Mathematics.float3@,System.Single,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideSphere(in float3, float, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with a sphere and any hits to ioCollector</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideSphere(in float3 center, float radius, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_CollideSphereFiltered_" data-uid="Jolt.Physics.BroadPhaseQuery.CollideSphereFiltered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_CollideSphereFiltered_Unity_Mathematics_float3__System_Single_Jolt_Physics_BroadPhaseLayerFilter_Jolt_Physics_ObjectLayerFilter_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.BroadPhaseQuery.CollideSphereFiltered(Unity.Mathematics.float3@,System.Single,Jolt.Physics.BroadPhaseLayerFilter,Jolt.Physics.ObjectLayerFilter,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">CollideSphereFiltered(in float3, float, BroadPhaseLayerFilter, ObjectLayerFilter, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get bodies intersecting with a sphere, with filters (may be null). Returns the total number of hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollideSphereFiltered(in float3 center, float radius, BroadPhaseLayerFilter bpf, ObjectLayerFilter olf, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>bpf</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olf</code> <a class="xref" href="Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_BroadPhaseQuery_op_Implicit_" data-uid="Jolt.Physics.BroadPhaseQuery.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_BroadPhaseQuery_op_Implicit_Jolt_Physics_BroadPhaseQuery__Jolt_Physics_JPH_BroadPhaseQuery_" data-uid="Jolt.Physics.BroadPhaseQuery.op_Implicit(Jolt.Physics.BroadPhaseQuery)~Jolt.Physics.JPH_BroadPhaseQuery*">
+    <span dir="auto">implicit operator JPH_BroadPhaseQuery*(BroadPhaseQuery)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_BroadPhaseQuery*(BroadPhaseQuery c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.BroadPhaseQuery.html">BroadPhaseQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_BroadPhaseQuery.html">JPH_BroadPhaseQuery</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

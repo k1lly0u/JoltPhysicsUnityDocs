@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct JoltDebugRenderer.BodyDrawConfig | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct JoltDebugRenderer.BodyDrawConfig | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Serializable mirror of the generated  struct, so the inspector can edit each toggle in a foldout. The generated struct is a P/Invoke layout type and not [Serializable], so it is wrapped rather than embedded. The field order matches the generated struct to keep diffs against future Jolt updates obvious. Jolt&#39;s own BodyManager::DrawSettings defaults only turn on DrawShape, color shapes by motion type and color soft body constraints by constraint type.  also turns on wireframe.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig">
+
+
+
+  <h1 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig" class="text-break">
+    <span dir="auto">Struct JoltDebugRenderer.BodyDrawConfig</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Serializable mirror of the generated <a class="xref" href="native/Jolt.Physics.BodyDrawSettings.html">BodyDrawSettings</a> struct, so the inspector can
+edit each toggle in a foldout. The generated struct is a P/Invoke layout type and not
+<code>[Serializable]</code>, so it is wrapped rather than embedded.</p>
+<p>The field order matches the generated struct to keep diffs against future Jolt updates obvious.
+Jolt's own <code>BodyManager::DrawSettings</code> defaults only turn on <code>DrawShape</code>, color shapes by motion
+type and color soft body constraints by constraint type. <a class="xref" href="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.html#Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_Default">Default</a> also turns on wireframe.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Serializable]
+public struct JoltDebugRenderer.BodyDrawConfig</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawBoundingBox" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawBoundingBox">
+    <span dir="auto">drawBoundingBox</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the bounding box of each body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw a bounding box per body.&quot;)]
+public bool drawBoundingBox</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawCenterOfMassTransform" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawCenterOfMassTransform">
+    <span dir="auto">drawCenterOfMassTransform</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the center of mass transform of each body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the center of mass transform for each body.&quot;)]
+public bool drawCenterOfMassTransform</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawGetSupportFunction" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawGetSupportFunction">
+    <span dir="auto">drawGetSupportFunction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the GetSupport function Jolt uses for convex collision detection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the GetSupport() function used for convex collision detection.&quot;)]
+public bool drawGetSupportFunction</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawGetSupportingFace" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawGetSupportingFace">
+    <span dir="auto">drawGetSupportingFace</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the faces found colliding during collision detection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the faces that were found colliding during collision detection.&quot;)]
+public bool drawGetSupportingFace</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawMassAndInertia" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawMassAndInertia">
+    <span dir="auto">drawMassAndInertia</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the mass and inertia of each body as a box with the same inertia.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the mass and inertia of each body as the equivalent box.&quot;)]
+public bool drawMassAndInertia</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawShape" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawShape">
+    <span dir="auto">drawShape</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the shape of every body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the shapes of all bodies.&quot;)]
+public bool drawShape</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawShapeColor" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawShapeColor">
+    <span dir="auto">drawShapeColor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How shapes are colored, for example by motion type, sleep state or island.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Color scheme used for shapes, for example by motion type, sleep state or island.&quot;)]
+public BodyShapeColor drawShapeColor</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyShapeColor.html">BodyShapeColor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawShapeWireframe" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawShapeWireframe">
+    <span dir="auto">drawShapeWireframe</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws shapes as wireframes instead of solid triangles. Only used when <a class="xref" href="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.html#Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawShape">drawShape</a> is on.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;When Draw Shape is on, render shapes in wireframe instead of solid.&quot;)]
+public bool drawShapeWireframe</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSleepStats" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSleepStats">
+    <span dir="auto">drawSleepStats</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the stats the sleep test uses for each body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw sleeping-algorithm stats for each body.&quot;)]
+public bool drawSleepStats</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyBendConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyBendConstraints">
+    <span dir="auto">drawSoftBodyBendConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body bend constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body bend constraints.&quot;)]
+public bool drawSoftBodyBendConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyConstraintColor" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyConstraintColor">
+    <span dir="auto">drawSoftBodyConstraintColor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How soft body constraints are colored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Color scheme used for soft-body constraints.&quot;)]
+public SoftBodyConstraintColor drawSoftBodyConstraintColor</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SoftBodyConstraintColor.html">SoftBodyConstraintColor</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyEdgeConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyEdgeConstraints">
+    <span dir="auto">drawSoftBodyEdgeConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body edge constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body edge constraints.&quot;)]
+public bool drawSoftBodyEdgeConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyLRAConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyLRAConstraints">
+    <span dir="auto">drawSoftBodyLRAConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body long range attachment constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body Long-Range Attachment constraints.&quot;)]
+public bool drawSoftBodyLRAConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyPredictedBounds" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyPredictedBounds">
+    <span dir="auto">drawSoftBodyPredictedBounds</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the predicted bounds of each soft body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the predicted bounds of each soft body.&quot;)]
+public bool drawSoftBodyPredictedBounds</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyRodBendTwistConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyRodBendTwistConstraints">
+    <span dir="auto">drawSoftBodyRodBendTwistConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body rod bend and twist constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw rod bend-twist constraints for soft bodies.&quot;)]
+public bool drawSoftBodyRodBendTwistConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyRods" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyRods">
+    <span dir="auto">drawSoftBodyRods</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body rods.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body rods.&quot;)]
+public bool drawSoftBodyRods</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyRodStates" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyRodStates">
+    <span dir="auto">drawSoftBodyRodStates</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the state of each soft body rod, its orientation and angular velocity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the rod states of soft bodies, their orientation and angular velocity.&quot;)]
+public bool drawSoftBodyRodStates</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodySkinConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodySkinConstraints">
+    <span dir="auto">drawSoftBodySkinConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body skin constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body skin constraints.&quot;)]
+public bool drawSoftBodySkinConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyVertexVelocities" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyVertexVelocities">
+    <span dir="auto">drawSoftBodyVertexVelocities</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the velocity of each soft body vertex.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the velocity vector of each soft-body vertex.&quot;)]
+public bool drawSoftBodyVertexVelocities</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyVertices" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyVertices">
+    <span dir="auto">drawSoftBodyVertices</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the vertices of soft bodies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the vertices of soft bodies.&quot;)]
+public bool drawSoftBodyVertices</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSoftBodyVolumeConstraints" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSoftBodyVolumeConstraints">
+    <span dir="auto">drawSoftBodyVolumeConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws soft body volume constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw soft-body volume constraints.&quot;)]
+public bool drawSoftBodyVolumeConstraints</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawSupportDirection" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawSupportDirection">
+    <span dir="auto">drawSupportDirection</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>With <a class="xref" href="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.html#Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawGetSupportFunction">drawGetSupportFunction</a> on, also draws the input direction that maps to each support point.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;When drawing the support function, also draw the input direction that mapped to each support point.&quot;)]
+public bool drawSupportDirection</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawVelocity" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawVelocity">
+    <span dir="auto">drawVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the linear and angular velocity of each body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the linear/angular velocity vector for each body.&quot;)]
+public bool drawVelocity</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_drawWorldTransform" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.drawWorldTransform">
+    <span dir="auto">drawWorldTransform</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the world transform of each body, which can differ from the center of mass.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Draw the world transform of each body, which can differ from the center of mass.&quot;)]
+public bool drawWorldTransform</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_Default_" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.Default*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_Default" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.Default">
+    <span dir="auto">Default</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Defaults for a Unity overlay. Shapes are drawn as wireframes so the overlay doesn't paint
+solid triangles over the scene meshes, colored by motion type, and soft body constraints are
+colored by constraint type. Jolt's stock <code>BodyManager::DrawSettings</code> defaults assume a
+separate debug render target. Turn <code>drawShapeWireframe</code> off for filled shapes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltDebugRenderer.BodyDrawConfig Default { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltDebugRenderer.html">JoltDebugRenderer</a>.<a class="xref" href="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.html">BodyDrawConfig</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_ToSettings_" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.ToSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltDebugRenderer_BodyDrawConfig_ToSettings" data-uid="Jolt.Physics.JoltDebugRenderer.BodyDrawConfig.ToSettings">
+    <span dir="auto">ToSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies this config's fields into a fresh <a class="xref" href="native/Jolt.Physics.BodyDrawSettings.html">BodyDrawSettings</a> for the native call.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyDrawSettings ToSettings()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyDrawSettings.html">BodyDrawSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

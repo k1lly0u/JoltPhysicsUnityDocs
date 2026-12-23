@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Soft bodies | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Soft bodies | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-soft-bodies">
+<h1 id="soft-bodies">Soft bodies</h1>
+
+<p><a class="xref" href="../api/Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a> simulates a triangle mesh as particles held together by constraints. It covers
+cloth, flags, curtains, soft volumes like jelly and pressure balloons. It replaces Unity's Cloth component.</p>
+<h2 id="creating-one">Creating one</h2>
+<p>Jolt &gt; Soft Body Primitives creates a plane, box, sphere, cylinder, torus, a cloth pinned at two corners or a pressure
+balloon. To use your own mesh, add a <a class="xref" href="../api/Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a> to a GameObject with a MeshFilter and a
+MeshRenderer. The mesh must have Read/Write enabled. Scripts can build meshes with
+<a class="xref" href="../api/Jolt.Physics.SoftBodyMeshBuilder.html">SoftBodyMeshBuilder</a>.</p>
+<p>Unity meshes split vertices along UV seams and hard edges. Weld Vertices merges vertices that share a position into one
+particle, so the mesh does not fall apart at its seams and a closed mesh keeps its pressure. Leave it on unless the mesh
+has no seams.</p>
+<h2 id="constraints">Constraints</h2>
+<p>The constraints are made from the mesh faces when the body is created.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edge Compliance</td>
+<td>Resistance to stretching. 0 cannot stretch. Try 1e-4 for stretchy cloth.</td>
+</tr>
+<tr>
+<td>Shear Compliance</td>
+<td>Resistance to shearing, across the diagonals of quads</td>
+</tr>
+<tr>
+<td>Bend Type, Bend Compliance</td>
+<td>Resistance to folding. Dihedral is the most accurate for cloth, Distance is cheaper.</td>
+</tr>
+<tr>
+<td>Long Range Attachment</td>
+<td>Keeps every free particle within its rest distance of the nearest pinned particle, so hanging cloth does not stretch</td>
+</tr>
+<tr>
+<td>Volume Constraints</td>
+<td>Keeps a closed mesh from collapsing without using pressure</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>Turns a closed mesh into a balloon. Try 1000 to 5000 for a 1 m sphere.</td>
+</tr>
+<tr>
+<td>Iterations</td>
+<td>More iterations make the body stiffer and cost more CPU</td>
+</tr>
+</tbody>
+</table>
+<p>Compliance is the inverse of stiffness, so a smaller value is stiffer. A cloth pinned on all sides needs edge and shear
+compliance above 0, for example 1e-4, or it cannot sag and throws back what lands on it.</p>
+<h2 id="pinning">Pinning</h2>
+<p>Pinned particles do not move. Pin Mode picks them by vertex color alpha, by boxes in local or world space, or by a
+list of vertex indices. <code>PinVertex(index)</code> pins one at runtime.</p>
+<p>With a Pin Anchor the pinned particles follow that Transform every step, like a flag on a moving pole.</p>
+<h2 id="skinned-cloth">Skinned cloth</h2>
+<p>Set Skin Source to an animated SkinnedMeshRenderer and the cloth follows its skinned pose. Each particle stays within
+Skin Max Distance of its skinned position. Paint the vertex color alpha to let some parts hang free, and use the back
+stop to keep the cloth from sinking into the body. Put the soft body on its own GameObject, not on the skinned one.</p>
+<h2 id="collision">Collision</h2>
+<p>Soft bodies collide with rigid bodies only. Jolt 5.7 has no soft body against soft body collision, so two soft bodies
+pass through each other. Vertex Radius is the collision radius of each particle.</p>
+<p>The mass scales decide who pushes whom. With Other Body Inverse Mass Scale at 0 the soft body cannot push rigid bodies,
+and with Soft Body Inverse Mass Scale at 0 the particles act infinitely heavy. Contacts As Sensor reports contacts
+without resolving them, like a trigger.</p>
+<p>With Report Contacts on, contacts with rigid bodies are sent as the usual <code>OnJolt...</code> <a href="events.html">collision messages</a>
+and as the <code>ContactsUpdated</code>, <code>BodyContactEnter</code> and <code>BodyContactExit</code> events on the main thread. <code>Contacts</code> lists the
+particle contacts of the last step. <code>ContactValidate</code> runs on a worker thread and can ignore a body.</p>
+<h2 id="rendering-and-reading-particles">Rendering and reading particles</h2>
+<p>In the default render mode the simulated positions are written to a copy of the mesh on the MeshFilter every step,
+with normals and bounds recalculated. <code>GetVertexWorldPosition</code>, <code>GetVertexVelocity</code> and <code>SetVertexVelocity</code> read and
+change particles, and <code>GetParticleIndex</code> maps a render vertex to its particle.</p>
+<p>With Update Position on, the GameObject moves with the center of the particles. Turn it off for a soft body that hangs
+from a fixed point.</p>
+<h2 id="examples">Examples</h2>
+<p>The SoftBodies group has Cloth, LRA, PressureBalloons, SkinnedCloth, SoftBodyContacts, SoftBodyProperties,
+SoftVsShapes, UpdatePositionAndForce and a stress scene. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

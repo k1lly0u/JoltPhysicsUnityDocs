@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ConstraintMotorSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ConstraintMotorSettings | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Inspector friendly copy of Jolt&#39;s MotorSettings. It holds the force and torque the motor may use, and the spring that drives it to a position target.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.ConstraintMotorSettings">
+
+
+
+  <h1 id="Jolt_Physics_ConstraintMotorSettings" data-uid="Jolt.Physics.ConstraintMotorSettings" class="text-break">
+    <span dir="auto">Class ConstraintMotorSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Inspector friendly copy of Jolt's MotorSettings. It holds the force and torque the motor may use, and the
+spring that drives it to a position target.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/constraints.html">Constraints</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Serializable]
+public class ConstraintMotorSettings</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ConstraintMotorSettings</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings__ctor_" data-uid="Jolt.Physics.ConstraintMotorSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings__ctor" data-uid="Jolt.Physics.ConstraintMotorSettings.#ctor">
+    <span dir="auto">ConstraintMotorSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates motor settings with unlimited force and torque and the default spring.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConstraintMotorSettings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings__ctor_" data-uid="Jolt.Physics.ConstraintMotorSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings__ctor_System_Single_System_Single_Jolt_Physics_ConstraintSpringSettings_" data-uid="Jolt.Physics.ConstraintMotorSettings.#ctor(System.Single,System.Single,Jolt.Physics.ConstraintSpringSettings)">
+    <span dir="auto">ConstraintMotorSettings(float, float, ConstraintSpringSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates motor settings with symmetric force and torque limits. Negative limits are treated as their
+absolute value.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConstraintMotorSettings(float maxForce, float maxTorque, ConstraintSpringSettings spring = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxForce</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Force limit in newtons, applied from -maxForce to maxForce.</p>
+</dd>
+    <dt><code>maxTorque</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Torque limit in newton metres, applied from -maxTorque to maxTorque.</p>
+</dd>
+    <dt><code>spring</code> <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html">ConstraintSpringSettings</a></dt>
+    <dd><p>Spring for position targets. Null keeps the default spring.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_maxForceLimit" data-uid="Jolt.Physics.ConstraintMotorSettings.maxForceLimit">
+    <span dir="auto">maxForceLimit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The highest force a linear motor may apply, in newtons. Angular motors ignore it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Maximum force to apply in case of a linear constraint (N). Not used when motor is an angular motor.&quot;)]
+public float maxForceLimit</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_maxTorqueLimit" data-uid="Jolt.Physics.ConstraintMotorSettings.maxTorqueLimit">
+    <span dir="auto">maxTorqueLimit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The highest torque an angular motor may apply, in newton metres. Linear motors ignore it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Maximum torque to apply in case of a angular constraint (N m). Not used when motor is a linear motor.&quot;)]
+public float maxTorqueLimit</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_minForceLimit" data-uid="Jolt.Physics.ConstraintMotorSettings.minForceLimit">
+    <span dir="auto">minForceLimit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The lowest force a linear motor may apply, in newtons. Usually the negative of
+<a class="xref" href="Jolt.Physics.ConstraintMotorSettings.html#Jolt_Physics_ConstraintMotorSettings_maxForceLimit">maxForceLimit</a>, unless the motor should push but not pull. Angular motors ignore it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Minimum force to apply in case of a linear constraint (N). Usually this is -mMaxForceLimit unless you want a motor that can e.g. push but not pull. Not used when motor is an angular motor.&quot;)]
+public float minForceLimit</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_minTorqueLimit" data-uid="Jolt.Physics.ConstraintMotorSettings.minTorqueLimit">
+    <span dir="auto">minTorqueLimit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The lowest torque an angular motor may apply, in newton metres. Usually the negative of
+<a class="xref" href="Jolt.Physics.ConstraintMotorSettings.html#Jolt_Physics_ConstraintMotorSettings_maxTorqueLimit">maxTorqueLimit</a>, unless the motor should push but not pull. Linear motors ignore it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Minimum torque to apply in case of a angular constraint (N m). Usually this is -mMaxTorqueLimit unless you want a motor that can e.g. push but not pull. Not used when motor is a linear motor.&quot;)]
+public float minTorqueLimit</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_springSettings" data-uid="Jolt.Physics.ConstraintMotorSettings.springSettings">
+    <span dir="auto">springSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The spring that pulls the motor toward its position target. Velocity motors do not use it.
+Defaults to 2 Hz with a damping ratio of 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Settings for the spring that is used to drive to the position target (not used when motor is a velocity motor).&quot;)]
+public ConstraintSpringSettings springSettings</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html">ConstraintSpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings_ApplyTo_" data-uid="Jolt.Physics.ConstraintMotorSettings.ApplyTo*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_ApplyTo_Jolt_Physics_MotorSettings__" data-uid="Jolt.Physics.ConstraintMotorSettings.ApplyTo(Jolt.Physics.MotorSettings*)">
+    <span dir="auto">ApplyTo(MotorSettings*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes these settings into a native Jolt motor settings struct. A maximum below its minimum is raised to
+the minimum, and a missing spring is written as a default one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyTo(MotorSettings* motorSettings)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>motorSettings</code> <a class="xref" href="native/Jolt.Physics.MotorSettings.html">MotorSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings_SetForceLimit_" data-uid="Jolt.Physics.ConstraintMotorSettings.SetForceLimit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_SetForceLimit_System_Single_" data-uid="Jolt.Physics.ConstraintMotorSettings.SetForceLimit(System.Single)">
+    <span dir="auto">SetForceLimit(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets a symmetric force limit from -limit to limit, in N.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetForceLimit(float limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings_SetTorqueLimit_" data-uid="Jolt.Physics.ConstraintMotorSettings.SetTorqueLimit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_SetTorqueLimit_System_Single_" data-uid="Jolt.Physics.ConstraintMotorSettings.SetTorqueLimit(System.Single)">
+    <span dir="auto">SetTorqueLimit(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets a symmetric torque limit from -limit to limit, in N m.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetTorqueLimit(float limit)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>limit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintMotorSettings_ToNative_" data-uid="Jolt.Physics.ConstraintMotorSettings.ToNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintMotorSettings_ToNative" data-uid="Jolt.Physics.ConstraintMotorSettings.ToNative">
+    <span dir="auto">ToNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The settings as Jolt's POD, for the runtime setters on the native constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorSettings ToNative()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.MotorSettings.html">MotorSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

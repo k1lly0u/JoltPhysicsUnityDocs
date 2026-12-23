@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct TraceResult | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct TraceResult | Jolt Physics for Unity ">
+      
+      <meta name="description" content="The result of a  query, returned by  and filled by . Check  before reading the hit fields. The  queries return , the RaycastHit style counterpart.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.TraceResult">
+
+
+
+  <h1 id="Jolt_Physics_TraceResult" data-uid="Jolt.Physics.TraceResult" class="text-break">
+    <span dir="auto">Struct TraceResult</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>The result of a <a class="xref" href="Jolt.Physics.PhysicsTrace.html">PhysicsTrace</a> query, returned by <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_Run">Run()</a> and filled
+by <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_RunAll_System_Span_Jolt_Physics_TraceResult__">RunAll(Span&lt;TraceResult&gt;)</a>. Check <a class="xref" href="Jolt.Physics.TraceResult.html#Jolt_Physics_TraceResult_Hit">Hit</a> before reading the hit fields. The
+<a class="xref" href="Jolt.Physics.JoltPhysics.html">JoltPhysics</a> queries return <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>, the RaycastHit style counterpart.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/queries-and-layers.html">Queries and layers</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public struct TraceResult</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Body" data-uid="Jolt.Physics.TraceResult.Body">
+    <span dir="auto">Body</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The physics body that was hit. Null for an implicit static collider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsBody Body</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_BodyID" data-uid="Jolt.Physics.TraceResult.BodyID">
+    <span dir="auto">BodyID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Jolt id of the body that was hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID BodyID</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Collider" data-uid="Jolt.Physics.TraceResult.Collider">
+    <span dir="auto">Collider</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Never set. Jolt hits are <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>s, so use <a class="xref" href="Jolt.Physics.TraceResult.html#Jolt_Physics_TraceResult_Shape">Shape</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Obsolete(&quot;Never set. Use TraceResult.Shape (the PhysicsShape that was hit).&quot;)]
+public Collider Collider</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/collider">Collider</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Direction" data-uid="Jolt.Physics.TraceResult.Direction">
+    <span dir="auto">Direction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The direction of the trace ray.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 Direction</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_EndPosition" data-uid="Jolt.Physics.TraceResult.EndPosition">
+    <span dir="auto">EndPosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The end or hit position of the trace.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 EndPosition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Fraction" data-uid="Jolt.Physics.TraceResult.Fraction">
+    <span dir="auto">Fraction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Where the trace hit between the start and the original end positions, as a fraction from 0 to 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Fraction</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_GameObject" data-uid="Jolt.Physics.TraceResult.GameObject">
+    <span dir="auto">GameObject</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The GameObject that was hit. This is the body's, or the collider's for an implicit static collider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public GameObject GameObject</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Hit" data-uid="Jolt.Physics.TraceResult.Hit">
+    <span dir="auto">Hit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the trace hit something.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Hit</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_HitPosition" data-uid="Jolt.Physics.TraceResult.HitPosition">
+    <span dir="auto">HitPosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The hit position of the trace.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 HitPosition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Material" data-uid="Jolt.Physics.TraceResult.Material">
+    <span dir="auto">Material</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native Jolt material of the hit surface, or null when it has none.
+<a class="xref" href="Jolt.Physics.PhysicsMaterialRegistry.html#Jolt_Physics_PhysicsMaterialRegistry_FindAsset_Jolt_Physics_PhysicsMaterial_">FindAsset(PhysicsMaterial)</a> maps it back to its <a class="xref" href="Jolt.Physics.PhysicsMaterialAsset.html">PhysicsMaterialAsset</a>.
+With both <code>using UnityEngine</code> and <code>using Jolt.Physics</code>, plain <code>PhysicsMaterial</code> is ambiguous
+with Unity's type, so write <code>Jolt.Physics.PhysicsMaterial</code> or <code>var</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsMaterial Material</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Normal" data-uid="Jolt.Physics.TraceResult.Normal">
+    <span dir="auto">Normal</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The surface normal at the hit, as a direction vector.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 Normal</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_PenetrationDepth" data-uid="Jolt.Physics.TraceResult.PenetrationDepth">
+    <span dir="auto">PenetrationDepth</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How deep the trace shape penetrates the hit shape, for overlaps and for casts that started overlapping.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float PenetrationDepth</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Shape" data-uid="Jolt.Physics.TraceResult.Shape">
+    <span dir="auto">Shape</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The physics shape that was hit, if any. For compounds this is the child shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsShape Shape</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_StartedSolid" data-uid="Jolt.Physics.TraceResult.StartedSolid">
+    <span dir="auto">StartedSolid</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the trace started inside a solid.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool StartedSolid</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_StartPosition" data-uid="Jolt.Physics.TraceResult.StartPosition">
+    <span dir="auto">StartPosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The start position of the trace.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 StartPosition</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_SubShapeID" data-uid="Jolt.Physics.TraceResult.SubShapeID">
+    <span dir="auto">SubShapeID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Jolt sub-shape id of the hit, relative to the body's root shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SubShapeID SubShapeID</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_TraceResult_Triangle" data-uid="Jolt.Physics.TraceResult.Triangle">
+    <span dir="auto">Triangle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The triangle index that was hit, when the trace hit a mesh <a class="xref" href="Jolt.Physics.PhysicsShape.html">physics shape</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Triangle</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_TraceResult_Distance_" data-uid="Jolt.Physics.TraceResult.Distance*" data-overload></a>
+
+  <h3 id="Jolt_Physics_TraceResult_Distance" data-uid="Jolt.Physics.TraceResult.Distance">
+    <span dir="auto">Distance</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The distance between start and end positions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly float Distance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_TraceResult_Transform_" data-uid="Jolt.Physics.TraceResult.Transform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_TraceResult_Transform" data-uid="Jolt.Physics.TraceResult.Transform">
+    <span dir="auto">Transform</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The body's Transform, or the hit shape's when there is no body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly Transform Transform { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform">Transform</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

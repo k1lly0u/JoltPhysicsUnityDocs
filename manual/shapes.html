@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Shapes | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Shapes | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-shapes">
+<h1 id="shapes">Shapes</h1>
+
+<p>Shapes are the collision volumes, the counterpart of Unity's colliders. Each shape is a component. A
+<a href="bodies.html">body</a> gathers the shapes on its GameObject and children, and a shape with no body becomes a static collider
+by itself.</p>
+<p>The size fields of a shape are in its local space, and the Transform scale is applied on top, as with Unity colliders.
+The scene view draws each shape as the runtime builds it, with rotation and scale included.</p>
+<h2 id="convex-shapes">Convex shapes</h2>
+<p>Convex shapes are the fastest to collide and the only ones a dynamic body should normally use. Each has one
+<a href="materials.html">material</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Unity counterpart</th>
+<th>Size fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.BoxPhysicsShape.html">BoxPhysicsShape</a></td>
+<td>BoxCollider</td>
+<td>Half Extent, Convex Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.SpherePhysicsShape.html">SpherePhysicsShape</a></td>
+<td>SphereCollider</td>
+<td>Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.CapsulePhysicsShape.html">CapsulePhysicsShape</a></td>
+<td>CapsuleCollider</td>
+<td>Half Height Of Cylinder, Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.CylinderPhysicsShape.html">CylinderPhysicsShape</a></td>
+<td>none</td>
+<td>Half Height, Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.TaperedCapsulePhysicsShape.html">TaperedCapsulePhysicsShape</a></td>
+<td>none</td>
+<td>Half Height, Top Radius, Bottom Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.TaperedCylinderPhysicsShape.html">TaperedCylinderPhysicsShape</a></td>
+<td>none</td>
+<td>Half Height, Top Radius, Bottom Radius</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.TrianglePhysicsShape.html">TrianglePhysicsShape</a></td>
+<td>none</td>
+<td>Three vertices</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.ConvexHullPhysicsShape.html">ConvexHullPhysicsShape</a></td>
+<td>MeshCollider with Convex on</td>
+<td>Source Mesh</td>
+</tr>
+</tbody>
+</table>
+<p>Jolt sizes are half sizes. A box with a Half Extent of (0.5, 0.5, 0.5) is a 1 m cube. Capsules and cylinders stand
+along local Y.</p>
+<p>The convex radius rounds the edges of boxes, cylinders, triangles and convex hulls. It keeps collisions fast and
+stable, and the default of 0.05 m is Jolt's own. The shape keeps its outer size, so the radius only rounds the corners.</p>
+<p>Spheres and capsules need a uniform scale. With a non uniform scale Jolt makes the scale valid by averaging the axes
+and logs one warning. Unity would take the largest axis instead.</p>
+<h2 id="mesh-height-field-and-plane">Mesh, height field and plane</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Unity counterpart</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.MeshPhysicsShape.html">MeshPhysicsShape</a></td>
+<td>MeshCollider with Convex off</td>
+<td>Triangle mesh from Source Mesh, with a material per submesh</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.HeightFieldPhysicsShape.html">HeightFieldPhysicsShape</a></td>
+<td>TerrainCollider</td>
+<td>Built from a TerrainData. It has no material slot.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PlanePhysicsShape.html">PlanePhysicsShape</a></td>
+<td>none</td>
+<td>An infinite plane given by Normal and Distance</td>
+</tr>
+</tbody>
+</table>
+<p>The source mesh must have Read/Write enabled in its import settings. Mesh shapes have no volume, so a dynamic body with
+only a mesh shape needs its mass set by hand. Jolt does not collide two mesh shapes with each other, so for a moving
+body that must tumble use a convex hull, as Unity requires.</p>
+<p>A height field that you change at runtime can reserve a height range with Reserve Height Range, Min Height and Max
+Height, so the new heights fit without a rebuild.</p>
+<h2 id="compound-shapes">Compound shapes</h2>
+<p>A compound puts several shapes into one. A <a class="xref" href="../api/Jolt.Physics.RigidPhysicsBody.html">RigidPhysicsBody</a> with several shapes already builds a
+compound for you. Add a compound component yourself when you want to choose its type or nest it.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.StaticCompoundPhysicsShape.html">StaticCompoundPhysicsShape</a></td>
+<td>The parts never change. Faster to query.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.MutableCompoundPhysicsShape.html">MutableCompoundPhysicsShape</a></td>
+<td>Parts are added, removed or moved at runtime through Jolt's MutableCompoundShape. Slightly slower to query.</td>
+</tr>
+</tbody>
+</table>
+<p>A compound takes every shape on its own GameObject and the first shape found down each child branch. The walk stops
+at a shape, so a nested compound counts as one part. Each part is placed by its Transform relative to the compound,
+and a non uniform scale on a part is wrapped in a scaled shape. A compound bakes the placement of its parts when it is
+built. Call <code>RebuildShape()</code> on the body after moving a part by hand.</p>
+<h2 id="decorators">Decorators</h2>
+<p>A decorator wraps one inner shape and changes it. Put the inner shape on a child GameObject, so a parent compound sees
+the decorator as one part.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.RotatedTranslatedPhysicsShape.html">RotatedTranslatedPhysicsShape</a></td>
+<td>Offsets and rotates the inner shape. This is how Unity's Collider.center is converted.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.ScaledPhysicsShape.html">ScaledPhysicsShape</a></td>
+<td>Scales the inner shape</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.OffsetCenterOfMassPhysicsShape.html">OffsetCenterOfMassPhysicsShape</a></td>
+<td>Moves the center of mass without moving the shape, for example to make a car harder to tip over</td>
+</tr>
+</tbody>
+</table>
+<p><a class="xref" href="../api/Jolt.Physics.EmptyPhysicsShape.html">EmptyPhysicsShape</a> has no geometry. Use it as a part of a compound that adds to the mass and center
+of mass without colliding, or to give a body a mass distribution with no contact surface.</p>
+<h2 id="from-scripts">From scripts</h2>
+<p><code>attachedBody</code> is the body a shape belongs to, like <code>Collider.attachedRigidbody</code>. <code>Material</code> is the shape's
+<a href="materials.html">material</a>, like <code>Collider.sharedMaterial</code>. <code>PhysicsShape.FromShapeHandle</code> turns a native shape back into
+its component. The size properties are read only from scripts. To resize a shape at runtime, change its Transform
+scale, which rebuilds it before the next physics step.</p>
+<h2 id="examples">Examples</h2>
+<p>The Shapes group has one scene per topic. ConvexPrimitives, ConvexHull, MeshShape, HeightField and PlaneShape show the
+shape types. StaticCompound, MutableCompound and Decorators show how shapes combine. ScaledShapes and
+DynamicScaledShape show scaling. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

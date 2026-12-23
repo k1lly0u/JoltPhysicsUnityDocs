@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PhysicsHair | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PhysicsHair | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Simulated hair strands using Jolt Hair, which models them as Cosserat rods. The strands are built from a grid patch, a mesh&#39;s vertices or hand-authored guide curves, in the local space of this GameObject. Their roots are fixed to , which is this Transform by default. When that object has a  the roots follow the simulated body, otherwise its Transform.  The hair steps once per physics step, after the rigid bodies, on Jolt&#39;s CPU compute backend, so it needs no GPU and runs on every platform. It uses the physics system&#39;s gravity and collides with the convex hull shapes of rigid bodies whose object layer collides with . Jolt 5.7 hair ignores every other shape type. The strands are drawn as a line mesh. Read them with  to render them yourself.  Jolt marks Hair as work in progress. It has no level of detail and no wind, and collides with convex hulls only.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.PhysicsHair">
+
+
+
+  <h1 id="Jolt_Physics_PhysicsHair" data-uid="Jolt.Physics.PhysicsHair" class="text-break">
+    <span dir="auto">Class PhysicsHair</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Simulated hair strands using Jolt Hair, which models them as Cosserat rods. The strands are built from a grid
+patch, a mesh's vertices or hand-authored guide curves, in the local space of this GameObject. Their roots are
+fixed to <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_AttachTo">AttachTo</a>, which is this Transform by default. When that object has a
+<a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a> the roots follow the simulated body, otherwise its Transform.</p>
+<p>
+The hair steps once per physics step, after the rigid bodies, on Jolt's CPU compute backend, so it needs no GPU
+and runs on every platform. It uses the physics system's gravity and collides with the convex hull shapes of
+rigid bodies whose object layer collides with <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_EffectiveObjectLayer">EffectiveObjectLayer</a>. Jolt 5.7 hair ignores every
+other shape type. The strands are drawn as a line mesh. Read them with <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_GetPositions_UnityEngine_Vector3___System_Boolean_">GetPositions(Vector3[], bool)</a> to render them
+yourself.
+</p>
+<p>Jolt marks Hair as work in progress. It has no level of detail and no wind, and collides with convex hulls only.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/hair.html">Hair</a> in the manual.
+Its Inspector settings are listed on its <a href="../components/PhysicsHair.html">Component reference page</a>.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[AddComponentMenu(&quot;Jolt/Hair/Physics Hair&quot;)]
+[JoltDocs(&quot;class_hair.html&quot;)]
+[JoltSource(&quot;Physics/Hair/Hair.h&quot;)]
+[JoltWraps(new string[] { &quot;Hair&quot;, &quot;HairSettings&quot; })]
+[HelpURL(&quot;https://k1lly0u.github.io/JoltPhysicsUnityDocs/components/PhysicsHair.html&quot;)]
+public class PhysicsHair : MonoBehaviour</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object">Object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component">Component</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour">Behaviour</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour">MonoBehaviour</a></div>
+      <div><span class="xref">PhysicsHair</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/isinvoking">MonoBehaviour.IsInvoking()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/cancelinvoke">MonoBehaviour.CancelInvoke()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.Invoke(string, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.InvokeRepeating(string, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.CancelInvoke(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.IsInvoking(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine_Auto(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StopCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopcoroutine">MonoBehaviour.StopCoroutine(Coroutine)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StopCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopallcoroutines">MonoBehaviour.StopAllCoroutines()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">MonoBehaviour.print(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/destroycancellationtoken">MonoBehaviour.destroyCancellationToken</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/useguilayout">MonoBehaviour.useGUILayout</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didstart">MonoBehaviour.didStart</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didawake">MonoBehaviour.didAwake</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/runineditmode">MonoBehaviour.runInEditMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/enabled">Behaviour.enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/isactiveandenabled">Behaviour.isActiveAndEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponent">Component.GetComponent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.TryGetComponent(Type, out Component)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/trygetcomponent">Component.TryGetComponent&lt;T&gt;(out T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.GetComponent(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinchildren">Component.GetComponentsInChildren&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponentsInChildren&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentinparent">Component.GetComponentInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinparent">Component.GetComponentsInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type, List&lt;Component&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponents&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponents">Component.GetComponents&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentindex">Component.GetComponentIndex()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.CompareTag(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/comparetag">Component.CompareTag(TagHandle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transform">Component.transform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transformhandle">Component.transformHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/gameobject">Component.gameObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/tag">Component.tag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getentityid">Object.GetEntityId()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getinstanceid">Object.GetInstanceID()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/gethashcode">Object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Scene)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate(Object, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate&lt;T&gt;(T, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.Destroy(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Destroy(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.DestroyImmediate(Object, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyImmediate(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/dontdestroyonload">Object.DontDestroyOnLoad(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.DestroyObject(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyObject(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindSceneObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeIncludingAssets(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsoftype">Object.FindObjectsOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectsOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectoftype">Object.FindObjectOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeAll(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/tostring">Object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/name">Object.name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/hideflags">Object.hideFlags</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsHair_AttachTo_" data-uid="Jolt.Physics.PhysicsHair.AttachTo*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_AttachTo" data-uid="Jolt.Physics.PhysicsHair.AttachTo">
+    <span dir="auto">AttachTo</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The object the roots follow, or this Transform when none is set. Takes effect on <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_Rebuild">Rebuild()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Transform AttachTo { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform">Transform</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_EffectiveObjectLayer_" data-uid="Jolt.Physics.PhysicsHair.EffectiveObjectLayer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_EffectiveObjectLayer" data-uid="Jolt.Physics.PhysicsHair.EffectiveObjectLayer">
+    <span dir="auto">EffectiveObjectLayer</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The object layer the hair uses to find the bodies it collides with.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint EffectiveObjectLayer { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_IsSimulating_" data-uid="Jolt.Physics.PhysicsHair.IsSimulating*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_IsSimulating" data-uid="Jolt.Physics.PhysicsHair.IsSimulating">
+    <span dir="auto">IsSimulating</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the native hair exists in the running world.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSimulating { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_Material_" data-uid="Jolt.Physics.PhysicsHair.Material*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_Material" data-uid="Jolt.Physics.PhysicsHair.Material">
+    <span dir="auto">Material</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The simulation material. Call <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_ApplyMaterial">ApplyMaterial()</a> after changing it at runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsHairMaterial Material { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsHairMaterial.html">PhysicsHairMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_NativeHair_" data-uid="Jolt.Physics.PhysicsHair.NativeHair*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_NativeHair" data-uid="Jolt.Physics.PhysicsHair.NativeHair">
+    <span dir="auto">NativeHair</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native hair instance, or null until built. Do not dispose it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Hair NativeHair { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.Hair.html">Hair</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_NativeSettings_" data-uid="Jolt.Physics.PhysicsHair.NativeSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_NativeSettings" data-uid="Jolt.Physics.PhysicsHair.NativeSettings">
+    <span dir="auto">NativeSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native settings, or null until built. The native hair shares them, so do not dispose them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HairSettings NativeSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.HairSettings.html">HairSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_SimulatedStrandCount_" data-uid="Jolt.Physics.PhysicsHair.SimulatedStrandCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_SimulatedStrandCount" data-uid="Jolt.Physics.PhysicsHair.SimulatedStrandCount">
+    <span dir="auto">SimulatedStrandCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of strands that are simulated. The others follow the closest simulated strand.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int SimulatedStrandCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_StrandCount_" data-uid="Jolt.Physics.PhysicsHair.StrandCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_StrandCount" data-uid="Jolt.Physics.PhysicsHair.StrandCount">
+    <span dir="auto">StrandCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of strands of the built hair.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int StrandCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_VertexCount_" data-uid="Jolt.Physics.PhysicsHair.VertexCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_VertexCount" data-uid="Jolt.Physics.PhysicsHair.VertexCount">
+    <span dir="auto">VertexCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Total number of vertices of the built hair, StrandCount * VerticesPerStrand.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int VertexCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_VerticesPerStrand_" data-uid="Jolt.Physics.PhysicsHair.VerticesPerStrand*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_VerticesPerStrand" data-uid="Jolt.Physics.PhysicsHair.VerticesPerStrand">
+    <span dir="auto">VerticesPerStrand</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Vertices per strand of the built hair.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int VerticesPerStrand { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsHair_ApplyMaterial_" data-uid="Jolt.Physics.PhysicsHair.ApplyMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_ApplyMaterial" data-uid="Jolt.Physics.PhysicsHair.ApplyMaterial">
+    <span dir="auto">ApplyMaterial()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends <a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_Material">Material</a> to the running simulation. Strand fraction and gravity preload only change on
+<a class="xref" href="Jolt.Physics.PhysicsHair.html#Jolt_Physics_PhysicsHair_Rebuild">Rebuild()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyMaterial()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_ApplySimulationSettings_" data-uid="Jolt.Physics.PhysicsHair.ApplySimulationSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_ApplySimulationSettings" data-uid="Jolt.Physics.PhysicsHair.ApplySimulationSettings">
+    <span dir="auto">ApplySimulationSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends the iteration count and maximum time step to the running simulation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplySimulationSettings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_GetPosition_" data-uid="Jolt.Physics.PhysicsHair.GetPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_GetPosition_System_Int32_System_Int32_" data-uid="Jolt.Physics.PhysicsHair.GetPosition(System.Int32,System.Int32)">
+    <span dir="auto">GetPosition(int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World position of a vertex of the last step. Vertex 0 is the root.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 GetPosition(int strand, int vertex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>strand</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>vertex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_GetPositions_" data-uid="Jolt.Physics.PhysicsHair.GetPositions*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_GetPositions_UnityEngine_Vector3___System_Boolean_" data-uid="Jolt.Physics.PhysicsHair.GetPositions(UnityEngine.Vector3[],System.Boolean)">
+    <span dir="auto">GetPositions(Vector3[], bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies the vertex positions of the last step into <code class="paramref">result</code>. Strand s uses the range
+[s * VerticesPerStrand, (s + 1) * VerticesPerStrand) with the root first. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetPositions(Vector3[] result, bool worldSpace = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>result</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a>[]</dt>
+    <dd></dd>
+    <dt><code>worldSpace</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_Rebuild_" data-uid="Jolt.Physics.PhysicsHair.Rebuild*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_Rebuild" data-uid="Jolt.Physics.PhysicsHair.Rebuild">
+    <span dir="auto">Rebuild()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Destroys the native hair and builds it again from the current settings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Rebuild()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsHair_Teleport_" data-uid="Jolt.Physics.PhysicsHair.Teleport*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsHair_Teleport" data-uid="Jolt.Physics.PhysicsHair.Teleport">
+    <span dir="auto">Teleport()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Puts the hair back in its modeled pose at the attachment's current pose on the next step. Use it after
+moving the attachment a long way in one step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Teleport()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_PhysicsHair_Stepped" data-uid="Jolt.Physics.PhysicsHair.Stepped">
+    <span dir="auto">Stepped</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised after every hair step, once the new positions are available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;PhysicsHair&gt; Stepped</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Jolt.Physics.PhysicsHair.html">PhysicsHair</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Vehicles | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Vehicles | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-vehicles">
+<h1 id="vehicles">Vehicles</h1>
+
+<p>A Jolt vehicle is a rigid body chassis with a vehicle constraint that casts each wheel at the ground, runs the
+suspension and the tire friction, and drives the wheels from an engine and gearbox. It replaces Unity's
+WheelCollider setups, which the <a href="physx-to-jolt.html">PhysX converter</a> does not convert.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Vehicle</th>
+<th>Wheels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.WheeledVehiclePhysicsConstraint.html">WheeledVehiclePhysicsConstraint</a></td>
+<td>Cars and trucks, with differentials</td>
+<td><a class="xref" href="../api/Jolt.Physics.WheeledVehicleWheel.html">WheeledVehicleWheel</a></td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.MotorcycleVehiclePhysicsConstraint.html">MotorcycleVehiclePhysicsConstraint</a></td>
+<td>Two wheeled bikes with a lean controller</td>
+<td><a class="xref" href="../api/Jolt.Physics.WheeledVehicleWheel.html">WheeledVehicleWheel</a></td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.TrackedVehiclePhysicsConstraint.html">TrackedVehiclePhysicsConstraint</a></td>
+<td>Tanks and bulldozers</td>
+<td><a class="xref" href="../api/Jolt.Physics.TrackedVehicleWheel.html">TrackedVehicleWheel</a> in two <a class="xref" href="../api/Jolt.Physics.TrackedVehicleTrack.html">TrackedVehicleTrack</a>s</td>
+</tr>
+</tbody>
+</table>
+<p>All three derive from <a class="xref" href="../api/Jolt.Physics.VehiclePhysicsConstraint.html">VehiclePhysicsConstraint</a>, and the wheels from
+<a class="xref" href="../api/Jolt.Physics.VehicleWheel.html">VehicleWheel</a>.</p>
+<h2 id="building-a-car">Building a car</h2>
+<ol>
+<li>Make the chassis a <a href="bodies.html">RigidPhysicsBody</a> with its shapes, and add a
+<a class="xref" href="../api/Jolt.Physics.WheeledVehiclePhysicsConstraint.html">WheeledVehiclePhysicsConstraint</a>. Chassis defaults to the body on the same GameObject.</li>
+<li>Add a child GameObject per wheel with a <a class="xref" href="../api/Jolt.Physics.WheeledVehicleWheel.html">WheeledVehicleWheel</a>, and list the wheels in the
+vehicle's Wheels array.</li>
+<li>Place each wheel GameObject at the top of its suspension. The wheel hangs Suspension Max Length below it.</li>
+<li>Add a differential per driven axle with its left and right wheel, and an anti-roll bar per axle if you want one.</li>
+<li>Set Forward and Up to the chassis directions if the model does not face +Z with +Y up.</li>
+</ol>
+<p>The vehicle's mass comes from the chassis body. At Jolt's default density a car sized box of 4 by 1 by 2 metres weighs
+8000 kg, so give the chassis an explicit mass such as 1500 kg. Check the chassis mass first when a car handles
+strangely.</p>
+<h2 id="driving">Driving</h2>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class CarInput : MonoBehaviour
+{
+    public WheeledVehiclePhysicsConstraint car;
+
+    void Update()
+    {
+        float forward = Input.GetAxis(&quot;Vertical&quot;);
+        float right = Input.GetAxis(&quot;Horizontal&quot;);
+        float handBrake = Input.GetKey(KeyCode.Space) ? 1f : 0f;
+        car.SetDriverInput(forward, right, 0f, handBrake);
+    }
+}
+</code></pre>
+<p><code>SetDriverInput(forward, right, brake, handBrake)</code> follows Unity's axes. A positive right input steers toward +X of the
+chassis, and <code>VehicleWheel.SteerAngle</code> is positive to the right. With an automatic transmission forward runs from -1 to
+1 and a negative value reverses. A manual transmission takes 0 to 1 and <code>SetGear</code> picks the gear. Any input wakes the
+vehicle.</p>
+<p><code>EngineRPM</code>, <code>CurrentGear</code>, <code>ForwardSpeed</code> and each wheel's <code>RPM</code>, <code>HasContact</code>, <code>ContactPoint</code>, <code>SuspensionCompression</code>
+and slip values describe the last physics step, for HUDs and sound.</p>
+<p>A tracked vehicle steers by running its tracks at different speeds. Its <code>SetDriverInput</code> takes the left and right
+track ratios instead of a steering value.</p>
+<h2 id="wheels-and-suspension">Wheels and suspension</h2>
+<p>Each wheel has a radius, width, suspension length range, spring and damping, and brake and hand brake torque.
+<a class="xref" href="../api/Jolt.Physics.WheeledVehicleWheel.html">WheeledVehicleWheel</a> adds the tire friction curves, a max steer angle and the wheel alignment.</p>
+<p>The alignment angles caster, king pin, camber and toe are in degrees and set for a wheel on the right side. Wheels on
+the left side are mirrored, so camber leans both tops outward and positive toe is toe in on both sides. The wheel's up,
+forward and steering axis are computed from these angles, so the inspector hides them for wheeled vehicles.</p>
+<h2 id="wheel-collision">Wheel collision</h2>
+<p>Collision Mode picks how a wheel finds the ground. Ray is the cheapest. Sphere and Cylinder handle bumps and curbs
+better, and Cylinder matches the wheel shape. The wheels hit the object layers that Collision Layer collides with in
+the layer matrix, and Wheel Collision Mask can narrow that down further. Ignored Bodies lists bodies the wheels never
+hit, such as a towed trailer. The chassis is always ignored.</p>
+<p>For many vehicles, raise the number of physics steps between wheel tests for those far away, and let sleeping vehicles
+skip the test.</p>
+<h2 id="motorcycles">Motorcycles</h2>
+<p><a class="xref" href="../api/Jolt.Physics.MotorcycleVehiclePhysicsConstraint.html">MotorcycleVehiclePhysicsConstraint</a> has a lean controller that keeps the bike upright and leans it
+into turns, with a spring you can tune. Lean Steering Limit stops a sharp turn at speed from tipping the bike over.
+Turn the lean controller off to let the bike fall.</p>
+<h2 id="examples">Examples</h2>
+<p>The Vehicles group has a Car, a Motorcycle, a Tank and a SixDOFCar built from constraints instead of a vehicle
+controller. WheelAlignment shows caster, king pin, camber and toe, and VehicleStress drives many cars at once. The
+vehicles start on an autopilot that any drive key turns off. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

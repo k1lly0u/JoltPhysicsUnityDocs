@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Hair | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Hair | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Hair">
+
+
+
+  <h1 id="Jolt_Physics_Hair" data-uid="Jolt.Physics.Hair" class="text-break">
+    <span dir="auto">Class Hair</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Hair : NativeHandle&lt;JPH_Hair&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_Hair.html">JPH_Hair</a>&gt;</div>
+      <div><span class="xref">Hair</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_Hair__ctor_" data-uid="Jolt.Physics.Hair.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.Hair.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">Hair(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Hair(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_Hair_Create_" data-uid="Jolt.Physics.Hair.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_Create_Jolt_Physics_HairSettings_Unity_Mathematics_float4__Unity_Mathematics_quaternion__Jolt_Physics_ObjectLayer_System_Boolean_" data-uid="Jolt.Physics.Hair.Create(Jolt.Physics.HairSettings,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,Jolt.Physics.ObjectLayer,System.Boolean)">
+    <span dir="auto">Create(HairSettings, in float4, in quaternion, ObjectLayer, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create a hair instance from initialized settings (Init + InitCompute) at a world position and rotation. The settings are kept alive by the hair. layer is used to filter the bodies the hair collides with. Owned: destroy with JPH_Hair_Destroy. Call JPH_Hair_Init before the first update.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Hair Create(HairSettings settings, in float4 position, in quaternion rotation, ObjectLayer layer, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.HairSettings.html">HairSettings</a></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>layer</code> <a class="xref" href="Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Hair.html">Hair</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_DisposeNative_" data-uid="Jolt.Physics.Hair.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_DisposeNative" data-uid="Jolt.Physics.Hair.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_GetPositions_" data-uid="Jolt.Physics.Hair.GetPositions*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_GetPositions_System_Span_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Hair.GetPositions(System.Span{Unity.Mathematics.float3})">
+    <span dir="auto">GetPositions(Span&lt;float3&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy the simulated vertex positions (hair local space, in the order of the simulated vertices, see JPH_HairSettings_GetSimStrands). Returns the number of simulated vertices (0 before the first read back), at most capacity are written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetPositions(Span&lt;float3&gt; outPositions)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outPositions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_GetRenderPositions_" data-uid="Jolt.Physics.Hair.GetRenderPositions*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_GetRenderPositions_System_Span_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Hair.GetRenderPositions(System.Span{Unity.Mathematics.float3})">
+    <span dir="auto">GetRenderPositions(Span&lt;float3&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy the render vertex positions (hair local space, in the order of the vertices passed to InitRenderAndSimulationStrands, so every strand, simulated or not). Returns the number of render vertices (0 before the first read back), at most capacity are written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetRenderPositions(Span&lt;float3&gt; outPositions)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outPositions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_GetWorldTransform_" data-uid="Jolt.Physics.Hair.GetWorldTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_GetWorldTransform" data-uid="Jolt.Physics.Hair.GetWorldTransform">
+    <span dir="auto">GetWorldTransform()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World transform of the hair (positions read back are in this space)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetWorldTransform()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_Init_" data-uid="Jolt.Physics.Hair.Init*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_Init_Jolt_Physics_ComputeSystem_" data-uid="Jolt.Physics.Hair.Init(Jolt.Physics.ComputeSystem)">
+    <span dir="auto">Init(ComputeSystem)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create the compute buffers of this instance. Returns false when the settings have no compute buffers (JPH_HairSettings_InitCompute was not called).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Init(ComputeSystem computeSystem)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>computeSystem</code> <a class="xref" href="Jolt.Physics.ComputeSystem.html">ComputeSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_OnTeleported_" data-uid="Jolt.Physics.Hair.OnTeleported*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_OnTeleported" data-uid="Jolt.Physics.Hair.OnTeleported">
+    <span dir="auto">OnTeleported()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The hair will be initialized in its default pose with zero velocity at the new position and rotation during the next update</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OnTeleported()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_ReadBackGPUState_" data-uid="Jolt.Physics.Hair.ReadBackGPUState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_ReadBackGPUState_Jolt_Physics_ComputeQueue_" data-uid="Jolt.Physics.Hair.ReadBackGPUState(Jolt.Physics.ComputeQueue)">
+    <span dir="auto">ReadBackGPUState(ComputeQueue)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Read back the simulation state so that GetPositions / GetRenderPositions return it. Call after the queue executed. With the CPU compute system this only reorders the simulated vertices.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ReadBackGPUState(ComputeQueue queue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>queue</code> <a class="xref" href="Jolt.Physics.ComputeQueue.html">ComputeQueue</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_SetPosition_" data-uid="Jolt.Physics.Hair.SetPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_SetPosition_Unity_Mathematics_float4__" data-uid="Jolt.Physics.Hair.SetPosition(Unity.Mathematics.float4@)">
+    <span dir="auto">SetPosition(in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Position of the hair in world space. Root vertices are fixed in hair space, so they follow.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetPosition(in float4 position)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_SetRotation_" data-uid="Jolt.Physics.Hair.SetRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_SetRotation_Unity_Mathematics_quaternion__" data-uid="Jolt.Physics.Hair.SetRotation(Unity.Mathematics.quaternion@)">
+    <span dir="auto">SetRotation(in quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rotation of the hair in world space. Root vertices are fixed in hair space, so they follow.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetRotation(in quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Hair_Update_" data-uid="Jolt.Physics.Hair.Update*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_Update_System_Single_Jolt_Physics_PhysicsSystem_Jolt_Physics_HairShaders_Jolt_Physics_ComputeSystem_Jolt_Physics_ComputeQueue_" data-uid="Jolt.Physics.Hair.Update(System.Single,Jolt.Physics.PhysicsSystem,Jolt.Physics.HairShaders,Jolt.Physics.ComputeSystem,Jolt.Physics.ComputeQueue)">
+    <span dir="auto">Update(float, PhysicsSystem, HairShaders, ComputeSystem, ComputeQueue)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queue one simulation step on the compute queue (run it with JPH_ComputeQueue_ExecuteAndWait). Collides with the convex hull shapes of the rigid bodies of system whose layer collides with the hair's layer and uses the system's gravity. Call outside PhysicsSystem::Update. Returns false when the hair or the shaders are not initialized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Update(float deltaTime, PhysicsSystem system, HairShaders shaders, ComputeSystem computeSystem, ComputeQueue queue)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>system</code> <a class="xref" href="../Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+    <dt><code>shaders</code> <a class="xref" href="Jolt.Physics.HairShaders.html">HairShaders</a></dt>
+    <dd></dd>
+    <dt><code>computeSystem</code> <a class="xref" href="Jolt.Physics.ComputeSystem.html">ComputeSystem</a></dt>
+    <dd></dd>
+    <dt><code>queue</code> <a class="xref" href="Jolt.Physics.ComputeQueue.html">ComputeQueue</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_Hair_op_Implicit_" data-uid="Jolt.Physics.Hair.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Hair_op_Implicit_Jolt_Physics_Hair__Jolt_Physics_JPH_Hair_" data-uid="Jolt.Physics.Hair.op_Implicit(Jolt.Physics.Hair)~Jolt.Physics.JPH_Hair*">
+    <span dir="auto">implicit operator JPH_Hair*(Hair)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_Hair*(Hair c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.Hair.html">Hair</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_Hair.html">JPH_Hair</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

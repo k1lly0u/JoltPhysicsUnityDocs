@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MotorcycleController | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MotorcycleController | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.MotorcycleController">
+
+
+
+  <h1 id="Jolt_Physics_MotorcycleController" data-uid="Jolt.Physics.MotorcycleController" class="text-break">
+    <span dir="auto">Class MotorcycleController</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class MotorcycleController : WheeledVehicleController, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_VehicleController.html">JPH_VehicleController</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.VehicleController.html">VehicleController</a></div>
+      <div><a class="xref" href="Jolt.Physics.WheeledVehicleController.html">WheeledVehicleController</a></div>
+      <div><span class="xref">MotorcycleController</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_OnTireMaxImpulseCallback">WheeledVehicleController.OnTireMaxImpulseCallback</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_BrakeInput">WheeledVehicleController.BrakeInput</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_DifferentialLimitedSlipRatio">WheeledVehicleController.DifferentialLimitedSlipRatio</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_ForwardInput">WheeledVehicleController.ForwardInput</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_HandBrakeInput">WheeledVehicleController.HandBrakeInput</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_RightInput">WheeledVehicleController.RightInput</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_GetDifferential_System_UInt32_">WheeledVehicleController.GetDifferential(uint)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_GetEngine">WheeledVehicleController.GetEngine()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_GetNumDifferentials">WheeledVehicleController.GetNumDifferentials()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_GetTransmission">WheeledVehicleController.GetTransmission()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_GetWheelSpeedAtClutch">WheeledVehicleController.GetWheelSpeedAtClutch()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_SetDriverInput_System_Single_System_Single_System_Single_System_Single_">WheeledVehicleController.SetDriverInput(float, float, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.WheeledVehicleController.html#Jolt_Physics_WheeledVehicleController_SetRPMMeter_Unity_Mathematics_float3__System_Single_">WheeledVehicleController.SetRPMMeter(in float3, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleController.html#Jolt_Physics_VehicleController_GetConstraint">VehicleController.GetConstraint()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleController.html#Jolt_Physics_VehicleController_GetSettings">VehicleController.GetSettings()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeNative">NativeHandle.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_MotorcycleController__ctor_" data-uid="Jolt.Physics.MotorcycleController.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.MotorcycleController.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">MotorcycleController(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorcycleController(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_MotorcycleController_LeanSmoothingFactor_" data-uid="Jolt.Physics.MotorcycleController.LeanSmoothingFactor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_LeanSmoothingFactor" data-uid="Jolt.Physics.MotorcycleController.LeanSmoothingFactor">
+    <span dir="auto">LeanSmoothingFactor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Smoothing factor applied to the lean angle [0, 1] (0 = no smoothing)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LeanSmoothingFactor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_LeanSpringConstant_" data-uid="Jolt.Physics.MotorcycleController.LeanSpringConstant*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_LeanSpringConstant" data-uid="Jolt.Physics.MotorcycleController.LeanSpringConstant">
+    <span dir="auto">LeanSpringConstant</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Spring constant of the lean spring</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LeanSpringConstant { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_LeanSpringDamping_" data-uid="Jolt.Physics.MotorcycleController.LeanSpringDamping*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_LeanSpringDamping" data-uid="Jolt.Physics.MotorcycleController.LeanSpringDamping">
+    <span dir="auto">LeanSpringDamping</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Spring damping of the lean spring</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LeanSpringDamping { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_LeanSpringIntegrationCoefficient_" data-uid="Jolt.Physics.MotorcycleController.LeanSpringIntegrationCoefficient*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_LeanSpringIntegrationCoefficient" data-uid="Jolt.Physics.MotorcycleController.LeanSpringIntegrationCoefficient">
+    <span dir="auto">LeanSpringIntegrationCoefficient</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Integral term coefficient of the lean spring (counteracts steady-state error)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LeanSpringIntegrationCoefficient { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_LeanSpringIntegrationCoefficientDecay_" data-uid="Jolt.Physics.MotorcycleController.LeanSpringIntegrationCoefficientDecay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_LeanSpringIntegrationCoefficientDecay" data-uid="Jolt.Physics.MotorcycleController.LeanSpringIntegrationCoefficientDecay">
+    <span dir="auto">LeanSpringIntegrationCoefficientDecay</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Decay rate of the lean spring integral term when the bike is balanced</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LeanSpringIntegrationCoefficientDecay { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_MotorcycleController_EnableLeanController_" data-uid="Jolt.Physics.MotorcycleController.EnableLeanController*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_EnableLeanController_System_Boolean_" data-uid="Jolt.Physics.MotorcycleController.EnableLeanController(System.Boolean)">
+    <span dir="auto">EnableLeanController(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enable or disable the lean spring. This allows you to temporarily disable the lean spring to allow the motorcycle to fall over.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void EnableLeanController(bool v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_EnableLeanSteeringLimit_" data-uid="Jolt.Physics.MotorcycleController.EnableLeanSteeringLimit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_EnableLeanSteeringLimit_System_Boolean_" data-uid="Jolt.Physics.MotorcycleController.EnableLeanSteeringLimit(System.Boolean)">
+    <span dir="auto">EnableLeanSteeringLimit(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Enable/disable the lean steering limit (reduces steering at high speed to prevent toppling)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void EnableLeanSteeringLimit(bool enable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_GetWheelBase_" data-uid="Jolt.Physics.MotorcycleController.GetWheelBase*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_GetWheelBase" data-uid="Jolt.Physics.MotorcycleController.GetWheelBase">
+    <span dir="auto">GetWheelBase()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the distance between the front and back wheels (m)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetWheelBase()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_IsLeanControllerEnabled_" data-uid="Jolt.Physics.MotorcycleController.IsLeanControllerEnabled*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_IsLeanControllerEnabled" data-uid="Jolt.Physics.MotorcycleController.IsLeanControllerEnabled">
+    <span dir="auto">IsLeanControllerEnabled()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if the lean spring is enabled.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLeanControllerEnabled()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MotorcycleController_IsLeanSteeringLimitEnabled_" data-uid="Jolt.Physics.MotorcycleController.IsLeanSteeringLimitEnabled*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_IsLeanSteeringLimitEnabled" data-uid="Jolt.Physics.MotorcycleController.IsLeanSteeringLimitEnabled">
+    <span dir="auto">IsLeanSteeringLimitEnabled()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsLeanSteeringLimitEnabled()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_MotorcycleController_op_Implicit_" data-uid="Jolt.Physics.MotorcycleController.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MotorcycleController_op_Implicit_Jolt_Physics_MotorcycleController__Jolt_Physics_JPH_MotorcycleController_" data-uid="Jolt.Physics.MotorcycleController.op_Implicit(Jolt.Physics.MotorcycleController)~Jolt.Physics.JPH_MotorcycleController*">
+    <span dir="auto">implicit operator JPH_MotorcycleController*(MotorcycleController)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_MotorcycleController*(MotorcycleController c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.MotorcycleController.html">MotorcycleController</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_MotorcycleController.html">JPH_MotorcycleController</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

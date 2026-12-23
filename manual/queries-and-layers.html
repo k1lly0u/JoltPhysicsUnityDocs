@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Queries and layers | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Queries and layers | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-queries-and-layers">
+<h1 id="queries-and-layers">Queries and layers</h1>
+
+<h2 id="object-layers">Object layers</h2>
+<p>Jolt filters collisions with object layers, not with Unity's layers. Each body is on one object layer, and the
+collision matrix in Project Settings &gt; Jolt Physics decides which object layers collide. Each object layer also uses a
+broad phase layer, which is how Jolt groups bodies for its first, coarse test.</p>
+<p>The default object layers are NonMoving (0), Moving (1), Sensor and Debris. Static bodies use the configuration's
+Default Static Layer and moving bodies its Default Moving Layer, unless the body overrides it. &quot;Add Object Layers From
+Unity Physics Layers&quot; in the settings adds an object layer per named Unity layer and copies Unity's collision matrix.
+Layer and matrix changes apply the next time the world starts. See <a href="project-settings.html">Project settings</a>.</p>
+<p><code>GameObject.layer</code> is not used at runtime.</p>
+<h2 id="layer-masks">Layer masks</h2>
+<p>Query masks are a <a class="xref" href="../api/Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a>, where bit N selects object layer N. It is the counterpart of
+Unity's LayerMask.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Probe : MonoBehaviour
+{
+    // Shown in the inspector as a dropdown of the configuration's object layers.
+    public JoltLayerMask hitLayers = JoltLayerMask.Everything;
+
+    JoltLayerMask debrisOnly;
+
+    void Awake()
+    {
+        debrisOnly = JoltLayerMask.GetMask(&quot;Debris&quot;);
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JoltLayerMask.GetMask(&quot;A&quot;, &quot;B&quot;)</code></td>
+<td><code>LayerMask.GetMask</code> with object layer names</td>
+</tr>
+<tr>
+<td><code>JoltLayerMask.NameToLayer</code>, <code>LayerToName</code></td>
+<td><code>LayerMask.NameToLayer</code>, <code>LayerToName</code></td>
+</tr>
+<tr>
+<td><code>JoltLayerMask.FromLayerMask(mask)</code></td>
+<td>Converts a Unity LayerMask by layer name</td>
+</tr>
+<tr>
+<td><code>JoltLayerMask.Everything</code>, <code>Nothing</code></td>
+<td><code>~0</code> and <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>A Unity LayerMask does not convert by itself, because its bits are Unity layer numbers. A Unity layer maps to the
+object layer with the same name, and Unity's Default layer maps to the default static and moving layers. There is no
+Ignore Raycast layer. An omitted mask, and <code>default(JoltLayerMask)</code>, is every layer, so use <code>JoltLayerMask.Nothing</code>
+for none. Build masks once, in <code>Awake</code>, rather than for every query.</p>
+<h2 id="physics-style-queries">Physics style queries</h2>
+<p><a class="xref" href="../api/Jolt.Physics.JoltPhysics.html">JoltPhysics</a> has the queries of Unity's Physics class with the same names and parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Unity</th>
+<th>Jolt package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Physics.Raycast</code>, <code>RaycastAll</code>, <code>RaycastNonAlloc</code>, <code>Linecast</code></td>
+<td><code>JoltPhysics.Raycast</code>, <code>RaycastAll</code>, <code>RaycastNonAlloc</code>, <code>Linecast</code></td>
+</tr>
+<tr>
+<td><code>Physics.SphereCast</code>, <code>BoxCast</code>, <code>CapsuleCast</code> and their All and NonAlloc forms</td>
+<td><code>JoltPhysics.SphereCast</code>, <code>BoxCast</code>, <code>CapsuleCast</code> and the same forms</td>
+</tr>
+<tr>
+<td><code>Physics.OverlapSphere</code>, <code>OverlapBox</code>, <code>OverlapCapsule</code> and NonAlloc forms</td>
+<td><code>JoltPhysics.OverlapSphere</code>, <code>OverlapBox</code>, <code>OverlapCapsule</code> and NonAlloc forms</td>
+</tr>
+<tr>
+<td><code>Physics.CheckSphere</code>, <code>CheckBox</code>, <code>CheckCapsule</code></td>
+<td><code>JoltPhysics.CheckSphere</code>, <code>CheckBox</code>, <code>CheckCapsule</code></td>
+</tr>
+<tr>
+<td><code>RaycastHit</code></td>
+<td><a class="xref" href="../api/Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></td>
+</tr>
+<tr>
+<td><code>QueryTriggerInteraction</code></td>
+<td><a class="xref" href="../api/Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></td>
+</tr>
+<tr>
+<td><code>Physics.queriesHitTriggers</code>, <code>queriesHitBackfaces</code></td>
+<td><code>JoltPhysics.queriesHitTriggers</code>, <code>queriesHitBackfaces</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="lang-csharp">if (JoltPhysics.Raycast(transform.position, transform.forward, out JoltRaycastHit hit, 100f, hitLayers))
+    Debug.Log($&quot;Hit {hit.collider.name} at {hit.point}&quot;);
+</code></pre>
+<p><a class="xref" href="../api/Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a> has <code>point</code>, <code>normal</code>, <code>distance</code>, <code>collider</code>, <code>rigidbody</code>, <code>transform</code>,
+<code>gameObject</code> and <code>triangleIndex</code>, so most ported code keeps its field names. <code>collider</code> is the
+<a class="xref" href="../api/Jolt.Physics.PhysicsShape.html">PhysicsShape</a> that was hit, the child shape for a compound.</p>
+<p>The overlap methods that fill a <code>PhysicsShape[]</code> list each collider once, like Unity. The <code>PhysicsBody[]</code> overloads
+list each body once and leave out implicit static colliders. The <code>JoltRaycastHit[]</code> overloads give one hit per collider
+with a point, a normal and the penetration depth.</p>
+<h2 id="physicstrace">PhysicsTrace</h2>
+<p><a class="xref" href="../api/Jolt.Physics.PhysicsTrace.html">PhysicsTrace</a> is a fluent query API with more options. Start a query, add filters, then run it.</p>
+<pre><code class="lang-csharp">TraceResult result = PhysicsTrace.Ray(start, end)
+    .IgnoreGameObject(gameObject)
+    .WithLayerMask(hitLayers)
+    .Run();
+
+if (result.Hit)
+    Debug.Log($&quot;{result.GameObject.name} at {result.HitPosition}, {result.Fraction:P0} of the way&quot;);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Start</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ray(start, end)</code></td>
+<td>A ray</td>
+</tr>
+<tr>
+<td><code>Sphere</code>, <code>Box</code>, <code>Capsule</code>, <code>Cylinder</code></td>
+<td>A shape cast from start to end</td>
+</tr>
+<tr>
+<td><code>OverlapSphere</code>, <code>OverlapBox</code>, <code>OverlapCapsule</code>, <code>OverlapCylinder</code></td>
+<td>An overlap at one place</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WithLayerMask</code>, <code>WithLayers</code></td>
+<td>Object layers to hit</td>
+</tr>
+<tr>
+<td><code>WithTriggerInteraction</code></td>
+<td>Whether sensors are hit</td>
+</tr>
+<tr>
+<td><code>IgnoreGameObject</code>, <code>IgnoreGameObjectHierarchy</code></td>
+<td>Skips bodies by GameObject. Cheap, filtered natively.</td>
+</tr>
+<tr>
+<td><code>IgnoreShape(shape)</code></td>
+<td>Skips one shape and everything under it. On a compound only that child is skipped.</td>
+</tr>
+<tr>
+<td><code>WithShapeFilter(predicate)</code></td>
+<td>Your own test per shape. It sees the outermost shape first, then each compound child.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Run()</code> returns the closest hit, <code>RunAll(span)</code> fills a buffer with every hit and <code>Any()</code> only answers whether
+something was hit. Sizes follow Unity, so boxes take half extents. World queries see bodies, including the implicit
+static body of a shape with no body. For a ray test against one shape only, use <code>PhysicsShape.CastRay</code>.</p>
+<h2 id="ignoring-collisions-between-bodies">Ignoring collisions between bodies</h2>
+<p>Unity's <code>Physics.IgnoreCollision</code> has no direct match. Use the layer matrix for whole groups of bodies, and collision
+groups for single pairs or sets of bodies. <code>PhysicsBody.SetCollisionGroup</code> puts a body in a group with a group filter,
+a group id and a sub group id. See <a class="xref" href="../api/Jolt.Physics.CollisionGroup.html">CollisionGroup</a>. Two bodies joined by a constraint with Enable
+Collision off already skip each other.</p>
+<h2 id="examples">Examples</h2>
+<p>The Queries group has RayAndShapeCasts, Overlaps, QueryFiltering and LayersAndFiltering. LayersAndFiltering uses its
+own configuration with extra layers and shows collision groups. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

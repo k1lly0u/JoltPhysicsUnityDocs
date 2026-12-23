@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Ragdolls | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Ragdolls | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-ragdolls">
+<h1 id="ragdolls">Ragdolls</h1>
+
+<p>A ragdoll is a set of bodies, one per bone, joined by swing twist constraints. Jolt simulates them together and keeps
+the parts of one ragdoll from colliding with each other.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html">PhysicsRagdoll</a></td>
+<td>The root GameObject</td>
+<td>Builds the Jolt ragdoll from the parts below it and follows an animation</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdollPart.html">PhysicsRagdollPart</a></td>
+<td>Each bone that gets a body</td>
+<td>One body with its shape, mass and the joint to its parent part</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-one-from-a-humanoid">Creating one from a humanoid</h2>
+<p>Select a character with a humanoid Animator and run Jolt &gt; Ragdoll &gt; Create Ragdoll From Humanoid, also found under
+GameObject &gt; Jolt &gt; Ragdoll. It works like Unity's Ragdoll Wizard. It adds the parts to the bones with capsule limbs, a box pelvis and chest and a
+sphere head, sets swing twist joints with human limits where knees and elbows bend one way only, and splits the total
+mass between the parts. The <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html">PhysicsRagdoll</a> goes on the hips bone, and every change can be undone. Jolt &gt; Ragdoll &gt; Remove Ragdoll takes them
+off again. Scripts can do the same with <a class="xref" href="../api/Jolt.Physics.Editor.PhysicsRagdollBuilder.html">PhysicsRagdollBuilder</a>.</p>
+<h2 id="building-one-by-hand">Building one by hand</h2>
+<p>Put a <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html">PhysicsRagdoll</a> on the root and a <a class="xref" href="../api/Jolt.Physics.PhysicsRagdollPart.html">PhysicsRagdollPart</a> on every GameObject
+that should become a body, each with a <a href="shapes.html">shape</a>. A part's parent is the closest ancestor that also has a
+part, and GameObjects in between are skipped. The root GameObject has the root part.</p>
+<p>Each part picks a Joint Type preset for the joint to its parent, or uses its own swing twist settings. Mass is in kg,
+and 0 lets Jolt compute it from the shape.</p>
+<h2 id="following-an-animation">Following an animation</h2>
+<p>Turn on Follow Animation and set the Animator. Each frame the ragdoll reads the animated pose after the Animator ran
+and drives the bodies toward it. Use the Animator's Normal update mode.</p>
+<table>
+<thead>
+<tr>
+<th>Drive Mode</th>
+<th>How the bodies follow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinematic</td>
+<td>The bodies are kinematic and move exactly to the animated pose. They push other bodies but nothing pushes them.</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td>The bodies are dynamic and the joint motors pull them toward the pose, so they react to hits</td>
+</tr>
+</tbody>
+</table>
+<p><code>PhysicsBlend</code> decides what the bones show. 0 shows the animation and 1 shows the simulated bodies.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class HitReaction : MonoBehaviour
+{
+    public PhysicsRagdoll ragdoll;
+
+    public void Knockout() =&gt; ragdoll.GoLimp();
+
+    public void GetUp() =&gt; ragdoll.BlendToAnimation(0.5f, RagdollDriveMode.Kinematic);
+}
+</code></pre>
+<p><code>GoLimp()</code> makes every body fully simulated and keeps its velocity, and the bones blend to the bodies.
+<code>BlendToAnimation()</code> blends the bones back from the pose the ragdoll lies in to the animation.</p>
+<h2 id="parts-from-scripts">Parts from scripts</h2>
+<p>Each <a class="xref" href="../api/Jolt.Physics.PhysicsRagdollPart.html">PhysicsRagdollPart</a> works like a small Rigidbody. <code>AddForce</code>, <code>AddImpulse</code>,
+<code>AddImpulseAtPosition</code>, <code>AddTorque</code>, <code>LinearVelocity</code> and <code>AngularVelocity</code> act on that part's body, and
+<code>SetMotionType</code> switches it between static, kinematic and dynamic. <code>PhysicsRagdoll.Parts</code> lists them in skeleton order.</p>
+<h2 id="examples">Examples</h2>
+<p>The Ragdolls group has RagdollDrop, RagdollPile and AnimatedRagdoll, which drives a ragdoll from an animation and lets
+it go limp. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

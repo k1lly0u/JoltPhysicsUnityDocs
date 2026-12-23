@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SoftPhysicsBody | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SoftPhysicsBody | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Deformable physics body built from a triangle mesh. Jolt simulates the mesh as a particle system where each vertex is a point mass, and edge, shear, bend, long range attachment, volume and skin constraints hold the particles together. Use it for cloth, banners, flags, soft volumes, jelly, and balloons with .  The topology comes from Source Mesh, then the Skin Source renderer&#39;s mesh, then the GameObject&#39;s . The mesh must be marked Read/Write. Vertices that share a position, such as on UV seams and hard edges, are welded into one particle so the surface does not tear apart. The render mesh keeps its own vertices and reads the welded particle positions back.   Pinned vertices have infinite mass. Pick them by vertex color alpha, world or local boxes, or explicit indices. With a Pin Anchor the pinned vertices follow that transform, like a flag on a moving pole. With a Skin Source, an animated , every vertex is attached to the skinned pose and may move at most Skin Max Distance away from it, the way Unity&#39;s Cloth uses max distance. Vertex color alpha can scale that distance per vertex.   The live mesh is written once per rendered frame from a single batched read of all particle positions, only when a physics step ran. Contacts with rigid bodies are reported through  and the Unity-style collision messages.  https://jrouwe.github.io/JoltPhysics/class_soft_body_motion_properties.html">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SoftPhysicsBody">
+
+
+
+  <h1 id="Jolt_Physics_SoftPhysicsBody" data-uid="Jolt.Physics.SoftPhysicsBody" class="text-break">
+    <span dir="auto">Class SoftPhysicsBody</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Deformable physics body built from a triangle mesh. Jolt simulates the mesh as a particle system where each
+vertex is a point mass, and edge, shear, bend, long range attachment, volume and skin constraints hold the
+particles together. Use it for cloth, banners, flags, soft volumes, jelly, and balloons with
+<a class="xref" href="Jolt.Physics.SoftPhysicsBody.html#Jolt_Physics_SoftPhysicsBody_Pressure">Pressure</a>.</p>
+<p>
+The topology comes from <code>Source Mesh</code>, then the <code>Skin Source</code> renderer's mesh, then the
+GameObject's <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/meshfilter">MeshFilter</a>. The mesh must be marked Read/Write. Vertices that share a position,
+such as on UV seams and hard edges, are welded into one particle so the surface does not tear apart. The
+render mesh keeps its own vertices and reads the welded particle positions back.
+</p>
+<p>
+Pinned vertices have infinite mass. Pick them by vertex color alpha, world or local boxes, or explicit
+indices. With a <code>Pin Anchor</code> the pinned vertices follow that transform, like a flag on a moving pole.
+With a <code>Skin Source</code>, an animated <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/skinnedmeshrenderer">SkinnedMeshRenderer</a>, every vertex is attached to the
+skinned pose and may move at most <code>Skin Max Distance</code> away from it, the way Unity's Cloth uses max
+distance. Vertex color alpha can scale that distance per vertex.
+</p>
+<p>
+The live mesh is written once per rendered frame from a single batched read of all particle positions,
+only when a physics step ran. Contacts with rigid bodies are reported through
+<a class="xref" href="Jolt.Physics.SoftPhysicsBody.html#Jolt_Physics_SoftPhysicsBody_ContactsUpdated">ContactsUpdated</a> and the Unity-style collision messages.
+</p>
+<p><a href="https://jrouwe.github.io/JoltPhysics/class_soft_body_motion_properties.html">https://jrouwe.github.io/JoltPhysics/class_soft_body_motion_properties.html</a></p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/soft-bodies.html">Soft bodies</a> in the manual.
+Its Inspector settings are listed on its <a href="../components/SoftPhysicsBody.html">Component reference page</a>.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[AddComponentMenu(&quot;Jolt/Body/Soft Body&quot;)]
+[JoltSource(&quot;Physics/SoftBody/SoftBodySharedSettings.h&quot;)]
+[JoltWraps(new string[] { &quot;Body&quot;, &quot;SoftBodyCreationSettings&quot;, &quot;SoftBodySharedSettings&quot; })]
+[RequireComponent(typeof(MeshFilter))]
+[RequireComponent(typeof(MeshRenderer))]
+[HelpURL(&quot;https://k1lly0u.github.io/JoltPhysicsUnityDocs/components/SoftPhysicsBody.html&quot;)]
+public class SoftPhysicsBody : PhysicsBody, IBodyTransformSync, ISoftBodyContactHandler</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object">Object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component">Component</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour">Behaviour</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour">MonoBehaviour</a></div>
+      <div><a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a></div>
+      <div><span class="xref">SoftPhysicsBody</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="Jolt.Physics.IBodyTransformSync.html">IBodyTransformSync</a></div>
+      <div><a class="xref" href="Jolt.Physics.ISoftBodyContactHandler.html">ISoftBodyContactHandler</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_activationMode">PhysicsBody.activationMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_overrideObjectLayer">PhysicsBody.overrideObjectLayer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_objectLayer">PhysicsBody.objectLayer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_allowSleeping">PhysicsBody.allowSleeping</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_userData">PhysicsBody.userData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_linearDamping">PhysicsBody.linearDamping</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_gravityFactor">PhysicsBody.gravityFactor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_maxLinearVelocity">PhysicsBody.maxLinearVelocity</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_friction">PhysicsBody.friction</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_restitution">PhysicsBody.restitution</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddedToWorld">PhysicsBody.AddedToWorld</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_RemovedFromWorld">PhysicsBody.RemovedFromWorld</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_FromBodyID_Jolt_Physics_BodyID_">PhysicsBody.FromBodyID(BodyID)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_BodyID">PhysicsBody.BodyID</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsValid">PhysicsBody.IsValid</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsInWorld">PhysicsBody.IsInWorld</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ActivationMode">PhysicsBody.ActivationMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SyncMode">PhysicsBody.SyncMode</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_InterpolatesTransform">PhysicsBody.InterpolatesTransform</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_LayerMotionType">PhysicsBody.LayerMotionType</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_UsesExplicitObjectLayer">PhysicsBody.UsesExplicitObjectLayer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_EffectiveObjectLayer">PhysicsBody.EffectiveObjectLayer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ObjectLayerIndex">PhysicsBody.ObjectLayerIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_UseDefaultObjectLayer">PhysicsBody.UseDefaultObjectLayer()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_Awake">PhysicsBody.Awake()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_RefreshTransformSync">PhysicsBody.RefreshTransformSync()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_RebuildNativeBody">PhysicsBody.RebuildNativeBody()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_OnNativeBodyCreated">PhysicsBody.OnNativeBodyCreated()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_OnBeforeAddToWorld">PhysicsBody.OnBeforeAddToWorld()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ValidateObjectLayer">PhysicsBody.ValidateObjectLayer()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_BI">PhysicsBody.BI</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddAngularImpulse_Unity_Mathematics_float3__">PhysicsBody.AddAngularImpulse(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddForce_Unity_Mathematics_float3__">PhysicsBody.AddForce(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddForce_Unity_Mathematics_float3__Unity_Mathematics_float4__">PhysicsBody.AddForce(in float3, in float4)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddImpulse_Unity_Mathematics_float3__">PhysicsBody.AddImpulse(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddImpulse_Unity_Mathematics_float3__Unity_Mathematics_float4__">PhysicsBody.AddImpulse(in float3, in float4)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_AddTorque_Unity_Mathematics_float3__">PhysicsBody.AddTorque(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ApplyBuoyancyImpulse_Unity_Mathematics_float4__Unity_Mathematics_float3__System_Single_System_Single_System_Single_Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_">PhysicsBody.ApplyBuoyancyImpulse(in float4, in float3, float, float, float, in float3, in float3, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_CanBeKinematicOrDynamic">PhysicsBody.CanBeKinematicOrDynamic()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetAccumulatedForce">PhysicsBody.GetAccumulatedForce()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetAccumulatedTorque">PhysicsBody.GetAccumulatedTorque()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetAngularVelocity">PhysicsBody.GetAngularVelocity()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetBodyType">PhysicsBody.GetBodyType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetBroadPhaseLayer">PhysicsBody.GetBroadPhaseLayer()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetCenterOfMassPosition">PhysicsBody.GetCenterOfMassPosition()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetCenterOfMassTransform">PhysicsBody.GetCenterOfMassTransform()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetCollisionGroup">PhysicsBody.GetCollisionGroup()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetID">PhysicsBody.GetID()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetInverseCenterOfMassTransform">PhysicsBody.GetInverseCenterOfMassTransform()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetInverseInertia">PhysicsBody.GetInverseInertia()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetLinearVelocity">PhysicsBody.GetLinearVelocity()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetMotionProperties">PhysicsBody.GetMotionProperties()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetMotionPropertiesUnchecked">PhysicsBody.GetMotionPropertiesUnchecked()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetObjectLayer">PhysicsBody.GetObjectLayer()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetPointVelocity_Unity_Mathematics_float4__">PhysicsBody.GetPointVelocity(in float4)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetPointVelocityCOM_Unity_Mathematics_float3__">PhysicsBody.GetPointVelocityCOM(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetPosition">PhysicsBody.GetPosition()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetRotation">PhysicsBody.GetRotation()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetShape">PhysicsBody.GetShape()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetWorldSpaceBounds">PhysicsBody.GetWorldSpaceBounds()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetWorldSpaceSurfaceNormal_Jolt_Physics_SubShapeID_Unity_Mathematics_float4__">PhysicsBody.GetWorldSpaceSurfaceNormal(SubShapeID, in float4)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_GetWorldTransform">PhysicsBody.GetWorldTransform()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsActive">PhysicsBody.IsActive()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsCollisionCacheInvalid">PhysicsBody.IsCollisionCacheInvalid()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsDynamic">PhysicsBody.IsDynamic()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsInBroadPhase">PhysicsBody.IsInBroadPhase()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsKinematic">PhysicsBody.IsKinematic()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsRigidBody">PhysicsBody.IsRigidBody()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsSensor">PhysicsBody.IsSensor()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsSoftBody">PhysicsBody.IsSoftBody()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_IsStatic">PhysicsBody.IsStatic()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_MoveKinematic_Unity_Mathematics_float4__Unity_Mathematics_quaternion__System_Single_">PhysicsBody.MoveKinematic(in float4, in quaternion, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ResetForce">PhysicsBody.ResetForce()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ResetMotion">PhysicsBody.ResetMotion()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ResetSleepTimer">PhysicsBody.ResetSleepTimer()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_ResetTorque">PhysicsBody.ResetTorque()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetAngularVelocity_Unity_Mathematics_float3__">PhysicsBody.SetAngularVelocity(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetAngularVelocityClamped_Unity_Mathematics_float3__">PhysicsBody.SetAngularVelocityClamped(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetCollisionGroup_Jolt_Physics_CollisionGroup_">PhysicsBody.SetCollisionGroup(CollisionGroup)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetIsSensor_System_Boolean_">PhysicsBody.SetIsSensor(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetLinearVelocity_Unity_Mathematics_float3__">PhysicsBody.SetLinearVelocity(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsBody.html#Jolt_Physics_PhysicsBody_SetLinearVelocityClamped_Unity_Mathematics_float3__">PhysicsBody.SetLinearVelocityClamped(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/isinvoking">MonoBehaviour.IsInvoking()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/cancelinvoke">MonoBehaviour.CancelInvoke()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.Invoke(string, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.InvokeRepeating(string, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.CancelInvoke(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.IsInvoking(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine_Auto(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StopCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopcoroutine">MonoBehaviour.StopCoroutine(Coroutine)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StopCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopallcoroutines">MonoBehaviour.StopAllCoroutines()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">MonoBehaviour.print(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/destroycancellationtoken">MonoBehaviour.destroyCancellationToken</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/useguilayout">MonoBehaviour.useGUILayout</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didstart">MonoBehaviour.didStart</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didawake">MonoBehaviour.didAwake</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/runineditmode">MonoBehaviour.runInEditMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/enabled">Behaviour.enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/isactiveandenabled">Behaviour.isActiveAndEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponent">Component.GetComponent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.TryGetComponent(Type, out Component)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/trygetcomponent">Component.TryGetComponent&lt;T&gt;(out T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.GetComponent(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinchildren">Component.GetComponentsInChildren&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponentsInChildren&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentinparent">Component.GetComponentInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinparent">Component.GetComponentsInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type, List&lt;Component&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponents&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponents">Component.GetComponents&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentindex">Component.GetComponentIndex()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.CompareTag(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/comparetag">Component.CompareTag(TagHandle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transform">Component.transform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transformhandle">Component.transformHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/gameobject">Component.gameObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/tag">Component.tag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getentityid">Object.GetEntityId()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getinstanceid">Object.GetInstanceID()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/gethashcode">Object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Scene)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate(Object, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate&lt;T&gt;(T, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.Destroy(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Destroy(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.DestroyImmediate(Object, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyImmediate(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/dontdestroyonload">Object.DontDestroyOnLoad(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.DestroyObject(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyObject(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindSceneObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeIncludingAssets(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsoftype">Object.FindObjectsOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectsOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectoftype">Object.FindObjectOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeAll(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/tostring">Object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/name">Object.name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/hideflags">Object.hideFlags</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_Contacts_" data-uid="Jolt.Physics.SoftPhysicsBody.Contacts*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_Contacts" data-uid="Jolt.Physics.SoftPhysicsBody.Contacts">
+    <span dir="auto">Contacts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Particle contacts from the last physics step. Main thread only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;SoftBodyContact&gt; Contacts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Jolt.Physics.SoftBodyContact.html">SoftBodyContact</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_ContactsAsSensor_" data-uid="Jolt.Physics.SoftPhysicsBody.ContactsAsSensor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ContactsAsSensor" data-uid="Jolt.Physics.SoftPhysicsBody.ContactsAsSensor">
+    <span dir="auto">ContactsAsSensor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>When true, contacts are reported but not resolved.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ContactsAsSensor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_EnableSkinConstraints_" data-uid="Jolt.Physics.SoftPhysicsBody.EnableSkinConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_EnableSkinConstraints" data-uid="Jolt.Physics.SoftPhysicsBody.EnableSkinConstraints">
+    <span dir="auto">EnableSkinConstraints</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turns all skin constraints on or off. Applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnableSkinConstraints { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_FacesDoubleSided_" data-uid="Jolt.Physics.SoftPhysicsBody.FacesDoubleSided*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_FacesDoubleSided" data-uid="Jolt.Physics.SoftPhysicsBody.FacesDoubleSided">
+    <span dir="auto">FacesDoubleSided</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether faces are double sided for collision. Applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FacesDoubleSided { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_HasSkinning_" data-uid="Jolt.Physics.SoftPhysicsBody.HasSkinning*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_HasSkinning" data-uid="Jolt.Physics.SoftPhysicsBody.HasSkinning">
+    <span dir="auto">HasSkinning</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when this body has skin constraints from a Skin Source, or from pinned vertices with a Pin Anchor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasSkinning { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_MeshParticleCount_" data-uid="Jolt.Physics.SoftPhysicsBody.MeshParticleCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_MeshParticleCount" data-uid="Jolt.Physics.SoftPhysicsBody.MeshParticleCount">
+    <span dir="auto">MeshParticleCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of particles that come from mesh vertices, without the volume center particle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int MeshParticleCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_MotionProperties_" data-uid="Jolt.Physics.SoftPhysicsBody.MotionProperties*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_MotionProperties" data-uid="Jolt.Physics.SoftPhysicsBody.MotionProperties">
+    <span dir="auto">MotionProperties</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Live <a class="xref" href="native/Jolt.Physics.SoftBodyMotionProperties.html">SoftBodyMotionProperties</a> for this body. Null until the body exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodyMotionProperties MotionProperties { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SoftBodyMotionProperties.html">SoftBodyMotionProperties</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_NumIterations_" data-uid="Jolt.Physics.SoftPhysicsBody.NumIterations*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_NumIterations" data-uid="Jolt.Physics.SoftPhysicsBody.NumIterations">
+    <span dir="auto">NumIterations</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Solver iterations per step. Applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint NumIterations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OtherBodyInverseInertiaScale_" data-uid="Jolt.Physics.SoftPhysicsBody.OtherBodyInverseInertiaScale*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OtherBodyInverseInertiaScale" data-uid="Jolt.Physics.SoftPhysicsBody.OtherBodyInverseInertiaScale">
+    <span dir="auto">OtherBodyInverseInertiaScale</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contact inverse inertia scale for the other body. At 0 the soft body cannot spin it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float OtherBodyInverseInertiaScale { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OtherBodyInverseMassScale_" data-uid="Jolt.Physics.SoftPhysicsBody.OtherBodyInverseMassScale*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OtherBodyInverseMassScale" data-uid="Jolt.Physics.SoftPhysicsBody.OtherBodyInverseMassScale">
+    <span dir="auto">OtherBodyInverseMassScale</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contact inverse mass scale for the other body. At 0 the soft body cannot push it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float OtherBodyInverseMassScale { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_PinAnchor_" data-uid="Jolt.Physics.SoftPhysicsBody.PinAnchor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_PinAnchor" data-uid="Jolt.Physics.SoftPhysicsBody.PinAnchor">
+    <span dir="auto">PinAnchor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Transform the pinned vertices follow, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Transform PinAnchor { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform">Transform</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_Pressure_" data-uid="Jolt.Physics.SoftPhysicsBody.Pressure*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_Pressure" data-uid="Jolt.Physics.SoftPhysicsBody.Pressure">
+    <span dir="auto">Pressure</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Internal pressure for balloons. Applies live and wakes the body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Pressure { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_RenderMode_" data-uid="Jolt.Physics.SoftPhysicsBody.RenderMode*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_RenderMode" data-uid="Jolt.Physics.SoftPhysicsBody.RenderMode">
+    <span dir="auto">RenderMode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Render mode. Changing it takes effect on the next <a class="xref" href="Jolt.Physics.SoftPhysicsBody.html#Jolt_Physics_SoftPhysicsBody_Rebuild">Rebuild()</a> or enable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftPhysicsBody.MeshRenderMode RenderMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>.<a class="xref" href="Jolt.Physics.SoftPhysicsBody.MeshRenderMode.html">MeshRenderMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_ReportContacts_" data-uid="Jolt.Physics.SoftPhysicsBody.ReportContacts*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ReportContacts" data-uid="Jolt.Physics.SoftPhysicsBody.ReportContacts">
+    <span dir="auto">ReportContacts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collect per-vertex contacts each step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ReportContacts { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SensorContacts_" data-uid="Jolt.Physics.SoftPhysicsBody.SensorContacts*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SensorContacts" data-uid="Jolt.Physics.SoftPhysicsBody.SensorContacts">
+    <span dir="auto">SensorContacts</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sensor bodies this soft body overlapped in the last physics step. Main thread only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IReadOnlyList&lt;BodyID&gt; SensorContacts { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SharedSettings_" data-uid="Jolt.Physics.SoftPhysicsBody.SharedSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SharedSettings" data-uid="Jolt.Physics.SoftPhysicsBody.SharedSettings">
+    <span dir="auto">SharedSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The live shared settings with the topology and constraints. Null until created. Do not modify while simulating.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings SharedSettings { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_ShouldSyncTransform_" data-uid="Jolt.Physics.SoftPhysicsBody.ShouldSyncTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ShouldSyncTransform" data-uid="Jolt.Physics.SoftPhysicsBody.ShouldSyncTransform">
+    <span dir="auto">ShouldSyncTransform</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the simulation should write the body's pose back to its Transform. False on the base class.
+Subclasses that move with the simulation override it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool ShouldSyncTransform { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SkinnedMaxDistanceMultiplier_" data-uid="Jolt.Physics.SoftPhysicsBody.SkinnedMaxDistanceMultiplier*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SkinnedMaxDistanceMultiplier" data-uid="Jolt.Physics.SoftPhysicsBody.SkinnedMaxDistanceMultiplier">
+    <span dir="auto">SkinnedMaxDistanceMultiplier</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Multiplies every vertex's skin max distance. 0 is hard skinned and 1 is as authored. Applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float SkinnedMaxDistanceMultiplier { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SkinSource_" data-uid="Jolt.Physics.SoftPhysicsBody.SkinSource*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SkinSource" data-uid="Jolt.Physics.SoftPhysicsBody.SkinSource">
+    <span dir="auto">SkinSource</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The animated renderer this cloth is skinned to, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SkinnedMeshRenderer SkinSource { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/skinnedmeshrenderer">SkinnedMeshRenderer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SoftBodyInverseMassScale_" data-uid="Jolt.Physics.SoftPhysicsBody.SoftBodyInverseMassScale*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SoftBodyInverseMassScale" data-uid="Jolt.Physics.SoftPhysicsBody.SoftBodyInverseMassScale">
+    <span dir="auto">SoftBodyInverseMassScale</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contact inverse mass scale for the particles. Read by the solver thread each step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float SoftBodyInverseMassScale { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_UpdatePosition_" data-uid="Jolt.Physics.SoftPhysicsBody.UpdatePosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_UpdatePosition" data-uid="Jolt.Physics.SoftPhysicsBody.UpdatePosition">
+    <span dir="auto">UpdatePosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>When true, the body and this GameObject move with the center of the particles every step. Turn it off for a soft
+body that hangs from a fixed point. On by default and applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UpdatePosition { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_VertexCount_" data-uid="Jolt.Physics.SoftPhysicsBody.VertexCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_VertexCount" data-uid="Jolt.Physics.SoftPhysicsBody.VertexCount">
+    <span dir="auto">VertexCount</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of particles in the live body. Welded vertices count once, plus the volume center particle if
+there is one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int VertexCount { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_VertexRadius_" data-uid="Jolt.Physics.SoftPhysicsBody.VertexRadius*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_VertexRadius" data-uid="Jolt.Physics.SoftPhysicsBody.VertexRadius">
+    <span dir="auto">VertexRadius</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Per-particle collision radius. Applies live.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float VertexRadius { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_Volume_" data-uid="Jolt.Physics.SoftPhysicsBody.Volume*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_Volume" data-uid="Jolt.Physics.SoftPhysicsBody.Volume">
+    <span dir="auto">Volume</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Current volume, negative if the mesh is inside-out. Useful for tuning pressure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Volume { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_CreateSettingsAndBody_" data-uid="Jolt.Physics.SoftPhysicsBody.CreateSettingsAndBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_CreateSettingsAndBody" data-uid="Jolt.Physics.SoftPhysicsBody.CreateSettingsAndBody">
+    <span dir="auto">CreateSettingsAndBody()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds the body creation settings from this component and creates the native body without adding it to the
+world. Return the new id, or an invalid id when the body cannot be built yet.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override BodyID CreateSettingsAndBody()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetParticleIndex_" data-uid="Jolt.Physics.SoftPhysicsBody.GetParticleIndex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetParticleIndex_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.GetParticleIndex(System.Int32)">
+    <span dir="auto">GetParticleIndex(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps a render mesh vertex index to its particle index. Welded vertices share one particle. Returns -1 if out of range.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetParticleIndex(int meshVertexIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>meshVertexIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetVertexHasContact_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexHasContact*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetVertexHasContact_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexHasContact(System.Int32)">
+    <span dir="auto">GetVertexHasContact(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the particle touched something in the last step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GetVertexHasContact(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetVertexPosition_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetVertexPosition_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexPosition(System.Int32)">
+    <span dir="auto">GetVertexPosition(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Position of a particle relative to the body's center of mass transform.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 GetVertexPosition(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetVertexPositions_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexPositions*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetVertexPositions_UnityEngine_Vector3___System_Boolean_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexPositions(UnityEngine.Vector3[],System.Boolean)">
+    <span dir="auto">GetVertexPositions(Vector3[], bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copies every particle position into <code class="paramref">positions</code> with one native call. Positions are
+world space if <code class="paramref">worldSpace</code>, else relative to the center of mass. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetVertexPositions(Vector3[] positions, bool worldSpace = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>positions</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a>[]</dt>
+    <dd></dd>
+    <dt><code>worldSpace</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetVertexVelocity_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetVertexVelocity_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexVelocity(System.Int32)">
+    <span dir="auto">GetVertexVelocity(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Velocity of a particle in world space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 GetVertexVelocity(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_GetVertexWorldPosition_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexWorldPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_GetVertexWorldPosition_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.GetVertexWorldPosition(System.Int32)">
+    <span dir="auto">GetVertexWorldPosition(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World space position of a particle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 GetVertexWorldPosition(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_IsTouching_" data-uid="Jolt.Physics.SoftPhysicsBody.IsTouching*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_IsTouching_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.SoftPhysicsBody.IsTouching(Jolt.Physics.BodyID)">
+    <span dir="auto">IsTouching(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the body with <code class="paramref">other</code> touched this soft body in the last step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsTouching(BodyID other)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>other</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_IsVertexPinned_" data-uid="Jolt.Physics.SoftPhysicsBody.IsVertexPinned*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_IsVertexPinned_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.IsVertexPinned(System.Int32)">
+    <span dir="auto">IsVertexPinned(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if the particle currently has inverse mass 0.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsVertexPinned(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OnBuildSharedSettings_" data-uid="Jolt.Physics.SoftPhysicsBody.OnBuildSharedSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OnBuildSharedSettings_Jolt_Physics_SoftBodySharedSettings_" data-uid="Jolt.Physics.SoftPhysicsBody.OnBuildSharedSettings(Jolt.Physics.SoftBodySharedSettings)">
+    <span dir="auto">OnBuildSharedSettings(SoftBodySharedSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called after the mesh topology, generated constraints, volume and skin constraints were added and before
+<a class="xref" href="native/Jolt.Physics.SoftBodySharedSettings.html#Jolt_Physics_SoftBodySharedSettings_Optimize">Optimize()</a>. Override it to add your own constraints, such as rods, extra
+edges or per-vertex compliance. Particle indices are those of <a class="xref" href="Jolt.Physics.SoftPhysicsBody.html#Jolt_Physics_SoftPhysicsBody_GetParticleIndex_System_Int32_">GetParticleIndex(int)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnBuildSharedSettings(SoftBodySharedSettings settings)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="native/Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OnDestroy_" data-uid="Jolt.Physics.SoftPhysicsBody.OnDestroy*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OnDestroy" data-uid="Jolt.Physics.SoftPhysicsBody.OnDestroy">
+    <span dir="auto">OnDestroy()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes and destroys the native body, then lets the shapes under this GameObject become static colliders
+of their own. Overrides must call base.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnDestroy()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OnDisable_" data-uid="Jolt.Physics.SoftPhysicsBody.OnDisable*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OnDisable" data-uid="Jolt.Physics.SoftPhysicsBody.OnDisable">
+    <span dir="auto">OnDisable()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes the body from the world and wakes the bodies around it. The native body is kept so enabling the
+component again is cheap. Overrides must call base.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnDisable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OnEnable_" data-uid="Jolt.Physics.SoftPhysicsBody.OnEnable*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OnEnable" data-uid="Jolt.Physics.SoftPhysicsBody.OnEnable">
+    <span dir="auto">OnEnable()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the body to the world. It creates the body first when Jolt was not running at Awake or the body
+belonged to a world that has since shut down. Overrides must call base.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnEnable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_OnNativeBodyDestroyed_" data-uid="Jolt.Physics.SoftPhysicsBody.OnNativeBodyDestroyed*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_OnNativeBodyDestroyed" data-uid="Jolt.Physics.SoftPhysicsBody.OnNativeBodyDestroyed">
+    <span dir="auto">OnNativeBodyDestroyed()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Subclass hook called after the native body has been destroyed but before a new one is created. Override it
+to clear cached sub-object wrappers such as <a class="xref" href="native/Jolt.Physics.MotionProperties.html">MotionProperties</a> so they refresh against the new body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnNativeBodyDestroyed()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_PinVertex_" data-uid="Jolt.Physics.SoftPhysicsBody.PinVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_PinVertex_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.PinVertex(System.Int32)">
+    <span dir="auto">PinVertex(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pins a particle at runtime by setting its inverse mass to 0.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void PinVertex(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_Rebuild_" data-uid="Jolt.Physics.SoftPhysicsBody.Rebuild*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_Rebuild" data-uid="Jolt.Physics.SoftPhysicsBody.Rebuild">
+    <span dir="auto">Rebuild()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Destroys the native body and builds it again from the current authored settings. Use it after changing the
+source mesh, pinning, skinning or constraint settings at runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Rebuild()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_ResetToSkinnedPose_" data-uid="Jolt.Physics.SoftPhysicsBody.ResetToSkinnedPose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ResetToSkinnedPose" data-uid="Jolt.Physics.SoftPhysicsBody.ResetToSkinnedPose">
+    <span dir="auto">ResetToSkinnedPose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Snaps every skinned or anchored vertex onto its target and clears its velocity. Use it after teleporting a character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetToSkinnedPose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_SetVertexVelocity_" data-uid="Jolt.Physics.SoftPhysicsBody.SetVertexVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_SetVertexVelocity_System_Int32_UnityEngine_Vector3_" data-uid="Jolt.Physics.SoftPhysicsBody.SetVertexVelocity(System.Int32,UnityEngine.Vector3)">
+    <span dir="auto">SetVertexVelocity(int, Vector3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets a particle's velocity in world space and wakes the body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetVertexVelocity(int particleIndex, Vector3 velocity)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>velocity</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_ToNativeForce_" data-uid="Jolt.Physics.SoftPhysicsBody.ToNativeForce*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ToNativeForce_Unity_Mathematics_float3__" data-uid="Jolt.Physics.SoftPhysicsBody.ToNativeForce(Unity.Mathematics.float3@)">
+    <span dir="auto">ToNativeForce(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts a world-space force to the frame Jolt expects for this body type. The default is world space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override float3 ToNativeForce(in float3 force)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>force</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftPhysicsBody_UnpinVertex_" data-uid="Jolt.Physics.SoftPhysicsBody.UnpinVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_UnpinVertex_System_Int32_" data-uid="Jolt.Physics.SoftPhysicsBody.UnpinVertex(System.Int32)">
+    <span dir="auto">UnpinVertex(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unpins a particle at runtime and restores its inverse mass from creation. A particle that was pinned at
+creation gets <code>Vertex Inverse Mass</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UnpinVertex(int particleIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>particleIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_BodyContactEnter" data-uid="Jolt.Physics.SoftPhysicsBody.BodyContactEnter">
+    <span dir="auto">BodyContactEnter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called on the main thread when a body starts touching this soft body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;SoftPhysicsBody, BodyID&gt; BodyContactEnter</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>, <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_BodyContactExit" data-uid="Jolt.Physics.SoftPhysicsBody.BodyContactExit">
+    <span dir="auto">BodyContactExit</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called on the main thread when a body stops touching this soft body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;SoftPhysicsBody, BodyID&gt; BodyContactExit</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;<a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>, <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ContactsUpdated" data-uid="Jolt.Physics.SoftPhysicsBody.ContactsUpdated">
+    <span dir="auto">ContactsUpdated</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called on the main thread after each physics step in which this soft body touched something or stopped touching.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action&lt;SoftPhysicsBody&gt; ContactsUpdated</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_SoftPhysicsBody_ContactValidate" data-uid="Jolt.Physics.SoftPhysicsBody.ContactValidate">
+    <span dir="auto">ContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called on a Jolt worker thread when this soft body's bounds start overlapping another body, after the
+Rigid Body Interaction settings were applied. Change the settings or return RejectContact.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event SoftPhysicsBody.ContactValidateHandler ContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>.<a class="xref" href="Jolt.Physics.SoftPhysicsBody.ContactValidateHandler.html">ContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

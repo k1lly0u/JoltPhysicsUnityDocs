@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Jolt.Physics.Characters | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Jolt.Physics.Characters | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Characters">
+
+  <h1 id="Jolt_Physics_Characters" data-uid="Jolt.Physics.Characters" class="text-break">Namespace Jolt.Physics.Characters</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.JoltControllerColliderHit.html">JoltControllerColliderHit</a></dt>
+      <dd><p>Passed to <code>OnJoltControllerColliderHit</code> when a <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a> hits something while
+moving, like Unity's <code>ControllerColliderHit</code>. The instance is reused, so copy what you need.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html">PhysicsCharacter</a></dt>
+      <dd><p>Rigid body character. It is a real dynamic Jolt body with ground detection, and its rotation is locked by
+default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with
+<a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SimpleMove_UnityEngine_Vector3_">SimpleMove(Vector3)</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_velocity">velocity</a> and <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_Jump_System_Single_System_Boolean_">Jump(float, bool)</a>. Use it for AI and NPCs. For a precise
+player controller with stair walking see <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a>.</p>
+<p>Its body has no PhysicsBody component. <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_TryGetFromBodyID_Jolt_Physics_BodyID_Jolt_Physics_Characters_PhysicsCharacterBase__">TryGetFromBodyID(BodyID, out PhysicsCharacterBase)</a> maps it back.</p>
+<p><a href="https://jrouwe.github.io/JoltPhysics/class_character.html">https://jrouwe.github.io/JoltPhysics/class_character.html</a></p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html">PhysicsCharacterBase</a></dt>
+      <dd><p>Common <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour">MonoBehaviour</a> base for both the rigid body <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html">PhysicsCharacter</a> and
+<a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a>. Wraps a Jolt <a class="xref" href="native/Jolt.Physics.CharacterBase.html">CharacterBase</a> and handles the shared parts,
+which are the up direction, slope limit, supporting volume and the collision shape.</p>
+<p>The shape is the assigned <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>, else a <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a> on this GameObject,
+else a built-in capsule made from <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_height">height</a> and <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_radius">radius</a> like Unity's CharacterController.</p>
+<p><a href="https://jrouwe.github.io/JoltPhysics/class_character_base.html">https://jrouwe.github.io/JoltPhysics/class_character_base.html</a></p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterFilters.html">PhysicsCharacterFilters</a></dt>
+      <dd><p>Shared <a class="xref" href="native/Jolt.Physics.BodyFilter.html">BodyFilter</a> and <a class="xref" href="native/Jolt.Physics.ShapeFilter.html">ShapeFilter</a> that accept everything, backed by managed
+<a class="xref" href="native/Jolt.Physics.BodyFilterEvents.html">BodyFilterEvents</a> and <a class="xref" href="native/Jolt.Physics.ShapeFilterEvents.html">ShapeFilterEvents</a> with no handlers. Characters pass null
+filters by default, which Jolt treats the same way without calling into C#. Use these as a starting point
+when you need a managed filter object, for example for <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_BodyFilterOverride">BodyFilterOverride</a>.</p>
+<p>
+The cached instances are cleared on <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_OnShutdown">OnShutdown</a> so stale native handles are not handed out
+after Jolt shuts down and initializes again, as in play sessions without domain reload or an editor restart.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a></dt>
+      <dd><p>Jolt's virtual character. A player-style controller that moves by collision checks instead of being simulated,
+with stair walking, slope limits, moving platforms and character-vs-character collision. Use it like Unity's
+<code>CharacterController</code>.</p>
+<pre><code class="lang-csharp">JoltCollisionFlags flags = character.Move(velocity * Time.deltaTime);
+if (character.isGrounded) ...</code></pre>
+<p>There are two ways to drive it. In Unity style you call <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_Move_UnityEngine_Vector3_">Move(Vector3)</a> or <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_SimpleMove_UnityEngine_Vector3_">SimpleMove(Vector3)</a>,
+usually from Update. The character moves right away and its Transform is updated. The first call turns the
+automatic update off. In velocity style you leave <code>Auto Update</code> on, set <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_DesiredVelocity">DesiredVelocity</a> and
+call <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_Jump_System_Single_">Jump(float)</a>. Every fixed step the character is moved with gravity, ground velocity and jumping
+handled the way Jolt's samples do.</p>
+<p>The Transform drives the pose between updates. Moving or rotating the Transform from script moves the
+character there before its next update, so parenting the character to a moving object works.</p>
+<p>Hit objects get <code>OnJoltCollisionEnter/Stay/Exit</code>, and trigger messages when the character has no
+inner body. The character's own GameObject gets the same messages plus <code>OnJoltControllerColliderHit</code>.
+The C# events are <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactAdded">ContactAdded</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactPersisted">ContactPersisted</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactRemoved">ContactRemoved</a> and
+<a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ControllerColliderHit">ControllerColliderHit</a>. The hooks <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactValidate">ContactValidate</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactSettings">ContactSettings</a> and
+<a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_AdjustBodyVelocity">AdjustBodyVelocity</a> run inside the Jolt update. The raw Jolt listener is
+<a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactListener">ContactListener</a>.</p>
+<p><a href="https://jrouwe.github.io/JoltPhysics/class_character_virtual.html">https://jrouwe.github.io/JoltPhysics/class_character_virtual.html</a></p>
+</dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterCollisionHitInfo.html">CharacterCollisionHitInfo</a></dt>
+      <dd><p>One hit of <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_CheckCollision_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_System_Single_Jolt_Physics_Shape_System_Span_Jolt_Physics_CharacterCollisionHit__">CheckCollision(Vector3, Quaternion, Vector3, float, Shape, Span&lt;CharacterCollisionHit&gt;)</a> or <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_CheckCollision_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_System_Single_Jolt_Physics_Shape_System_Span_Jolt_Physics_CharacterCollisionHit__">CheckCollision(Vector3, Quaternion, Vector3, float, Shape, Span&lt;CharacterCollisionHit&gt;)</a>, in Unity types.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterContactInfo.html">CharacterContactInfo</a></dt>
+      <dd><p>A contact between a virtual character and a body or another virtual character, in Unity types. Wraps Jolt's
+<code>CharacterContact</code>, which <a class="xref" href="Jolt.Physics.Characters.CharacterContactInfo.html#Jolt_Physics_Characters_CharacterContactInfo_Raw">Raw</a> returns.</p>
+</dd>
+    </dl>
+    <h3 id="interfaces">
+Interfaces
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.IJoltControllerColliderHitHandler.html">IJoltControllerColliderHitHandler</a></dt>
+      <dd><p>Implement on a script next to a <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a> to be told about every hit during a move.
+This is Jolt's version of <code>OnControllerColliderHit</code>. A method <code>void OnJoltControllerColliderHit(JoltControllerColliderHit hit)</code>
+works too, without the interface.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.JoltCollisionFlags.html">JoltCollisionFlags</a></dt>
+      <dd><p>Which parts of a <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a> collided during its last move. Same values as Unity's
+<code>CollisionFlags</code>, so <code>(int)flags</code> converts between the two.</p>
+</dd>
+    </dl>
+    <h3 id="delegates">
+Delegates
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterAdjustBodyVelocityCallback.html">CharacterAdjustBodyVelocityCallback</a></dt>
+      <dd><p>Called inside Jolt's character update to change the velocity of a body as the character sees it
+for conveyor belts. The body is locked, so read it but do not change the physics world.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterContactEventHandler.html">CharacterContactEventHandler</a></dt>
+      <dd><p>Raised on the main thread after the character update for each contact Jolt added or kept.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterContactRemovedHandler.html">CharacterContactRemovedHandler</a></dt>
+      <dd><p>Raised on the main thread after the character update for each contact Jolt removed. For body contacts
+<code class="paramref">body</code> is set. For character contacts <code class="paramref">otherCharacter</code> is set.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterContactSettingsCallback.html">CharacterContactSettingsCallback</a></dt>
+      <dd><p>Called inside Jolt's character update when a contact is added or persists, so the settings can be
+changed, for example to stop a crate from being pushed. Do not change the physics world here.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Characters.CharacterContactValidateCallback.html">CharacterContactValidateCallback</a></dt>
+      <dd><p>Called inside Jolt's character update to accept or reject a contact, for example for one-way platforms.
+Do not change the physics world here.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

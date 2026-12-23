@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class JoltEditorBase | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class JoltEditorBase | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Base class for all Jolt component inspectors.  Derived inspectors can override  to add controls to the header bar, and  to add debug info, gizmo toggles or rebuild buttons below the default field list. A fully custom layout can override , but should still call  first so all Jolt inspectors look the same.   With several targets selected, conditions are evaluated on the first target. Unity&#39;s SerializedProperty system then handles mixed values across the rest of the selection, as in a default inspector.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Editor.JoltEditorBase">
+
+
+
+  <h1 id="Jolt_Physics_Editor_JoltEditorBase" data-uid="Jolt.Physics.Editor.JoltEditorBase" class="text-break">
+    <span dir="auto">Class JoltEditorBase</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a>.<a class="xref" href="Jolt.Physics.Editor.html">Editor</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Base class for all Jolt component inspectors.</p>
+<p>
+Derived inspectors can override <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawHeaderExtras_UnityEngine_Rect_">DrawHeaderExtras(Rect)</a> to add controls to the header bar, and
+<a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawAdditionalGUI">DrawAdditionalGUI()</a> to add debug info, gizmo toggles or rebuild buttons below the default field
+list. A fully custom layout can override <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_OnInspectorGUI">OnInspectorGUI()</a>, but should still call
+<a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawJoltHeader">DrawJoltHeader()</a> first so all Jolt inspectors look the same.
+</p>
+<p>
+With several targets selected, conditions are evaluated on the first target. Unity's SerializedProperty
+system then handles mixed values across the rest of the selection, as in a default inspector.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[CanEditMultipleObjects]
+public abstract class JoltEditorBase : Editor</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object">Object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/scriptableobject">ScriptableObject</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor">Editor</a></div>
+      <div><span class="xref">JoltEditorBase</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/savechanges">Editor.SaveChanges()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/discardchanges">Editor.DiscardChanges()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateEditorWithContext(Object[], Object, Type)</a>
+    </div>
+    <div>
+      <span class="xref">Editor.CreateEditorWithContext(Object[], Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateCachedEditorWithContext(Object, Object, Type, ref Editor)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateCachedEditorWithContext(Object[], Object, Type, ref Editor)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateCachedEditor(Object, Type, ref Editor)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateCachedEditor(Object[], Type, ref Editor)</a>
+    </div>
+    <div>
+      <span class="xref">Editor.CreateEditor(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateEditor(Object, Type)</a>
+    </div>
+    <div>
+      <span class="xref">Editor.CreateEditor(Object[])</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Editor.CreateEditor(Object[], Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Editor.DrawPropertiesExcluding(SerializedObject, params string[])</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/drawdefaultinspector">Editor.DrawDefaultInspector()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/repaint">Editor.Repaint()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/createinspectorgui">Editor.CreateInspectorGUI()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/drawheader">Editor.DrawHeader()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/onheadergui">Editor.OnHeaderGUI()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/shouldhideopenbutton">Editor.ShouldHideOpenButton()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/drawfoldoutinspector">Editor.DrawFoldoutInspector(Object, ref Editor)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/haspreviewgui">Editor.HasPreviewGUI()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/createpreview">Editor.CreatePreview(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/getpreviewtitle">Editor.GetPreviewTitle()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Editor.RenderStaticPreview(string, Object[], int, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/onpreviewgui">Editor.OnPreviewGUI(Rect, GUIStyle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/oninteractivepreviewgui">Editor.OnInteractivePreviewGUI(Rect, GUIStyle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/onpreviewsettings">Editor.OnPreviewSettings()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/getinfostring">Editor.GetInfoString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/drawpreview">Editor.DrawPreview(Rect)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/reloadpreviewinstances">Editor.ReloadPreviewInstances()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/usedefaultmargins">Editor.UseDefaultMargins()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/movenexttarget">Editor.MoveNextTarget()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/resettarget">Editor.ResetTarget()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/hasunsavedchanges">Editor.hasUnsavedChanges</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/savechangesmessage">Editor.saveChangesMessage</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/target">Editor.target</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/targets">Editor.targets</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/serializedobject">Editor.serializedObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/editor/finisheddefaultheadergui">Editor.finishedDefaultHeaderGUI</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/scriptableobject/setdirty">ScriptableObject.SetDirty()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">ScriptableObject.CreateInstance(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">ScriptableObject.CreateInstance(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/scriptableobject/createinstance">ScriptableObject.CreateInstance&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getentityid">Object.GetEntityId()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getinstanceid">Object.GetInstanceID()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/gethashcode">Object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Scene)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate(Object, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate&lt;T&gt;(T, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.Destroy(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Destroy(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.DestroyImmediate(Object, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyImmediate(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/dontdestroyonload">Object.DontDestroyOnLoad(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.DestroyObject(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyObject(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindSceneObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeIncludingAssets(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsoftype">Object.FindObjectsOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectsOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectoftype">Object.FindObjectOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeAll(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/tostring">Object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/name">Object.name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/hideflags">Object.hideFlags</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_DrawAdditionalGUI_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawAdditionalGUI*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_DrawAdditionalGUI" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawAdditionalGUI">
+    <span dir="auto">DrawAdditionalGUI()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to draw extra controls below the default field list.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void DrawAdditionalGUI()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_DrawDefaultJoltGUI_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawDefaultJoltGUI*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_DrawDefaultJoltGUI" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawDefaultJoltGUI">
+    <span dir="auto">DrawDefaultJoltGUI()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the serialized properties, honoring the visibility and enable attributes,
+<a class="xref" href="Jolt.Physics.HideInheritedFieldsAttribute.html">HideInheritedFieldsAttribute</a> and <a class="xref" href="Jolt.Physics.GroupAttribute.html">GroupAttribute</a>. Works like
+<code>DrawDefaultInspector</code> with attribute filtering and grouping across the class hierarchy.
+Override <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_ShouldHide_UnityEditor_SerializedProperty_">ShouldHide(SerializedProperty)</a> to add inspector rules on top of the attributes.</p>
+<p>Serialized properties with the same <code>[Group("name")]</code> are drawn together under one bold,
+underlined header. The group sits where its first field is declared, and the later members are pulled
+up under that header. Ungrouped fields stay where they are.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void DrawDefaultJoltGUI()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_DrawHeaderExtras_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawHeaderExtras*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_DrawHeaderExtras_UnityEngine_Rect_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawHeaderExtras(UnityEngine.Rect)">
+    <span dir="auto">DrawHeaderExtras(Rect)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to draw extra controls such as status text or small toggles inside the header rect.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void DrawHeaderExtras(Rect headerRect)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>headerRect</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/rect">Rect</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_DrawJoltHeader_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawJoltHeader*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_DrawJoltHeader" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawJoltHeader">
+    <span dir="auto">DrawJoltHeader()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the black title bar at the top of the inspector. Safe to call from a fully custom
+<a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_OnInspectorGUI">OnInspectorGUI()</a> override.</p>
+<p>The component name is on the top line in bold, with each wrapped native class name on its own
+line below in a smaller, dimmer font. On the right are the Help, Jolt and Source buttons, each left out
+when its URL is missing. Help opens the component's page on this package's documentation site, Jolt opens
+the Jolt docs page of the native class and Source opens its C++ source.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void DrawJoltHeader()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_DrawSceneOverlay_" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawSceneOverlay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_DrawSceneOverlay" data-uid="Jolt.Physics.Editor.JoltEditorBase.DrawSceneOverlay">
+    <span dir="auto">DrawSceneOverlay()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called on every scene view GUI event, Repaint included, while this editor's target is selected,
+inside an open <span class="xref">Jolt.Physics.Editor.JoltSceneDraw.Scope</span>. Override to draw shapes, constraints or debug
+visuals with <span class="xref">Jolt.Physics.Editor.JoltSceneDraw</span>. Primitives flush when the scope disposes, and events other
+than Repaint skip the GPU upload.</p>
+<p>Empty by default, so editors that don't draw in the scene view pay nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void DrawSceneOverlay()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_OnDisable_" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnDisable*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_OnDisable" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnDisable">
+    <span dir="auto">OnDisable()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unsubscribes what <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_OnEnable">OnEnable()</a> subscribed when the editor is destroyed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnDisable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_OnEnable_" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnEnable*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_OnEnable" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnEnable">
+    <span dir="auto">OnEnable()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Subscribes to <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/sceneview/duringscenegui">duringSceneGui</a> so <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawSceneOverlay">DrawSceneOverlay()</a> runs on every
+scene view repaint. Derived editors with their own enable logic should override this and call
+<code>base.OnEnable()</code> first, or scene view drawing won't run for that editor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual void OnEnable()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_OnInspectorGUI_" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnInspectorGUI*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_OnInspectorGUI" data-uid="Jolt.Physics.Editor.JoltEditorBase.OnInspectorGUI">
+    <span dir="auto">OnInspectorGUI()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void OnInspectorGUI()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_RequiresConstantRepaint_" data-uid="Jolt.Physics.Editor.JoltEditorBase.RequiresConstantRepaint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_RequiresConstantRepaint" data-uid="Jolt.Physics.Editor.JoltEditorBase.RequiresConstantRepaint">
+    <span dir="auto">RequiresConstantRepaint()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opts into Unity's editor repaint loop of about 10 Hz in play mode, so the runtime stats panels update
+live without calling <code>Repaint()</code> every frame. 10 Hz is cheap enough not to contend with the physics
+step's body locks, even with several inspectors visible.</p>
+<p>Override to return <code>false</code> if a subclass shows no live data, which saves a few repaints per
+second. Override to always return <code>true</code> if your inspector needs to redraw in edit mode too.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool RequiresConstantRepaint()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_ShouldDrawSceneOverlay_" data-uid="Jolt.Physics.Editor.JoltEditorBase.ShouldDrawSceneOverlay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_ShouldDrawSceneOverlay" data-uid="Jolt.Physics.Editor.JoltEditorBase.ShouldDrawSceneOverlay">
+    <span dir="auto">ShouldDrawSceneOverlay()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checked before <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawSceneOverlay">DrawSceneOverlay()</a> runs. Override to skip scene view drawing in some
+cases, for example a shape that a decorator sibling draws instead. Returns true by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool ShouldDrawSceneOverlay()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Editor_JoltEditorBase_ShouldHide_" data-uid="Jolt.Physics.Editor.JoltEditorBase.ShouldHide*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Editor_JoltEditorBase_ShouldHide_UnityEditor_SerializedProperty_" data-uid="Jolt.Physics.Editor.JoltEditorBase.ShouldHide(UnityEditor.SerializedProperty)">
+    <span dir="auto">ShouldHide(SerializedProperty)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to add hiding rules that depend on context the attributes can't express, such as hiding a
+field when the GameObject has no MeshFilter. Return true to hide, or false to leave it to the attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected virtual bool ShouldHide(SerializedProperty property)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>property</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/serializedproperty">SerializedProperty</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

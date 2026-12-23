@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PhysicsWorld | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PhysicsWorld | Jolt Physics for Unity ">
+      
+      <meta name="description" content="One running Jolt simulation. It owns the native physics system, job system and temp allocator, steps the simulation from Unity&#39;s FixedUpdate and writes the results back to Transforms.  creates it and  returns the running one, so you rarely create one yourself.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.PhysicsWorld">
+
+
+
+  <h1 id="Jolt_Physics_PhysicsWorld" data-uid="Jolt.Physics.PhysicsWorld" class="text-break">
+    <span dir="auto">Class PhysicsWorld</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>One running Jolt simulation. It owns the native physics system, job system and temp allocator, steps the
+simulation from Unity's FixedUpdate and writes the results back to Transforms. <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Initialize_Jolt_Physics_Configuration_JoltConfiguration_">Initialize(JoltConfiguration)</a>
+creates it and <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_PhysicsWorld">PhysicsWorld</a> returns the running one, so you rarely create one yourself.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PhysicsWorld : IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PhysicsWorld</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsWorld__ctor_" data-uid="Jolt.Physics.PhysicsWorld.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld__ctor_Jolt_Physics_Configuration_JoltConfiguration_" data-uid="Jolt.Physics.PhysicsWorld.#ctor(Jolt.Physics.Configuration.JoltConfiguration)">
+    <span dir="auto">PhysicsWorld(JoltConfiguration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the native physics system from <code class="paramref">configuration</code> and hooks the world into Unity's
+player loop so it steps every FixedUpdate. Each new world gets a new <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_Generation">Generation</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsWorld(JoltConfiguration configuration)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configuration</code> <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsWorld_Configuration_" data-uid="Jolt.Physics.PhysicsWorld.Configuration*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_Configuration" data-uid="Jolt.Physics.PhysicsWorld.Configuration">
+    <span dir="auto">Configuration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configuration this world was created from.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JoltConfiguration Configuration { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_CurrentGeneration_" data-uid="Jolt.Physics.PhysicsWorld.CurrentGeneration*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_CurrentGeneration" data-uid="Jolt.Physics.PhysicsWorld.CurrentGeneration">
+    <span dir="auto">CurrentGeneration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Generation of the running world, or 0 when no world is running.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int CurrentGeneration { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_Generation_" data-uid="Jolt.Physics.PhysicsWorld.Generation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_Generation" data-uid="Jolt.Physics.PhysicsWorld.Generation">
+    <span dir="auto">Generation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unique, increasing number of this world, never 0. Components remember the generation they created
+their native objects in and ignore those objects once a different world is running.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int Generation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_IsInitialized_" data-uid="Jolt.Physics.PhysicsWorld.IsInitialized*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_IsInitialized" data-uid="Jolt.Physics.PhysicsWorld.IsInitialized">
+    <span dir="auto">IsInitialized</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the world has a physics system and job system, which means it has not been disposed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInitialized { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_PhysicsSystem_" data-uid="Jolt.Physics.PhysicsWorld.PhysicsSystem*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_PhysicsSystem" data-uid="Jolt.Physics.PhysicsWorld.PhysicsSystem">
+    <span dir="auto">PhysicsSystem</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native physics system this world steps. Null after <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_Dispose">Dispose()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsSystem PhysicsSystem { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_TempAllocator_" data-uid="Jolt.Physics.PhysicsWorld.TempAllocator*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_TempAllocator" data-uid="Jolt.Physics.PhysicsWorld.TempAllocator">
+    <span dir="auto">TempAllocator</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The scratch allocator handed to Jolt for each step. Its size comes from the configuration. Pass it to Jolt
+calls that ask for a temp allocator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TempAllocator TempAllocator { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.TempAllocator.html">TempAllocator</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsWorld_Dispose_" data-uid="Jolt.Physics.PhysicsWorld.Dispose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_Dispose" data-uid="Jolt.Physics.PhysicsWorld.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Takes the world out of the player loop, clears the static tick events and frees every native object it owns.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_IsCurrentGeneration_" data-uid="Jolt.Physics.PhysicsWorld.IsCurrentGeneration*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_IsCurrentGeneration_System_Int32_" data-uid="Jolt.Physics.PhysicsWorld.IsCurrentGeneration(System.Int32)">
+    <span dir="auto">IsCurrentGeneration(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when <code class="paramref">generation</code> is the generation of the running world.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsCurrentGeneration(int generation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>generation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_IsSyncedBody_" data-uid="Jolt.Physics.PhysicsWorld.IsSyncedBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_IsSyncedBody_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsWorld.IsSyncedBody(Jolt.Physics.BodyID)">
+    <span dir="auto">IsSyncedBody(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the body is registered with the transform sync in a non-static mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSyncedBody(BodyID bodyID)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_NotifyTeleported_" data-uid="Jolt.Physics.PhysicsWorld.NotifyTeleported*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_NotifyTeleported_Jolt_Physics_BodyID_Unity_Mathematics_float4__Unity_Mathematics_quaternion__System_Boolean_" data-uid="Jolt.Physics.PhysicsWorld.NotifyTeleported(Jolt.Physics.BodyID,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,System.Boolean)">
+    <span dir="auto">NotifyTeleported(BodyID, in float4, in quaternion, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tells the sync that a body was teleported from script, so interpolation restarts at the new pose. When
+<code class="paramref">transformMoved</code> is true the Transform was set to the same pose, so it is not seen as a
+script move on the next step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void NotifyTeleported(BodyID bodyID, in float4 position, in quaternion rotation, bool transformMoved)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>transformMoved</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_RegisterBody_" data-uid="Jolt.Physics.PhysicsWorld.RegisterBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_RegisterBody_Jolt_Physics_IBodyTransformSync_" data-uid="Jolt.Physics.PhysicsWorld.RegisterBody(Jolt.Physics.IBodyTransformSync)">
+    <span dir="auto">RegisterBody(IBodyTransformSync)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a body whose Transform is written from the simulation every physics step, in
+<a class="xref" href="Jolt.Physics.BodySyncMode.html#Jolt_Physics_BodySyncMode_WriteOnly">WriteOnly</a> without interpolation. Used by characters and ragdoll parts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterBody(IBodyTransformSync physicsBody)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>physicsBody</code> <a class="xref" href="Jolt.Physics.IBodyTransformSync.html">IBodyTransformSync</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_RegisterBody_" data-uid="Jolt.Physics.PhysicsWorld.RegisterBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_RegisterBody_Jolt_Physics_IBodyTransformSync_Jolt_Physics_BodySyncMode_System_Boolean_" data-uid="Jolt.Physics.PhysicsWorld.RegisterBody(Jolt.Physics.IBodyTransformSync,Jolt.Physics.BodySyncMode,System.Boolean)">
+    <span dir="auto">RegisterBody(IBodyTransformSync, BodySyncMode, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a body with the transform sync in <code class="paramref">mode</code>. Re-registering changes its mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterBody(IBodyTransformSync physicsBody, BodySyncMode mode, bool interpolate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>physicsBody</code> <a class="xref" href="Jolt.Physics.IBodyTransformSync.html">IBodyTransformSync</a></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Jolt.Physics.BodySyncMode.html">BodySyncMode</a></dt>
+    <dd></dd>
+    <dt><code>interpolate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_SetInterpolation_" data-uid="Jolt.Physics.PhysicsWorld.SetInterpolation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_SetInterpolation_Jolt_Physics_BodyID_System_Boolean_" data-uid="Jolt.Physics.PhysicsWorld.SetInterpolation(Jolt.Physics.BodyID,System.Boolean)">
+    <span dir="auto">SetInterpolation(BodyID, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turns render interpolation on or off for a registered body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetInterpolation(BodyID bodyID, bool interpolate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>interpolate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_SetKinematicTarget_" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTarget*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_SetKinematicTarget_Jolt_Physics_BodyID_Unity_Mathematics_float4__Unity_Mathematics_quaternion__" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTarget(Jolt.Physics.BodyID,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@)">
+    <span dir="auto">SetKinematicTarget(BodyID, in float4, in quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a kinematic target that the body moves to during the next physics step, like MovePosition and MoveRotation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetKinematicTarget(BodyID bodyID, in float4 position, in quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_SetKinematicTargetPosition_" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTargetPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_SetKinematicTargetPosition_Jolt_Physics_BodyID_Unity_Mathematics_float4__" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTargetPosition(Jolt.Physics.BodyID,Unity.Mathematics.float4@)">
+    <span dir="auto">SetKinematicTargetPosition(BodyID, in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a kinematic target position, like MovePosition. The target rotation is kept.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetKinematicTargetPosition(BodyID bodyID, in float4 position)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_SetKinematicTargetRotation_" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTargetRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_SetKinematicTargetRotation_Jolt_Physics_BodyID_Unity_Mathematics_quaternion__" data-uid="Jolt.Physics.PhysicsWorld.SetKinematicTargetRotation(Jolt.Physics.BodyID,Unity.Mathematics.quaternion@)">
+    <span dir="auto">SetKinematicTargetRotation(BodyID, in quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Queues a kinematic target rotation, like MoveRotation. The target position is kept.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetKinematicTargetRotation(BodyID bodyID, in quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_UnregisterBody_" data-uid="Jolt.Physics.PhysicsWorld.UnregisterBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_UnregisterBody_Jolt_Physics_IBodyTransformSync_" data-uid="Jolt.Physics.PhysicsWorld.UnregisterBody(Jolt.Physics.IBodyTransformSync)">
+    <span dir="auto">UnregisterBody(IBodyTransformSync)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops writing the body's Transform from the simulation. Does nothing when it is not registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UnregisterBody(IBodyTransformSync physicsBody)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>physicsBody</code> <a class="xref" href="Jolt.Physics.IBodyTransformSync.html">IBodyTransformSync</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_PhysicsWorld_OnPhysicsTick" data-uid="Jolt.Physics.PhysicsWorld.OnPhysicsTick">
+    <span dir="auto">OnPhysicsTick</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called directly after Jolt's physics update.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;float&gt; OnPhysicsTick</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsWorld_OnPostPhysicsTick" data-uid="Jolt.Physics.PhysicsWorld.OnPostPhysicsTick">
+    <span dir="auto">OnPostPhysicsTick</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called after Jolt's physics update, once the changed transforms have been applied.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;float&gt; OnPostPhysicsTick</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsWorld_OnPrePhysicsTick" data-uid="Jolt.Physics.PhysicsWorld.OnPrePhysicsTick">
+    <span dir="auto">OnPrePhysicsTick</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called before the physics update.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action&lt;float&gt; OnPrePhysicsTick</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class VehicleConstraint | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class VehicleConstraint | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Hand-written extensions to the generated  wrapper.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.VehicleConstraint">
+
+
+
+  <h1 id="Jolt_Physics_VehicleConstraint" data-uid="Jolt.Physics.VehicleConstraint" class="text-break">
+    <span dir="auto">Class VehicleConstraint</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Hand-written extensions to the generated <a class="xref" href="Jolt.Physics.VehicleConstraint.html">VehicleConstraint</a> wrapper.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/vehicles.html">Vehicles</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class VehicleConstraint : Constraint, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="native/Jolt.Physics.JPH_Constraint.html">JPH_Constraint</a>&gt;</div>
+      <div><a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a></div>
+      <div><span class="xref">VehicleConstraint</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ConstraintPriority">Constraint.ConstraintPriority</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DrawConstraintSize">Constraint.DrawConstraintSize</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Enabled">Constraint.Enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumPositionStepsOverride">Constraint.NumPositionStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumVelocityStepsOverride">Constraint.NumVelocityStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_UserData">Constraint.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DisposeNative">Constraint.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_AddRef">Constraint.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetConstraintSettings">Constraint.GetConstraintSettings()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetSubType">Constraint.GetSubType()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetType">Constraint.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_IsActive">Constraint.IsActive()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NotifyShapeChanged_Jolt_Physics_BodyID_Unity_Mathematics_float3__">Constraint.NotifyShapeChanged(BodyID, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Release">Constraint.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="native/Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ResetWarmStart">Constraint.ResetWarmStart()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_VehicleConstraint__ctor_" data-uid="Jolt.Physics.VehicleConstraint.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.VehicleConstraint.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">VehicleConstraint(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleConstraint(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_VehicleConstraint_NumStepsBetweenCollisionTestActive_" data-uid="Jolt.Physics.VehicleConstraint.NumStepsBetweenCollisionTestActive*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_NumStepsBetweenCollisionTestActive" data-uid="Jolt.Physics.VehicleConstraint.NumStepsBetweenCollisionTestActive">
+    <span dir="auto">NumStepsBetweenCollisionTestActive</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of simulation steps between wheel collision tests when the vehicle is active</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint NumStepsBetweenCollisionTestActive { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_NumStepsBetweenCollisionTestInactive_" data-uid="Jolt.Physics.VehicleConstraint.NumStepsBetweenCollisionTestInactive*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_NumStepsBetweenCollisionTestInactive" data-uid="Jolt.Physics.VehicleConstraint.NumStepsBetweenCollisionTestInactive">
+    <span dir="auto">NumStepsBetweenCollisionTestInactive</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of simulation steps between wheel collision tests when the vehicle is inactive</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint NumStepsBetweenCollisionTestInactive { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_VehicleCollisionTester_" data-uid="Jolt.Physics.VehicleConstraint.VehicleCollisionTester*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_VehicleCollisionTester" data-uid="Jolt.Physics.VehicleConstraint.VehicleCollisionTester">
+    <span dir="auto">VehicleCollisionTester</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the interface that tests collision between wheel and ground (borrowed pointer)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleCollisionTester VehicleCollisionTester { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleCollisionTester.html">VehicleCollisionTester</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_VehicleConstraint_AsPhysicsStepListener_" data-uid="Jolt.Physics.VehicleConstraint.AsPhysicsStepListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_AsPhysicsStepListener" data-uid="Jolt.Physics.VehicleConstraint.AsPhysicsStepListener">
+    <span dir="auto">AsPhysicsStepListener()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>VehicleConstraint multiply-inherits Constraint AND PhysicsStepListener. To drive the vehicle you must register its PhysicsStepListener base with the system via JPH_PhysicsSystem_AddStepListener. This returns the PhysicsStepListener base-subobject pointer. NOTE: uses static_cast (not the reinterpret_cast-based AS macro) so the correct multiple-inheritance pointer adjustment is applied, the result is only valid as a JPH_PhysicsStepListener and must not be cast back to JPH_VehicleConstraint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsStepListener AsPhysicsStepListener()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.PhysicsStepListener.html">PhysicsStepListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_Create_" data-uid="Jolt.Physics.VehicleConstraint.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_Create_Jolt_Physics_Body_Jolt_Physics_VehicleConstraintSettings_System_Boolean_" data-uid="Jolt.Physics.VehicleConstraint.Create(Jolt.Physics.Body,Jolt.Physics.VehicleConstraintSettings,System.Boolean)">
+    <span dir="auto">Create(Body, VehicleConstraintSettings, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static VehicleConstraint Create(Body body, VehicleConstraintSettings settings, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body</code> <a class="xref" href="native/Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="native/Jolt.Physics.VehicleConstraintSettings.html">VehicleConstraintSettings</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.VehicleConstraint.html">VehicleConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetAntiRollBar_" data-uid="Jolt.Physics.VehicleConstraint.GetAntiRollBar*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetAntiRollBar_System_UInt32_" data-uid="Jolt.Physics.VehicleConstraint.GetAntiRollBar(System.UInt32)">
+    <span dir="auto">GetAntiRollBar(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy out anti-roll bar at index (&lt; GetNumAntiRollBars) as a POD</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleAntiRollBar GetAntiRollBar(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleAntiRollBar.html">VehicleAntiRollBar</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetController_" data-uid="Jolt.Physics.VehicleConstraint.GetController*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetController" data-uid="Jolt.Physics.VehicleConstraint.GetController">
+    <span dir="auto">GetController()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the vehicle controller interface (determines acceleration / deceleration)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleController GetController()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleController.html">VehicleController</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetController_" data-uid="Jolt.Physics.VehicleConstraint.GetController*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetController__1_System_Func_System_IntPtr___0__" data-uid="Jolt.Physics.VehicleConstraint.GetController``1(System.Func{System.IntPtr,``0})">
+    <span dir="auto">GetController&lt;T&gt;(Func&lt;nint, T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the constraint's runtime controller wrapped as its concrete type <code class="typeparamref">T</code>.</p>
+<p>
+The generated <a class="xref" href="Jolt.Physics.VehicleConstraint.html#Jolt_Physics_VehicleConstraint_GetController">GetController()</a> always produces a base <a class="xref" href="native/Jolt.Physics.VehicleController.html">VehicleController</a>
+because the native controller pointer is opaque and carries no type information. Down-casting
+that base wrapper to, for example, <a class="xref" href="native/Jolt.Physics.WheeledVehicleController.html">WheeledVehicleController</a> throws
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidcastexception">InvalidCastException</a>. A vehicle knows its controller's concrete type from the
+<a class="xref" href="native/Jolt.Physics.VehicleControllerSettings.html">VehicleControllerSettings</a> it was built with, so it can request the correctly typed
+wrapper directly. Going through <span class="xref">Jolt.Physics.NativeHandleCache</span> with the typed factory makes sure the
+controller handle is only ever wrapped once, as <code class="typeparamref">T</code>.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetController&lt;T&gt;(Func&lt;nint, T&gt; factory) where T : VehicleController</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>factory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a>, T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetGravityOverride_" data-uid="Jolt.Physics.VehicleConstraint.GetGravityOverride*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetGravityOverride" data-uid="Jolt.Physics.VehicleConstraint.GetGravityOverride">
+    <span dir="auto">GetGravityOverride()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the gravity override value (only meaningful if IsGravityOverridden)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetGravityOverride()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetLocalForward_" data-uid="Jolt.Physics.VehicleConstraint.GetLocalForward*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetLocalForward" data-uid="Jolt.Physics.VehicleConstraint.GetLocalForward">
+    <span dir="auto">GetLocalForward()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the local space forward vector of the vehicle</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalForward()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetLocalUp_" data-uid="Jolt.Physics.VehicleConstraint.GetLocalUp*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetLocalUp" data-uid="Jolt.Physics.VehicleConstraint.GetLocalUp">
+    <span dir="auto">GetLocalUp()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the local space up vector of the vehicle</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalUp()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetMaxPitchRollAngle_" data-uid="Jolt.Physics.VehicleConstraint.GetMaxPitchRollAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetMaxPitchRollAngle" data-uid="Jolt.Physics.VehicleConstraint.GetMaxPitchRollAngle">
+    <span dir="auto">GetMaxPitchRollAngle()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Defines the maximum pitch/roll angle (rad), can be used to avoid the car from getting upside down. The vehicle up direction will stay within a cone centered around the up axis with half top angle mMaxPitchRollAngle, set to pi to turn off.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetMaxPitchRollAngle()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetNumAntiRollBars_" data-uid="Jolt.Physics.VehicleConstraint.GetNumAntiRollBars*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetNumAntiRollBars" data-uid="Jolt.Physics.VehicleConstraint.GetNumAntiRollBars">
+    <span dir="auto">GetNumAntiRollBars()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of anti-roll bars on the live vehicle constraint</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumAntiRollBars()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetNumWheels_" data-uid="Jolt.Physics.VehicleConstraint.GetNumWheels*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetNumWheels" data-uid="Jolt.Physics.VehicleConstraint.GetNumWheels">
+    <span dir="auto">GetNumWheels()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumWheels()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetVehicleBodyID_" data-uid="Jolt.Physics.VehicleConstraint.GetVehicleBodyID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetVehicleBodyID" data-uid="Jolt.Physics.VehicleConstraint.GetVehicleBodyID">
+    <span dir="auto">GetVehicleBodyID()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the vehicle body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID GetVehicleBodyID()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWheel_" data-uid="Jolt.Physics.VehicleConstraint.GetWheel*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWheel_System_UInt32_" data-uid="Jolt.Physics.VehicleConstraint.GetWheel(System.UInt32)">
+    <span dir="auto">GetWheel(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the state of a wheel</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Wheel GetWheel(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.Wheel.html">Wheel</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWheel_" data-uid="Jolt.Physics.VehicleConstraint.GetWheel*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWheel__1_System_UInt32_System_Func_System_IntPtr___0__" data-uid="Jolt.Physics.VehicleConstraint.GetWheel``1(System.UInt32,System.Func{System.IntPtr,``0})">
+    <span dir="auto">GetWheel&lt;T&gt;(uint, Func&lt;nint, T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns wheel <code class="paramref">index</code> wrapped as its concrete type <code class="typeparamref">T</code>, which is
+<a class="xref" href="native/Jolt.Physics.WheelWV.html">WheelWV</a> or <a class="xref" href="native/Jolt.Physics.WheelTV.html">WheelTV</a>. The generated <a class="xref" href="Jolt.Physics.VehicleConstraint.html#Jolt_Physics_VehicleConstraint_GetWheel_System_UInt32_">GetWheel(uint)</a> only produces the
+base <a class="xref" href="native/Jolt.Physics.Wheel.html">Wheel</a>, so a cast to the derived wrapper fails. The wheel is owned by the constraint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public T GetWheel&lt;T&gt;(uint index, Func&lt;nint, T&gt; factory) where T : Wheel</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>factory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a>, T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWheelLocalBasis_" data-uid="Jolt.Physics.VehicleConstraint.GetWheelLocalBasis*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWheelLocalBasis_System_UInt32_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.VehicleConstraint.GetWheelLocalBasis(System.UInt32,Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">GetWheelLocalBasis(uint, out float3, out float3, out float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the local space forward/up/right basis for a wheel</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetWheelLocalBasis(uint wheelIndex, out float3 outForward, out float3 outUp, out float3 outRight)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>wheelIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outForward</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outUp</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outRight</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWheelLocalTransform_" data-uid="Jolt.Physics.VehicleConstraint.GetWheelLocalTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWheelLocalTransform_System_UInt32_Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.VehicleConstraint.GetWheelLocalTransform(System.UInt32,Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">GetWheelLocalTransform(uint, in float3, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the local space transform for a wheel (for rendering). inWheelRight/inWheelUp are the model-space right/up axes of the wheel mesh.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetWheelLocalTransform(uint wheelIndex, in float3 wheelRight, in float3 wheelUp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>wheelIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>wheelRight</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>wheelUp</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWheelWorldTransform_" data-uid="Jolt.Physics.VehicleConstraint.GetWheelWorldTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWheelWorldTransform_System_UInt32_Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.VehicleConstraint.GetWheelWorldTransform(System.UInt32,Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">GetWheelWorldTransform(uint, in float3, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the world space transform for a wheel (for rendering)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetWheelWorldTransform(uint wheelIndex, in float3 wheelRight, in float3 wheelUp)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>wheelIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>wheelRight</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>wheelUp</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_GetWorldUp_" data-uid="Jolt.Physics.VehicleConstraint.GetWorldUp*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_GetWorldUp" data-uid="Jolt.Physics.VehicleConstraint.GetWorldUp">
+    <span dir="auto">GetWorldUp()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Vector indicating the world space up direction (used to limit vehicle pitch/roll), calculated every frame by inverting gravity</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetWorldUp()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_HasCombineFriction_" data-uid="Jolt.Physics.VehicleConstraint.HasCombineFriction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_HasCombineFriction" data-uid="Jolt.Physics.VehicleConstraint.HasCombineFriction">
+    <span dir="auto">HasCombineFriction()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a tire-friction combine callback is installed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasCombineFriction()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_HasPostCollideCallback_" data-uid="Jolt.Physics.VehicleConstraint.HasPostCollideCallback*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_HasPostCollideCallback" data-uid="Jolt.Physics.VehicleConstraint.HasPostCollideCallback">
+    <span dir="auto">HasPostCollideCallback()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a post-collide callback is installed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasPostCollideCallback()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_HasPostStepCallback_" data-uid="Jolt.Physics.VehicleConstraint.HasPostStepCallback*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_HasPostStepCallback" data-uid="Jolt.Physics.VehicleConstraint.HasPostStepCallback">
+    <span dir="auto">HasPostStepCallback()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a post-step callback is installed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasPostStepCallback()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_HasPreStepCallback_" data-uid="Jolt.Physics.VehicleConstraint.HasPreStepCallback*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_HasPreStepCallback" data-uid="Jolt.Physics.VehicleConstraint.HasPreStepCallback">
+    <span dir="auto">HasPreStepCallback()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether a pre-step callback is installed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasPreStepCallback()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_IsGravityOverridden_" data-uid="Jolt.Physics.VehicleConstraint.IsGravityOverridden*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_IsGravityOverridden" data-uid="Jolt.Physics.VehicleConstraint.IsGravityOverridden">
+    <span dir="auto">IsGravityOverridden()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether the gravity is currently overridden for this vehicle</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsGravityOverridden()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_OverrideGravity_" data-uid="Jolt.Physics.VehicleConstraint.OverrideGravity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_OverrideGravity_Unity_Mathematics_float3__" data-uid="Jolt.Physics.VehicleConstraint.OverrideGravity(Unity.Mathematics.float3@)">
+    <span dir="auto">OverrideGravity(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override the gravity applied to this vehicle (replaces PhysicsSystem gravity for it)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OverrideGravity(in float3 gravity)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gravity</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_ResetGravityOverride_" data-uid="Jolt.Physics.VehicleConstraint.ResetGravityOverride*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_ResetGravityOverride" data-uid="Jolt.Physics.VehicleConstraint.ResetGravityOverride">
+    <span dir="auto">ResetGravityOverride()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stop overriding gravity (restores the vehicle body's gravity factor to 1)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetGravityOverride()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_VehicleConstraint_SetMaxPitchRollAngle_" data-uid="Jolt.Physics.VehicleConstraint.SetMaxPitchRollAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_SetMaxPitchRollAngle_System_Single_" data-uid="Jolt.Physics.VehicleConstraint.SetMaxPitchRollAngle(System.Single)">
+    <span dir="auto">SetMaxPitchRollAngle(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the maximum pitch/roll angle (radians), set to pi to disable</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaxPitchRollAngle(float maxPitchRollAngle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxPitchRollAngle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_VehicleConstraint_CombineFriction" data-uid="Jolt.Physics.VehicleConstraint.CombineFriction">
+    <span dir="auto">CombineFriction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>CombineFriction callback. Wraps the C++ <code>JPH_VehicleConstraint::mCombineFriction</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_VehicleConstraint_SetCombineFriction</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event VehicleCombineFunction CombineFriction</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleCombineFunction.html">VehicleCombineFunction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_VehicleConstraint_PostCollideCallback" data-uid="Jolt.Physics.VehicleConstraint.PostCollideCallback">
+    <span dir="auto">PostCollideCallback</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>PostCollideCallback callback. Wraps the C++ <code>JPH_VehicleConstraint::mPostCollideCallback</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_VehicleConstraint_SetPostCollideCallback</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event VehicleStepCallback PostCollideCallback</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleStepCallback.html">VehicleStepCallback</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_VehicleConstraint_PostStepCallback" data-uid="Jolt.Physics.VehicleConstraint.PostStepCallback">
+    <span dir="auto">PostStepCallback</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>PostStepCallback callback. Wraps the C++ <code>JPH_VehicleConstraint::mPostStepCallback</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_VehicleConstraint_SetPostStepCallback</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event VehicleStepCallback PostStepCallback</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleStepCallback.html">VehicleStepCallback</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_VehicleConstraint_PreStepCallback" data-uid="Jolt.Physics.VehicleConstraint.PreStepCallback">
+    <span dir="auto">PreStepCallback</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>PreStepCallback callback. Wraps the C++ <code>JPH_VehicleConstraint::mPreStepCallback</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_VehicleConstraint_SetPreStepCallback</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event VehicleStepCallback PreStepCallback</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.VehicleStepCallback.html">VehicleStepCallback</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_VehicleConstraint_op_Implicit_" data-uid="Jolt.Physics.VehicleConstraint.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_VehicleConstraint_op_Implicit_Jolt_Physics_VehicleConstraint__Jolt_Physics_JPH_VehicleConstraint_" data-uid="Jolt.Physics.VehicleConstraint.op_Implicit(Jolt.Physics.VehicleConstraint)~Jolt.Physics.JPH_VehicleConstraint*">
+    <span dir="auto">implicit operator JPH_VehicleConstraint*(VehicleConstraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_VehicleConstraint*(VehicleConstraint c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.VehicleConstraint.html">VehicleConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.JPH_VehicleConstraint.html">JPH_VehicleConstraint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

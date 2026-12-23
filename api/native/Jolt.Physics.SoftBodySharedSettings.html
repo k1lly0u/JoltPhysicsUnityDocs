@@ -1,0 +1,3568 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SoftBodySharedSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SoftBodySharedSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SoftBodySharedSettings">
+
+
+
+  <h1 id="Jolt_Physics_SoftBodySharedSettings" data-uid="Jolt.Physics.SoftBodySharedSettings" class="text-break">
+    <span dir="auto">Class SoftBodySharedSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SoftBodySharedSettings : NativeHandle&lt;JPH_SoftBodySharedSettings&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_SoftBodySharedSettings.html">JPH_SoftBodySharedSettings</a>&gt;</div>
+      <div><span class="xref">SoftBodySharedSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings__ctor_" data-uid="Jolt.Physics.SoftBodySharedSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.SoftBodySharedSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">SoftBodySharedSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddDihedralBendConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddDihedralBendConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddDihedralBendConstraintObject_Jolt_Physics_SoftBodySharedSettings_DihedralBend__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddDihedralBendConstraintObject(Jolt.Physics.SoftBodySharedSettings_DihedralBend@)">
+    <span dir="auto">AddDihedralBendConstraintObject(in SoftBodySharedSettings_DihedralBend)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a dihedral bend constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddDihedralBendConstraintObject(in SoftBodySharedSettings_DihedralBend @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_DihedralBend.html">SoftBodySharedSettings_DihedralBend</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddEdgeConstraint_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddEdgeConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddEdgeConstraint_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddEdgeConstraint(System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddEdgeConstraint(uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddEdgeConstraint(uint v1, uint v2, float compliance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>compliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddEdgeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddEdgeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddEdgeConstraintObject_Jolt_Physics_SoftBodySharedSettings_Edge__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddEdgeConstraintObject(Jolt.Physics.SoftBodySharedSettings_Edge@)">
+    <span dir="auto">AddEdgeConstraintObject(in SoftBodySharedSettings_Edge)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddEdgeConstraintObject(in SoftBodySharedSettings_Edge @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Edge.html">SoftBodySharedSettings_Edge</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddFace_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddFace*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddFace_System_UInt32_System_UInt32_System_UInt32_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddFace(System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+    <span dir="auto">AddFace(uint, uint, uint, uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add a face to this soft body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddFace(uint v1, uint v2, uint v3, uint materialIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v3</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>materialIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddFaceObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddFaceObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddFaceObject_Jolt_Physics_SoftBodySharedSettings_Face__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddFaceObject(Jolt.Physics.SoftBodySharedSettings_Face@)">
+    <span dir="auto">AddFaceObject(in SoftBodySharedSettings_Face)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddFaceObject(in SoftBodySharedSettings_Face @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Face.html">SoftBodySharedSettings_Face</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddInvBindMatrix_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddInvBindMatrix*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddInvBindMatrix_System_UInt32_Unity_Mathematics_float4x4__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddInvBindMatrix(System.UInt32,Unity.Mathematics.float4x4@)">
+    <span dir="auto">AddInvBindMatrix(uint, in float4x4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddInvBindMatrix(uint jointIndex, in float4x4 invBind)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jointIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>invBind</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddInvBindMatrixObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddInvBindMatrixObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddInvBindMatrixObject_Jolt_Physics_SoftBodySharedSettings_InvBind__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddInvBindMatrixObject(Jolt.Physics.SoftBodySharedSettings_InvBind@)">
+    <span dir="auto">AddInvBindMatrixObject(in SoftBodySharedSettings_InvBind)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append an inverse bind matrix (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddInvBindMatrixObject(in SoftBodySharedSettings_InvBind @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_InvBind.html">SoftBodySharedSettings_InvBind</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddLRAConstraint_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddLRAConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddLRAConstraint_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddLRAConstraint(System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddLRAConstraint(uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddLRAConstraint(uint vertex1, uint vertex2, float maxDistance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertex1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>vertex2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddLRAConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddLRAConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddLRAConstraintObject_Jolt_Physics_SoftBodySharedSettings_LRA__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddLRAConstraintObject(Jolt.Physics.SoftBodySharedSettings_LRA@)">
+    <span dir="auto">AddLRAConstraintObject(in SoftBodySharedSettings_LRA)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append an LRA constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddLRAConstraintObject(in SoftBodySharedSettings_LRA @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_LRA.html">SoftBodySharedSettings_LRA</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddMaterial_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddMaterial_Jolt_Physics_PhysicsMaterial_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddMaterial(Jolt.Physics.PhysicsMaterial)">
+    <span dir="auto">AddMaterial(PhysicsMaterial)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a material to the list (returns its index, the value to use as Face::mMaterialIndex)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddMaterial(PhysicsMaterial material)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>material</code> <a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddRef_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRef*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddRef" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRef">
+    <span dir="auto">AddRef()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRef()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddRodBendTwist_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodBendTwist*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddRodBendTwist_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodBendTwist(System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddRodBendTwist(uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRodBendTwist(uint rod1, uint rod2, float compliance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rod1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>rod2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>compliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddRodBendTwistConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodBendTwistConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddRodBendTwistConstraintObject_Jolt_Physics_SoftBodySharedSettings_RodBendTwist__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodBendTwistConstraintObject(Jolt.Physics.SoftBodySharedSettings_RodBendTwist@)">
+    <span dir="auto">AddRodBendTwistConstraintObject(in SoftBodySharedSettings_RodBendTwist)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a rod bend/twist constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRodBendTwistConstraintObject(in SoftBodySharedSettings_RodBendTwist @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodBendTwist.html">SoftBodySharedSettings_RodBendTwist</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddRodStretchShear_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodStretchShear*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddRodStretchShear_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodStretchShear(System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddRodStretchShear(uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRodStretchShear(uint vertex1, uint vertex2, float compliance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertex1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>vertex2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>compliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddRodStretchShearConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodStretchShearConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddRodStretchShearConstraintObject_Jolt_Physics_SoftBodySharedSettings_RodStretchShear__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddRodStretchShearConstraintObject(Jolt.Physics.SoftBodySharedSettings_RodStretchShear@)">
+    <span dir="auto">AddRodStretchShearConstraintObject(in SoftBodySharedSettings_RodStretchShear)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a rod stretch/shear constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRodStretchShearConstraintObject(in SoftBodySharedSettings_RodStretchShear @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodStretchShear.html">SoftBodySharedSettings_RodStretchShear</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddSkinnedConstraint_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinnedConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddSkinnedConstraint_System_UInt32_System_Single_System_Single_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinnedConstraint(System.UInt32,System.Single,System.Single,System.Single)">
+    <span dir="auto">AddSkinnedConstraint(uint, float, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddSkinnedConstraint(uint vertex, float maxDistance, float backStopDistance, float backStopRadius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>backStopDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>backStopRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddSkinnedConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinnedConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddSkinnedConstraintObject_Jolt_Physics_SoftBodySharedSettings_Skinned__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinnedConstraintObject(Jolt.Physics.SoftBodySharedSettings_Skinned@)">
+    <span dir="auto">AddSkinnedConstraintObject(in SoftBodySharedSettings_Skinned)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a skinned constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddSkinnedConstraintObject(in SoftBodySharedSettings_Skinned @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Skinned.html">SoftBodySharedSettings_Skinned</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddSkinWeight_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinWeight*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddSkinWeight_System_UInt32_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddSkinWeight(System.UInt32,System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddSkinWeight(uint, uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddSkinWeight(uint skinnedConstraintIndex, uint weightSlot, uint invBindIndex, float weight)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>skinnedConstraintIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>weightSlot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>invBindIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>weight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddVertex_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddVertex_Unity_Mathematics_float3__System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVertex(Unity.Mathematics.float3@,System.Single)">
+    <span dir="auto">AddVertex(in float3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddVertex(in float3 position, float invMass)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>invMass</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddVertexObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVertexObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddVertexObject_Jolt_Physics_SoftBodySharedSettings_Vertex__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVertexObject(Jolt.Physics.SoftBodySharedSettings_Vertex@)">
+    <span dir="auto">AddVertexObject(in SoftBodySharedSettings_Vertex)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddVertexObject(in SoftBodySharedSettings_Vertex @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Vertex.html">SoftBodySharedSettings_Vertex</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddVolumeConstraint_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVolumeConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddVolumeConstraint_System_UInt32_System_UInt32_System_UInt32_System_UInt32_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVolumeConstraint(System.UInt32,System.UInt32,System.UInt32,System.UInt32,System.Single)">
+    <span dir="auto">AddVolumeConstraint(uint, uint, uint, uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddVolumeConstraint(uint v1, uint v2, uint v3, uint v4, float compliance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v3</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>v4</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>compliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_AddVolumeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVolumeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_AddVolumeConstraintObject_Jolt_Physics_SoftBodySharedSettings_Volume__" data-uid="Jolt.Physics.SoftBodySharedSettings.AddVolumeConstraintObject(Jolt.Physics.SoftBodySharedSettings_Volume@)">
+    <span dir="auto">AddVolumeConstraintObject(in SoftBodySharedSettings_Volume)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a volume constraint (returns its index)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddVolumeConstraintObject(in SoftBodySharedSettings_Volume @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Volume.html">SoftBodySharedSettings_Volume</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateBendConstraintConstants_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateBendConstraintConstants*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateBendConstraintConstants" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateBendConstraintConstants">
+    <span dir="auto">CalculateBendConstraintConstants()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the constants for the bend constraints (if you use CreateConstraints, this is already done)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateBendConstraintConstants()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateEdgeLengths_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateEdgeLengths*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateEdgeLengths" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateEdgeLengths">
+    <span dir="auto">CalculateEdgeLengths()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the initial lengths of all springs of the edges of this soft body (if you use CreateConstraint, this is already done)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateEdgeLengths()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateLRALengths_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateLRALengths*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateLRALengths_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateLRALengths(System.Single)">
+    <span dir="auto">CalculateLRALengths(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the max lengths for the long range attachment constraints based on Euclidean distance (if you use CreateConstraints, this is already done) @param inMaxDistanceMultiplier Multiplier for the max distance of the LRA constraint, e.g. 1.01 means the max distance is 1% longer than the calculated distance in the rest pose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateLRALengths(float maxDistanceMultiplier)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxDistanceMultiplier</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateRodProperties_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateRodProperties*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateRodProperties" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateRodProperties">
+    <span dir="auto">CalculateRodProperties()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the properties of the rods Note that this can swap mVertex of the RodStretchShear constraints if two rods are connected through a RodBendTwist constraint but point in opposite directions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateRodProperties()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateSkinnedConstraintNormals_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateSkinnedConstraintNormals*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateSkinnedConstraintNormals" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateSkinnedConstraintNormals">
+    <span dir="auto">CalculateSkinnedConstraintNormals()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate information needed to be able to calculate the skinned constraint normals at run-time</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateSkinnedConstraintNormals()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CalculateVolumeConstraintVolumes_" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateVolumeConstraintVolumes*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CalculateVolumeConstraintVolumes" data-uid="Jolt.Physics.SoftBodySharedSettings.CalculateVolumeConstraintVolumes">
+    <span dir="auto">CalculateVolumeConstraintVolumes()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculates the initial volume of all tetrahedra of this soft body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateVolumeConstraintVolumes()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearDihedralBendConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearDihedralBendConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearDihedralBendConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearDihedralBendConstraints">
+    <span dir="auto">ClearDihedralBendConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all dihedral bend constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearDihedralBendConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearEdgeConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearEdgeConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearEdgeConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearEdgeConstraints">
+    <span dir="auto">ClearEdgeConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearEdgeConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearFaces_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearFaces*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearFaces" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearFaces">
+    <span dir="auto">ClearFaces()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearFaces()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearInvBindMatrices_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearInvBindMatrices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearInvBindMatrices" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearInvBindMatrices">
+    <span dir="auto">ClearInvBindMatrices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all inverse bind matrices</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearInvBindMatrices()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearLRAConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearLRAConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearLRAConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearLRAConstraints">
+    <span dir="auto">ClearLRAConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all LRA constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearLRAConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearMaterials_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearMaterials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearMaterials" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearMaterials">
+    <span dir="auto">ClearMaterials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all materials</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearMaterials()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearRodBendTwistConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearRodBendTwistConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearRodBendTwistConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearRodBendTwistConstraints">
+    <span dir="auto">ClearRodBendTwistConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all rod bend/twist constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearRodBendTwistConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearRodStretchShearConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearRodStretchShearConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearRodStretchShearConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearRodStretchShearConstraints">
+    <span dir="auto">ClearRodStretchShearConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all rod stretch/shear constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearRodStretchShearConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearSkinnedConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearSkinnedConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearSkinnedConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearSkinnedConstraints">
+    <span dir="auto">ClearSkinnedConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all skinned constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearSkinnedConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearVertices_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearVertices" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearVertices">
+    <span dir="auto">ClearVertices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearVertices()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_ClearVolumeConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearVolumeConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_ClearVolumeConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.ClearVolumeConstraints">
+    <span dir="auto">ClearVolumeConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all volume constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearVolumeConstraints()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_Create_" data-uid="Jolt.Physics.SoftBodySharedSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_Create_System_Boolean_" data-uid="Jolt.Physics.SoftBodySharedSettings.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SoftBodySharedSettings Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CreateConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CreateConstraints_System_ReadOnlySpan_Jolt_Physics_SoftBodySharedSettings_VertexAttributes__Jolt_Physics_BendType_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraints(System.ReadOnlySpan{Jolt.Physics.SoftBodySharedSettings_VertexAttributes},Jolt.Physics.BendType,System.Single)">
+    <span dir="auto">CreateConstraints(ReadOnlySpan&lt;SoftBodySharedSettings_VertexAttributes&gt;, BendType, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Automatically create edge, shear, bend, LRA etc. constraints based on the faces/vertices. vertexAttributes is 1-on-1 with mVertices (if shorter, the last element is repeated, pass count = number of attribute entries supplied). bendType selects the bend-constraint kind, angleTolerance (radians) controls which edges are considered for bend constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CreateConstraints(ReadOnlySpan&lt;SoftBodySharedSettings_VertexAttributes&gt; vertexAttributes, BendType bendType, float angleTolerance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertexAttributes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.SoftBodySharedSettings_VertexAttributes.html">SoftBodySharedSettings_VertexAttributes</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>bendType</code> <a class="xref" href="Jolt.Physics.BendType.html">BendType</a></dt>
+    <dd></dd>
+    <dt><code>angleTolerance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CreateConstraintsSimple_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraintsSimple*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CreateConstraintsSimple_System_Single_Jolt_Physics_BendType_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraintsSimple(System.Single,Jolt.Physics.BendType)">
+    <span dir="auto">CreateConstraintsSimple(float, BendType)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simplest convenience: auto-create constraints applying a single <code>compliance</code> value to every vertex (used for BOTH mCompliance and mShearCompliance, bend/LRA attributes left at Jolt defaults). No VertexAttributes struct or per-vertex array needed. Uses Jolt's default bend angle tolerance. For per-vertex control use JPH_SoftBodySharedSettings_CreateConstraints, for a fully custom uniform attribute set use JPH_SoftBodySharedSettings_CreateConstraintsUniform.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CreateConstraintsSimple(float compliance, BendType bendType)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>compliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>bendType</code> <a class="xref" href="Jolt.Physics.BendType.html">BendType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_CreateConstraintsUniform_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraintsUniform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_CreateConstraintsUniform_Jolt_Physics_SoftBodySharedSettings_VertexAttributes__Jolt_Physics_BendType_System_Single_" data-uid="Jolt.Physics.SoftBodySharedSettings.CreateConstraintsUniform(Jolt.Physics.SoftBodySharedSettings_VertexAttributes@,Jolt.Physics.BendType,System.Single)">
+    <span dir="auto">CreateConstraintsUniform(in SoftBodySharedSettings_VertexAttributes, BendType, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Convenience: run CreateConstraints applying ONE VertexAttributes set to every vertex (no per-vertex array needed). Equivalent to JPH_SoftBodySharedSettings_CreateConstraints with a length-1 array (Jolt repeats the last/only element across all of mVertices).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CreateConstraintsUniform(in SoftBodySharedSettings_VertexAttributes attributes, BendType bendType, float angleTolerance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>attributes</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_VertexAttributes.html">SoftBodySharedSettings_VertexAttributes</a></dt>
+    <dd></dd>
+    <dt><code>bendType</code> <a class="xref" href="Jolt.Physics.BendType.html">BendType</a></dt>
+    <dd></dd>
+    <dt><code>angleTolerance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_DisposeNative_" data-uid="Jolt.Physics.SoftBodySharedSettings.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_DisposeNative" data-uid="Jolt.Physics.SoftBodySharedSettings.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetDihedralBendConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetDihedralBendConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetDihedralBendConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetDihedralBendConstraintObject(System.UInt32)">
+    <span dir="auto">GetDihedralBendConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Dihedral bend constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_DihedralBend GetDihedralBendConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_DihedralBend.html">SoftBodySharedSettings_DihedralBend</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetDihedralBendConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetDihedralBendConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetDihedralBendConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetDihedralBendConstraintsData(System.UInt32*)">
+    <span dir="auto">GetDihedralBendConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal dihedral bend constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_DihedralBend* GetDihedralBendConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_DihedralBend.html">SoftBodySharedSettings_DihedralBend</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraint_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraint_System_UInt32_System_UInt32__System_UInt32__System_Single__System_Single__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraint(System.UInt32,System.UInt32*,System.UInt32*,System.Single*,System.Single*)">
+    <span dir="auto">GetEdgeConstraint(uint, uint*, uint*, float*, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the 2 vertex indices, rest length and compliance of the edge at inIndex. Out pointers may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetEdgeConstraint(uint index, uint* outVertex1, uint* outVertex2, float* outRestLength, float* outCompliance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outVertex1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+    <dt><code>outVertex2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+    <dt><code>outRestLength</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+    <dt><code>outCompliance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraintObject(System.UInt32)">
+    <span dir="auto">GetEdgeConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Edge (spring) constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Edge GetEdgeConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Edge.html">SoftBodySharedSettings_Edge</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetEdgeConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetEdgeConstraintsData(System.UInt32*)">
+    <span dir="auto">GetEdgeConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal edge constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Edge* GetEdgeConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Edge.html">SoftBodySharedSettings_Edge</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetFace_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFace*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetFace_System_UInt32_System_UInt32__System_UInt32__System_UInt32__System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFace(System.UInt32,System.UInt32*,System.UInt32*,System.UInt32*,System.UInt32*)">
+    <span dir="auto">GetFace(uint, uint*, uint*, uint*, uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the 3 vertex indices + material index of the face at inIndex. Out pointers may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetFace(uint index, uint* outVertex1, uint* outVertex2, uint* outVertex3, uint* outMaterialIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outVertex1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+    <dt><code>outVertex2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+    <dt><code>outVertex3</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+    <dt><code>outMaterialIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetFaceObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFaceObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetFaceObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFaceObject(System.UInt32)">
+    <span dir="auto">GetFaceObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Face at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Face GetFaceObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Face.html">SoftBodySharedSettings_Face</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetFacesData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFacesData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetFacesData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetFacesData(System.UInt32*)">
+    <span dir="auto">GetFacesData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal faces array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Face* GetFacesData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Face.html">SoftBodySharedSettings_Face</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetInvBindMatricesData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetInvBindMatricesData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetInvBindMatricesData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetInvBindMatricesData(System.UInt32*)">
+    <span dir="auto">GetInvBindMatricesData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal inverse bind matrices array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_InvBind* GetInvBindMatricesData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_InvBind.html">SoftBodySharedSettings_InvBind</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetInvBindMatrixObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetInvBindMatrixObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetInvBindMatrixObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetInvBindMatrixObject(System.UInt32)">
+    <span dir="auto">GetInvBindMatrixObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inverse bind matrix at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_InvBind GetInvBindMatrixObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_InvBind.html">SoftBodySharedSettings_InvBind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetLRAConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetLRAConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetLRAConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetLRAConstraintObject(System.UInt32)">
+    <span dir="auto">GetLRAConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>LRA constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_LRA GetLRAConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_LRA.html">SoftBodySharedSettings_LRA</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetLRAConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetLRAConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetLRAConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetLRAConstraintsData(System.UInt32*)">
+    <span dir="auto">GetLRAConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal LRA constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_LRA* GetLRAConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_LRA.html">SoftBodySharedSettings_LRA</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetMaterial_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetMaterial_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetMaterial(System.UInt32)">
+    <span dir="auto">GetMaterial(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Material at index (&lt; GetNumMaterials), borrowed const pointer (do not Release)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsMaterial GetMaterial(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetMaterialsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetMaterialsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetMaterialsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetMaterialsData(System.UInt32*)">
+    <span dir="auto">GetMaterialsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed array of borrowed material pointers (mMaterials is Array&lt;RefConst&lt;PhysicsMaterial&gt;&gt;, RefConst is pointer-sized). Each entry and the array itself follow the same lifetime rules as above.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public JPH_PhysicsMaterial** GetMaterialsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_PhysicsMaterial.html">JPH_PhysicsMaterial</a>**</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumDihedralBendConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumDihedralBendConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumDihedralBendConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumDihedralBendConstraints">
+    <span dir="auto">GetNumDihedralBendConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of dihedral bend constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumDihedralBendConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumEdgeConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumEdgeConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumEdgeConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumEdgeConstraints">
+    <span dir="auto">GetNumEdgeConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of edge (spring) constraints in these shared settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumEdgeConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumFaces_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumFaces*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumFaces" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumFaces">
+    <span dir="auto">GetNumFaces()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of faces in these shared settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumFaces()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumInvBindMatrices_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumInvBindMatrices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumInvBindMatrices" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumInvBindMatrices">
+    <span dir="auto">GetNumInvBindMatrices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of inverse bind matrices</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumInvBindMatrices()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumLRAConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumLRAConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumLRAConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumLRAConstraints">
+    <span dir="auto">GetNumLRAConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of LRA constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumLRAConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumMaterials_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumMaterials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumMaterials" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumMaterials">
+    <span dir="auto">GetNumMaterials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of physics materials in the materials list</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumMaterials()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumRodBendTwistConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumRodBendTwistConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumRodBendTwistConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumRodBendTwistConstraints">
+    <span dir="auto">GetNumRodBendTwistConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of rod bend/twist constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumRodBendTwistConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumRodStretchShearConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumRodStretchShearConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumRodStretchShearConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumRodStretchShearConstraints">
+    <span dir="auto">GetNumRodStretchShearConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of rod stretch/shear constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumRodStretchShearConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumSkinnedConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumSkinnedConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumSkinnedConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumSkinnedConstraints">
+    <span dir="auto">GetNumSkinnedConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of skinned constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumSkinnedConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumVertices_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumVertices" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumVertices">
+    <span dir="auto">GetNumVertices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumVertices()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetNumVolumeConstraints_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumVolumeConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetNumVolumeConstraints" data-uid="Jolt.Physics.SoftBodySharedSettings.GetNumVolumeConstraints">
+    <span dir="auto">GetNumVolumeConstraints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of volume constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumVolumeConstraints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetRodBendTwistConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodBendTwistConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetRodBendTwistConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodBendTwistConstraintObject(System.UInt32)">
+    <span dir="auto">GetRodBendTwistConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rod bend/twist constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_RodBendTwist GetRodBendTwistConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodBendTwist.html">SoftBodySharedSettings_RodBendTwist</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetRodBendTwistConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodBendTwistConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetRodBendTwistConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodBendTwistConstraintsData(System.UInt32*)">
+    <span dir="auto">GetRodBendTwistConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal rod bend/twist constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_RodBendTwist* GetRodBendTwistConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodBendTwist.html">SoftBodySharedSettings_RodBendTwist</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetRodStretchShearConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodStretchShearConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetRodStretchShearConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodStretchShearConstraintObject(System.UInt32)">
+    <span dir="auto">GetRodStretchShearConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rod stretch/shear constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_RodStretchShear GetRodStretchShearConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodStretchShear.html">SoftBodySharedSettings_RodStretchShear</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetRodStretchShearConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodStretchShearConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetRodStretchShearConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetRodStretchShearConstraintsData(System.UInt32*)">
+    <span dir="auto">GetRodStretchShearConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal rod stretch/shear constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_RodStretchShear* GetRodStretchShearConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodStretchShear.html">SoftBodySharedSettings_RodStretchShear</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetSkinnedConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetSkinnedConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetSkinnedConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetSkinnedConstraintObject(System.UInt32)">
+    <span dir="auto">GetSkinnedConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Skinned constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Skinned GetSkinnedConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Skinned.html">SoftBodySharedSettings_Skinned</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetSkinnedConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetSkinnedConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetSkinnedConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetSkinnedConstraintsData(System.UInt32*)">
+    <span dir="auto">GetSkinnedConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal skinned constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Skinned* GetSkinnedConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Skinned.html">SoftBodySharedSettings_Skinned</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetVertex_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetVertex_System_UInt32_Unity_Mathematics_float3__System_Single__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVertex(System.UInt32,Unity.Mathematics.float3@,System.Single*)">
+    <span dir="auto">GetVertex(uint, ref float3, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetVertex(uint i, ref float3 outPos, float* outInvMass)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outPos</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outInvMass</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetVertexObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVertexObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetVertexObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVertexObject(System.UInt32)">
+    <span dir="auto">GetVertexObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Vertex (initial position/velocity/inverse-mass) at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Vertex GetVertexObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Vertex.html">SoftBodySharedSettings_Vertex</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetVerticesData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVerticesData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetVerticesData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVerticesData(System.UInt32*)">
+    <span dir="auto">GetVerticesData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal vertices array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Vertex* GetVerticesData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Vertex.html">SoftBodySharedSettings_Vertex</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetVolumeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVolumeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetVolumeConstraintObject_System_UInt32_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVolumeConstraintObject(System.UInt32)">
+    <span dir="auto">GetVolumeConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Volume constraint at index — typed POD form</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Volume GetVolumeConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Volume.html">SoftBodySharedSettings_Volume</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_GetVolumeConstraintsData_" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVolumeConstraintsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_GetVolumeConstraintsData_System_UInt32__" data-uid="Jolt.Physics.SoftBodySharedSettings.GetVolumeConstraintsData(System.UInt32*)">
+    <span dir="auto">GetVolumeConstraintsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the internal volume constraints array, *outCount = element count</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings_Volume* GetVolumeConstraintsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Volume.html">SoftBodySharedSettings_Volume</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_Optimize_" data-uid="Jolt.Physics.SoftBodySharedSettings.Optimize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_Optimize" data-uid="Jolt.Physics.SoftBodySharedSettings.Optimize">
+    <span dir="auto">Optimize()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optimize the soft body settings for simulation. This will reorder constraints so they can be executed in parallel.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Optimize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_Release_" data-uid="Jolt.Physics.SoftBodySharedSettings.Release*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_Release" data-uid="Jolt.Physics.SoftBodySharedSettings.Release">
+    <span dir="auto">Release()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint Release()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_RestoreBinaryState_" data-uid="Jolt.Physics.SoftBodySharedSettings.RestoreBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_RestoreBinaryState_Jolt_Physics_StreamIn_" data-uid="Jolt.Physics.SoftBodySharedSettings.RestoreBinaryState(Jolt.Physics.StreamIn)">
+    <span dir="auto">RestoreBinaryState(StreamIn)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restores the state of this object from inStream</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreBinaryState(StreamIn stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamIn.html">StreamIn</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SaveBinaryState_" data-uid="Jolt.Physics.SoftBodySharedSettings.SaveBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SaveBinaryState_Jolt_Physics_StreamOut_" data-uid="Jolt.Physics.SoftBodySharedSettings.SaveBinaryState(Jolt.Physics.StreamOut)">
+    <span dir="auto">SaveBinaryState(StreamOut)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saves the state of this object in binary form to inStream</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveBinaryState(StreamOut stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamOut.html">StreamOut</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_sCreateCube_" data-uid="Jolt.Physics.SoftBodySharedSettings.sCreateCube*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_sCreateCube_System_UInt32_System_Single_System_Boolean_" data-uid="Jolt.Physics.SoftBodySharedSettings.sCreateCube(System.UInt32,System.Single,System.Boolean)">
+    <span dir="auto">sCreateCube(uint, float, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create a cube. This can be used to create a simple soft body for testing purposes. It will contain edge constraints, volume constraints and faces. @param inGridSize Number of points along each axis @param inGridSpacing Distance between points</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SoftBodySharedSettings sCreateCube(uint gridSize, float gridSpacing, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gridSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>gridSpacing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetDihedralBendConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetDihedralBendConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetDihedralBendConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_DihedralBend__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetDihedralBendConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_DihedralBend@)">
+    <span dir="auto">SetDihedralBendConstraintObject(uint, in SoftBodySharedSettings_DihedralBend)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the dihedral bend constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetDihedralBendConstraintObject(uint index, in SoftBodySharedSettings_DihedralBend @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_DihedralBend.html">SoftBodySharedSettings_DihedralBend</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetEdgeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetEdgeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetEdgeConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_Edge__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetEdgeConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_Edge@)">
+    <span dir="auto">SetEdgeConstraintObject(uint, in SoftBodySharedSettings_Edge)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetEdgeConstraintObject(uint index, in SoftBodySharedSettings_Edge @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Edge.html">SoftBodySharedSettings_Edge</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetFaceObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetFaceObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetFaceObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_Face__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetFaceObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_Face@)">
+    <span dir="auto">SetFaceObject(uint, in SoftBodySharedSettings_Face)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetFaceObject(uint index, in SoftBodySharedSettings_Face @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Face.html">SoftBodySharedSettings_Face</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetInvBindMatrixObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetInvBindMatrixObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetInvBindMatrixObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_InvBind__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetInvBindMatrixObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_InvBind@)">
+    <span dir="auto">SetInvBindMatrixObject(uint, in SoftBodySharedSettings_InvBind)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the inverse bind matrix at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetInvBindMatrixObject(uint index, in SoftBodySharedSettings_InvBind @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_InvBind.html">SoftBodySharedSettings_InvBind</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetLRAConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetLRAConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetLRAConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_LRA__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetLRAConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_LRA@)">
+    <span dir="auto">SetLRAConstraintObject(uint, in SoftBodySharedSettings_LRA)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the LRA constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLRAConstraintObject(uint index, in SoftBodySharedSettings_LRA @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_LRA.html">SoftBodySharedSettings_LRA</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetMaterial_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetMaterial_System_UInt32_Jolt_Physics_PhysicsMaterial_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetMaterial(System.UInt32,Jolt.Physics.PhysicsMaterial)">
+    <span dir="auto">SetMaterial(uint, PhysicsMaterial)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the material at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaterial(uint index, PhysicsMaterial material)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>material</code> <a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetRodBendTwistConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetRodBendTwistConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetRodBendTwistConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_RodBendTwist__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetRodBendTwistConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_RodBendTwist@)">
+    <span dir="auto">SetRodBendTwistConstraintObject(uint, in SoftBodySharedSettings_RodBendTwist)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the rod bend/twist constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetRodBendTwistConstraintObject(uint index, in SoftBodySharedSettings_RodBendTwist @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodBendTwist.html">SoftBodySharedSettings_RodBendTwist</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetRodStretchShearConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetRodStretchShearConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetRodStretchShearConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_RodStretchShear__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetRodStretchShearConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_RodStretchShear@)">
+    <span dir="auto">SetRodStretchShearConstraintObject(uint, in SoftBodySharedSettings_RodStretchShear)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the rod stretch/shear constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetRodStretchShearConstraintObject(uint index, in SoftBodySharedSettings_RodStretchShear @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_RodStretchShear.html">SoftBodySharedSettings_RodStretchShear</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetSkinnedConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetSkinnedConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetSkinnedConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_Skinned__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetSkinnedConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_Skinned@)">
+    <span dir="auto">SetSkinnedConstraintObject(uint, in SoftBodySharedSettings_Skinned)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the skinned constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetSkinnedConstraintObject(uint index, in SoftBodySharedSettings_Skinned @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Skinned.html">SoftBodySharedSettings_Skinned</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetVertexObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetVertexObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetVertexObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_Vertex__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetVertexObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_Vertex@)">
+    <span dir="auto">SetVertexObject(uint, in SoftBodySharedSettings_Vertex)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetVertexObject(uint index, in SoftBodySharedSettings_Vertex @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Vertex.html">SoftBodySharedSettings_Vertex</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_SetVolumeConstraintObject_" data-uid="Jolt.Physics.SoftBodySharedSettings.SetVolumeConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_SetVolumeConstraintObject_System_UInt32_Jolt_Physics_SoftBodySharedSettings_Volume__" data-uid="Jolt.Physics.SoftBodySharedSettings.SetVolumeConstraintObject(System.UInt32,Jolt.Physics.SoftBodySharedSettings_Volume@)">
+    <span dir="auto">SetVolumeConstraintObject(uint, in SoftBodySharedSettings_Volume)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the volume constraint at index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetVolumeConstraintObject(uint index, in SoftBodySharedSettings_Volume @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings_Volume.html">SoftBodySharedSettings_Volume</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodySharedSettings_op_Implicit_" data-uid="Jolt.Physics.SoftBodySharedSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodySharedSettings_op_Implicit_Jolt_Physics_SoftBodySharedSettings__Jolt_Physics_JPH_SoftBodySharedSettings_" data-uid="Jolt.Physics.SoftBodySharedSettings.op_Implicit(Jolt.Physics.SoftBodySharedSettings)~Jolt.Physics.JPH_SoftBodySharedSettings*">
+    <span dir="auto">implicit operator JPH_SoftBodySharedSettings*(SoftBodySharedSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_SoftBodySharedSettings*(SoftBodySharedSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_SoftBodySharedSettings.html">JPH_SoftBodySharedSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

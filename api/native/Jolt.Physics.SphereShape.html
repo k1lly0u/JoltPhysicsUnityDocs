@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SphereShape | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SphereShape | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SphereShape">
+
+
+
+  <h1 id="Jolt_Physics_SphereShape" data-uid="Jolt.Physics.SphereShape" class="text-break">
+    <span dir="auto">Class SphereShape</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SphereShape : ConvexShape, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_Shape.html">JPH_Shape</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.Shape.html">Shape</a></div>
+      <div><a class="xref" href="Jolt.Physics.ConvexShape.html">ConvexShape</a></div>
+      <div><span class="xref">SphereShape</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.ConvexShape.html#Jolt_Physics_ConvexShape_Density">ConvexShape.Density</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_UserData">Shape.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_DisposeNative">Shape.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_AddRef">Shape.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_CastRay_Jolt_Physics_RayCast__Jolt_Physics_RayCastResult__">Shape.CastRay(in RayCast, ref RayCastResult)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_CastRay_Jolt_Physics_RayCast__Jolt_Physics_RayCastSettings__Jolt_Physics_ShapeFilter_System_Span_Jolt_Physics_RayCastResult__">Shape.CastRay(in RayCast, in RayCastSettings, ShapeFilter, Span&lt;RayCastResult&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_CollidePoint_Unity_Mathematics_float3__Jolt_Physics_ShapeFilter_System_Span_Jolt_Physics_CollidePointResult__">Shape.CollidePoint(in float3, ShapeFilter, Span&lt;CollidePointResult&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetCenterOfMass">Shape.GetCenterOfMass()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetInnerRadius">Shape.GetInnerRadius()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetLeafShape_Jolt_Physics_SubShapeID_Jolt_Physics_SubShapeID__">Shape.GetLeafShape(SubShapeID, ref SubShapeID)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetLocalBounds">Shape.GetLocalBounds()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetMassProperties">Shape.GetMassProperties()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetMaterial_Jolt_Physics_SubShapeID_">Shape.GetMaterial(SubShapeID)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetRefCount">Shape.GetRefCount()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetStats">Shape.GetStats()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetStatsRecursive">Shape.GetStatsRecursive()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSubShapeIDBitsRecursive">Shape.GetSubShapeIDBitsRecursive()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSubShapeTransformedShape_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__Unity_Mathematics_quaternion__Unity_Mathematics_float3__Jolt_Physics_SubShapeID__">Shape.GetSubShapeTransformedShape(SubShapeID, in float3, in quaternion, in float3, ref SubShapeID)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSubShapeUserData_Jolt_Physics_SubShapeID_">Shape.GetSubShapeUserData(SubShapeID)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSubType">Shape.GetSubType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSubmergedVolume_Unity_Mathematics_float4x4__Unity_Mathematics_float3__Unity_Mathematics_Geometry_Plane__System_Single__System_Single__">Shape.GetSubmergedVolume(in float4x4, in float3, in Plane, float*, float*)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSupportingFace_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float4x4__Unity_Mathematics_float3__System_UInt32__">Shape.GetSupportingFace(SubShapeID, in float3, in float3, in float4x4, ref float3, uint*)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetSurfaceNormal_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__">Shape.GetSurfaceNormal(SubShapeID, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetTrianglesNext_Jolt_Physics_GetTrianglesContext_System_Int32_Unity_Mathematics_float3__">Shape.GetTrianglesNext(GetTrianglesContext, int, ref float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetTrianglesNextWithMaterials_Jolt_Physics_GetTrianglesContext_System_Int32_Unity_Mathematics_float3__Jolt_Physics_JPH_PhysicsMaterial___">Shape.GetTrianglesNextWithMaterials(GetTrianglesContext, int, ref float3, JPH_PhysicsMaterial**)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetTrianglesStart_Jolt_Physics_GetTrianglesContext_Unity_Mathematics_Geometry_MinMaxAABB__Unity_Mathematics_float3__Unity_Mathematics_quaternion__Unity_Mathematics_float3__">Shape.GetTrianglesStart(GetTrianglesContext, in MinMaxAABB, in float3, in quaternion, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetType">Shape.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetVolume">Shape.GetVolume()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_GetWorldSpaceBounds_Unity_Mathematics_float4x4__Unity_Mathematics_float3__">Shape.GetWorldSpaceBounds(in float4x4, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_IsValidScale_Unity_Mathematics_float3__">Shape.IsValidScale(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_MakeScaleValid_Unity_Mathematics_float3__">Shape.MakeScaleValid(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_MustBeStatic">Shape.MustBeStatic()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_Release">Shape.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_SaveBinaryState_Jolt_Physics_StreamOut_">Shape.SaveBinaryState(StreamOut)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_SaveWithChildren_Jolt_Physics_StreamOut_">Shape.SaveWithChildren(StreamOut)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_SaveWithChildrenToMemory_Jolt_Physics_StateRecorderImpl_">Shape.SaveWithChildrenToMemory(StateRecorderImpl)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_ScaleShape_Unity_Mathematics_float3__">Shape.ScaleShape(in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_sRestoreFromBinaryState_Jolt_Physics_StreamIn_">Shape.sRestoreFromBinaryState(StreamIn)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_sRestoreWithChildren_Jolt_Physics_StreamIn_">Shape.sRestoreWithChildren(StreamIn)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Shape.html#Jolt_Physics_Shape_sRestoreWithChildrenFromMemory_System_ReadOnlySpan_System_Byte__">Shape.sRestoreWithChildrenFromMemory(ReadOnlySpan&lt;byte&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_SphereShape__ctor_" data-uid="Jolt.Physics.SphereShape.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SphereShape__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.SphereShape.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">SphereShape(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SphereShape(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SphereShape_Create_" data-uid="Jolt.Physics.SphereShape.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SphereShape_Create_System_Single_System_Boolean_" data-uid="Jolt.Physics.SphereShape.Create(System.Single,System.Boolean)">
+    <span dir="auto">Create(float, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SphereShape Create(float radius, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SphereShape.html">SphereShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SphereShape_GetRadius_" data-uid="Jolt.Physics.SphereShape.GetRadius*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SphereShape_GetRadius" data-uid="Jolt.Physics.SphereShape.GetRadius">
+    <span dir="auto">GetRadius()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Radius of the sphere</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetRadius()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_SphereShape_op_Implicit_" data-uid="Jolt.Physics.SphereShape.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SphereShape_op_Implicit_Jolt_Physics_SphereShape__Jolt_Physics_JPH_SphereShape_" data-uid="Jolt.Physics.SphereShape.op_Implicit(Jolt.Physics.SphereShape)~Jolt.Physics.JPH_SphereShape*">
+    <span dir="auto">implicit operator JPH_SphereShape*(SphereShape)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_SphereShape*(SphereShape c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.SphereShape.html">SphereShape</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_SphereShape.html">JPH_SphereShape</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

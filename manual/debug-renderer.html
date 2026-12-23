@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Debug renderer | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Debug renderer | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-debug-renderer">
+<h1 id="debug-renderer">Debug renderer</h1>
+
+<p><a class="xref" href="../api/Jolt.Physics.JoltDebugRenderer.html">JoltDebugRenderer</a> shows what Jolt simulates. It runs Jolt's own debug drawing after each physics
+step and draws the result in the game view and the scene view. Use it to see the real collision shapes, the contacts
+and the constraint limits while the game runs.</p>
+<h2 id="adding-it">Adding it</h2>
+<p>Add the component with Add Component &gt; Jolt &gt; Debug &gt; Debug Renderer. It works in play mode only and needs a running
+world. The example scenes have one and toggle it with F1.</p>
+<h2 id="what-it-draws">What it draws</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw Bodies</td>
+<td>The body shapes, with Body Settings deciding the rest</td>
+</tr>
+<tr>
+<td>Body Settings</td>
+<td>Shapes solid or as wireframe, the color scheme, bounding boxes, centers of mass, velocities, mass and inertia, sleep information and the soft body constraints</td>
+</tr>
+<tr>
+<td>Draw Constraints</td>
+<td>Every constraint with its anchors and axes</td>
+</tr>
+<tr>
+<td>Draw Constraint Limits, Draw Constraint Reference Frame</td>
+<td>The limit cones and arcs, and the axes of each constraint</td>
+</tr>
+<tr>
+<td>Draw Text</td>
+<td>Jolt's text labels</td>
+</tr>
+</tbody>
+</table>
+<p>The shape color scheme can show the motion type, sleep state, simulation island or <a href="materials.html">material</a> of each
+body. Materials draw in their Debug Color.</p>
+<p>Jolt draws the state of the last physics step. With Follow Interpolation on, each body's drawing moves to its
+interpolated pose every frame, so it lines up with the body's mesh.</p>
+<h2 id="rendering">Rendering</h2>
+<p>The lines and triangles are drawn by child MeshRenderers on the chosen layer, so any camera whose culling mask has that
+layer shows them. Leave Material empty to use the built-in material. A missing or wrong material there is the most
+common reason the overlay shows no colors. Initial Vertex Capacity sets the starting buffer size, which grows as needed.</p>
+<p>The renderer does not allocate managed memory while drawing. A few hundred bodies with wireframes cost about 0.5 ms
+per step.</p>
+<h2 id="in-the-editor-without-play-mode">In the editor without play mode</h2>
+<p>The scene view draws the shapes, bodies and constraints of the selected objects in edit mode as the runtime builds
+them. That drawing comes from the inspectors and needs no debug renderer.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

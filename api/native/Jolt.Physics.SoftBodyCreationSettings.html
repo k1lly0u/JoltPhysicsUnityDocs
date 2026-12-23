@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SoftBodyCreationSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SoftBodyCreationSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SoftBodyCreationSettings">
+
+
+
+  <h1 id="Jolt_Physics_SoftBodyCreationSettings" data-uid="Jolt.Physics.SoftBodyCreationSettings" class="text-break">
+    <span dir="auto">Class SoftBodyCreationSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SoftBodyCreationSettings : NativeHandle&lt;JPH_SoftBodyCreationSettings&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_SoftBodyCreationSettings.html">JPH_SoftBodyCreationSettings</a>&gt;</div>
+      <div><span class="xref">SoftBodyCreationSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings__ctor_" data-uid="Jolt.Physics.SoftBodyCreationSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.SoftBodyCreationSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">SoftBodyCreationSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodyCreationSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_AllowSleeping_" data-uid="Jolt.Physics.SoftBodyCreationSettings.AllowSleeping*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_AllowSleeping" data-uid="Jolt.Physics.SoftBodyCreationSettings.AllowSleeping">
+    <span dir="auto">AllowSleeping</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>If this body can go to sleep or not</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowSleeping { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_CollisionGroup_" data-uid="Jolt.Physics.SoftBodyCreationSettings.CollisionGroup*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_CollisionGroup" data-uid="Jolt.Physics.SoftBodyCreationSettings.CollisionGroup">
+    <span dir="auto">CollisionGroup</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The collision group this body belongs to (copied out as a JPH_CollisionGroup POD)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CollisionGroup CollisionGroup { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="../Jolt.Physics.CollisionGroup.html">CollisionGroup</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_FacesDoubleSided_" data-uid="Jolt.Physics.SoftBodyCreationSettings.FacesDoubleSided*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_FacesDoubleSided" data-uid="Jolt.Physics.SoftBodyCreationSettings.FacesDoubleSided">
+    <span dir="auto">FacesDoubleSided</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>If the faces should be treated as double sided for collision detection</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FacesDoubleSided { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Friction_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Friction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Friction" data-uid="Jolt.Physics.SoftBodyCreationSettings.Friction">
+    <span dir="auto">Friction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Friction coefficient when colliding</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Friction { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_GravityFactor_" data-uid="Jolt.Physics.SoftBodyCreationSettings.GravityFactor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_GravityFactor" data-uid="Jolt.Physics.SoftBodyCreationSettings.GravityFactor">
+    <span dir="auto">GravityFactor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Value to multiply gravity with for this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GravityFactor { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_LinearDamping_" data-uid="Jolt.Physics.SoftBodyCreationSettings.LinearDamping*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_LinearDamping" data-uid="Jolt.Physics.SoftBodyCreationSettings.LinearDamping">
+    <span dir="auto">LinearDamping</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Linear damping: dv/dt = -mLinearDamping * v</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float LinearDamping { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_MakeRotationIdentity_" data-uid="Jolt.Physics.SoftBodyCreationSettings.MakeRotationIdentity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_MakeRotationIdentity" data-uid="Jolt.Physics.SoftBodyCreationSettings.MakeRotationIdentity">
+    <span dir="auto">MakeRotationIdentity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Bake mRotation into the vertices and set body rotation to identity (slightly more accurate)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MakeRotationIdentity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_MaxLinearVelocity_" data-uid="Jolt.Physics.SoftBodyCreationSettings.MaxLinearVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_MaxLinearVelocity" data-uid="Jolt.Physics.SoftBodyCreationSettings.MaxLinearVelocity">
+    <span dir="auto">MaxLinearVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum linear velocity that a vertex can reach (m/s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxLinearVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_NumIterations_" data-uid="Jolt.Physics.SoftBodyCreationSettings.NumIterations*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_NumIterations" data-uid="Jolt.Physics.SoftBodyCreationSettings.NumIterations">
+    <span dir="auto">NumIterations</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of solver iterations</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint NumIterations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_ObjectLayer_" data-uid="Jolt.Physics.SoftBodyCreationSettings.ObjectLayer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_ObjectLayer" data-uid="Jolt.Physics.SoftBodyCreationSettings.ObjectLayer">
+    <span dir="auto">ObjectLayer</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The collision layer this body belongs to (determines if two objects can collide)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectLayer ObjectLayer { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Position_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Position*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Position" data-uid="Jolt.Physics.SoftBodyCreationSettings.Position">
+    <span dir="auto">Position</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initial position of the soft body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4 Position { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Pressure_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Pressure*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Pressure" data-uid="Jolt.Physics.SoftBodyCreationSettings.Pressure">
+    <span dir="auto">Pressure</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pressure: n<em>R</em>T (amount of substance * gas constant * temperature)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Pressure { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Restitution_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Restitution*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Restitution" data-uid="Jolt.Physics.SoftBodyCreationSettings.Restitution">
+    <span dir="auto">Restitution</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restitution when colliding</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Restitution { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Rotation_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Rotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Rotation" data-uid="Jolt.Physics.SoftBodyCreationSettings.Rotation">
+    <span dir="auto">Rotation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initial rotation of the soft body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public quaternion Rotation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Settings_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Settings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Settings" data-uid="Jolt.Physics.SoftBodyCreationSettings.Settings">
+    <span dir="auto">Settings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The shared settings that define the configuration of this soft body (borrowed, ref counted)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodySharedSettings Settings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_UpdatePosition_" data-uid="Jolt.Physics.SoftBodyCreationSettings.UpdatePosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_UpdatePosition" data-uid="Jolt.Physics.SoftBodyCreationSettings.UpdatePosition">
+    <span dir="auto">UpdatePosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the position of the body while simulating (false for something attached to the world)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UpdatePosition { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_UserData_" data-uid="Jolt.Physics.SoftBodyCreationSettings.UserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_UserData" data-uid="Jolt.Physics.SoftBodyCreationSettings.UserData">
+    <span dir="auto">UserData</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>User data value (can be used by the application for anything)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong UserData { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_VertexRadius_" data-uid="Jolt.Physics.SoftBodyCreationSettings.VertexRadius*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_VertexRadius" data-uid="Jolt.Physics.SoftBodyCreationSettings.VertexRadius">
+    <span dir="auto">VertexRadius</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How big the particles are (pushes vertices away from other surfaces to prevent z-fighting)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float VertexRadius { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Create_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Create_Jolt_Physics_SoftBodySharedSettings_Unity_Mathematics_float4__Unity_Mathematics_quaternion__Jolt_Physics_ObjectLayer_System_Boolean_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Create(Jolt.Physics.SoftBodySharedSettings,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,Jolt.Physics.ObjectLayer,System.Boolean)">
+    <span dir="auto">Create(SoftBodySharedSettings, in float4, in quaternion, ObjectLayer, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create a SoftBodyCreationSettings from shared settings, initial position/rotation and layer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SoftBodyCreationSettings Create(SoftBodySharedSettings settings, in float4 position, in quaternion rotation, ObjectLayer objectLayer, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.SoftBodySharedSettings.html">SoftBodySharedSettings</a></dt>
+    <dd></dd>
+    <dt><code>position</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>objectLayer</code> <a class="xref" href="Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodyCreationSettings.html">SoftBodyCreationSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_Create_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_Create_System_Boolean_" data-uid="Jolt.Physics.SoftBodyCreationSettings.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create an empty SoftBodyCreationSettings (free with JPH_SoftBodyCreationSettings_Destroy)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SoftBodyCreationSettings Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodyCreationSettings.html">SoftBodyCreationSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_DestroyHeap_" data-uid="Jolt.Physics.SoftBodyCreationSettings.DestroyHeap*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_DestroyHeap" data-uid="Jolt.Physics.SoftBodyCreationSettings.DestroyHeap">
+    <span dir="auto">DestroyHeap()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Free a JPH_SoftBodyCreationSettings returned by JPH_Body_GetSoftBodyCreationSettings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DestroyHeap()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_DisposeNative_" data-uid="Jolt.Physics.SoftBodyCreationSettings.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_DisposeNative" data-uid="Jolt.Physics.SoftBodyCreationSettings.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyCreationSettings_op_Implicit_" data-uid="Jolt.Physics.SoftBodyCreationSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyCreationSettings_op_Implicit_Jolt_Physics_SoftBodyCreationSettings__Jolt_Physics_JPH_SoftBodyCreationSettings_" data-uid="Jolt.Physics.SoftBodyCreationSettings.op_Implicit(Jolt.Physics.SoftBodyCreationSettings)~Jolt.Physics.JPH_SoftBodyCreationSettings*">
+    <span dir="auto">implicit operator JPH_SoftBodyCreationSettings*(SoftBodyCreationSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_SoftBodyCreationSettings*(SoftBodyCreationSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.SoftBodyCreationSettings.html">SoftBodyCreationSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_SoftBodyCreationSettings.html">JPH_SoftBodyCreationSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

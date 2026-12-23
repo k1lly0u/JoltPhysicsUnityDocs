@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class JoltPhysics | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class JoltPhysics | Jolt Physics for Unity ">
+      
+      <meta name="description" content="World queries shaped like UnityEngine.Physics, with the same method names, parameter order and defaults. Ported code mostly changes Physics to JoltPhysics, RaycastHit to , Collider to  and QueryTriggerInteraction to . The conventions are the same as in Unity. Boxes take half extents. Capsules take the two sphere centers and a radius. Directions do not need to be unit length, and cast distance is how far the shape&#39;s center travels. layerMask is a  over the Jolt object layers of the project&#39;s layer matrix, where bit N selects object layer N. When omitted it is every layer. Build it with  or pass an int such as 1 &amp;lt;&amp;lt; layer. A Unity LayerMask does not compile here because its bits are Unity layer numbers, so convert it with . Object layers 32 and up are only hit by . A ray that starts inside a collider does not hit it, and the single-hit shape casts skip colliders the shape already overlaps at the start. The *All and *NonAlloc casts report those with distance 0. *NonAlloc methods do not allocate once their internal buffers have grown. Results are sorted nearest first, and when there are more hits than the array holds the nearest are kept. Overlap* with a [] lists each collider once, and a compound body&#39;s child colliders separately. The [] overloads of the NonAlloc methods list each body once. The world lifecycle and settings such as ,  and  are here too, so scripts outside the Jolt namespaces need not name the  class. Main thread only.  is the fluent API with ignore lists, more shapes and per-shape filters such as  and .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.JoltPhysics">
+
+
+
+  <h1 id="Jolt_Physics_JoltPhysics" data-uid="Jolt.Physics.JoltPhysics" class="text-break">
+    <span dir="auto">Class JoltPhysics</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>World queries shaped like <code>UnityEngine.Physics</code>, with the same method names, parameter order and
+defaults. Ported code mostly changes <code>Physics</code> to <code>JoltPhysics</code>, <code>RaycastHit</code> to
+<a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>, <code>Collider</code> to <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a> and
+<code>QueryTriggerInteraction</code> to <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a>.</p>
+<p>The conventions are the same as in Unity. Boxes take half extents. Capsules take the two sphere centers and
+a radius. Directions do not need to be unit length, and cast distance is how far the shape's center travels.</p>
+<p><code>layerMask</code> is a <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a> over the Jolt object layers of the project's layer matrix,
+where bit N selects object layer N. When omitted it is every layer. Build it with
+<a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_GetMask_System_String___">GetMask(params string[])</a> or pass an <code>int</code> such as <code>1 &lt;&lt; layer</code>. A Unity
+<code>LayerMask</code> does not compile here because its bits are Unity layer numbers, so convert it with
+<a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_FromLayerMask_UnityEngine_LayerMask_">FromLayerMask(LayerMask)</a>. Object layers 32 and up are only hit by
+<a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_Everything">Everything</a>.</p>
+<p>A ray that starts inside a collider does not hit it, and the single-hit shape casts skip colliders the
+shape already overlaps at the start. The *All and *NonAlloc casts report those with distance 0.</p>
+<p>*NonAlloc methods do not allocate once their internal buffers have grown. Results are sorted nearest first,
+and when there are more hits than the array holds the nearest are kept. Overlap* with a
+<a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[] lists each collider once, and a compound body's child colliders separately. The
+<a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a>[] overloads of the NonAlloc methods list each body once.</p>
+<p>The world lifecycle and settings such as <a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_IsInitialized">IsInitialized</a>, <a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_Initialize_Jolt_Physics_Configuration_JoltConfiguration_">Initialize(JoltConfiguration)</a> and
+<a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_gravity">gravity</a> are here too, so scripts outside the Jolt namespaces need not name the <a class="xref" href="Jolt.Physics.Jolt.html">Jolt</a> class.</p>
+<p>Main thread only. <a class="xref" href="Jolt.Physics.PhysicsTrace.html">PhysicsTrace</a> is the fluent API with ignore lists, more shapes and per-shape
+filters such as <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_WithShapeFilter_System_Func_Jolt_Physics_PhysicsShape_System_Boolean__">WithShapeFilter(Func&lt;PhysicsShape, bool&gt;)</a> and <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreShape_Jolt_Physics_PhysicsShape_">IgnoreShape(PhysicsShape)</a>.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/queries-and-layers.html">Queries and layers</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class JoltPhysics</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">JoltPhysics</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_JoltPhysics_AllLayers" data-uid="Jolt.Physics.JoltPhysics.AllLayers">
+    <span dir="auto">AllLayers</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Layer mask that selects every object layer, as an <code>int</code>. Same as <a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_Everything">Everything</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int AllLayers = -1</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltPhysics_DefaultRaycastLayers" data-uid="Jolt.Physics.JoltPhysics.DefaultRaycastLayers">
+    <span dir="auto">DefaultRaycastLayers</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Default mask for raycasts and casts, which is every object layer because Jolt has no &quot;Ignore Raycast&quot;
+layer. Omitting <code>layerMask</code> gives the same.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const int DefaultRaycastLayers = -1</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltPhysics_InfiniteCastDistance" data-uid="Jolt.Physics.JoltPhysics.InfiniteCastDistance">
+    <span dir="auto">InfiniteCastDistance</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cast length used when maxDistance is infinite.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float InfiniteCastDistance = 1000000</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_JoltPhysics_Configuration_" data-uid="Jolt.Physics.JoltPhysics.Configuration*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Configuration" data-uid="Jolt.Physics.JoltPhysics.Configuration">
+    <span dir="auto">Configuration</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configuration of the running world, or the one the next world would use. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Configuration">Configuration</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltConfiguration Configuration { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_gravity_" data-uid="Jolt.Physics.JoltPhysics.gravity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_gravity" data-uid="Jolt.Physics.JoltPhysics.gravity">
+    <span dir="auto">gravity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World gravity, like <code>Physics.gravity</code>. Reads the running world's gravity, or the configuration's when no
+world is running. Setting it changes the running world only and throws when none is running. A new world
+starts from the configuration's gravity again.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Vector3 gravity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_IsInitialized_" data-uid="Jolt.Physics.JoltPhysics.IsInitialized*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_IsInitialized" data-uid="Jolt.Physics.JoltPhysics.IsInitialized">
+    <span dir="auto">IsInitialized</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while the physics world is running. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_IsInitialized">IsInitialized</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsInitialized { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_PhysicsSystem_" data-uid="Jolt.Physics.JoltPhysics.PhysicsSystem*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_PhysicsSystem" data-uid="Jolt.Physics.JoltPhysics.PhysicsSystem">
+    <span dir="auto">PhysicsSystem</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native Jolt physics system of the running world. Throws when no world is running. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_PhysicsSystem">PhysicsSystem</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsSystem PhysicsSystem { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_queriesHitBackfaces_" data-uid="Jolt.Physics.JoltPhysics.queriesHitBackfaces*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_queriesHitBackfaces" data-uid="Jolt.Physics.JoltPhysics.queriesHitBackfaces">
+    <span dir="auto">queriesHitBackfaces</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether raycasts and casts hit the back faces of mesh triangles. Default false, like Unity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool queriesHitBackfaces { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_queriesHitTriggers_" data-uid="Jolt.Physics.JoltPhysics.queriesHitTriggers*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_queriesHitTriggers" data-uid="Jolt.Physics.JoltPhysics.queriesHitTriggers">
+    <span dir="auto">queriesHitTriggers</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether queries hit sensor or trigger bodies when they pass <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html#Jolt_Physics_JoltQueryTriggerInteraction_UseGlobal">UseGlobal</a>. Default true, like Unity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool queriesHitTriggers { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_World_" data-uid="Jolt.Physics.JoltPhysics.World*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_World" data-uid="Jolt.Physics.JoltPhysics.World">
+    <span dir="auto">World</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The running world, or null when none is running. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_PhysicsWorld">PhysicsWorld</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsWorld World { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsWorld.html">PhysicsWorld</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_JoltPhysics_BoxCast_" data-uid="Jolt.Physics.JoltPhysics.BoxCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_BoxCast_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit__UnityEngine_Quaternion_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.BoxCast(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit@,UnityEngine.Quaternion,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">BoxCast(Vector3, Vector3, Vector3, out JoltRaycastHit, Quaternion, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a box given by half extents and returns the closest hit. Colliders the box overlaps at the start are skipped.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool BoxCast(Vector3 center, Vector3 halfExtents, Vector3 direction, out JoltRaycastHit hitInfo, Quaternion orientation = default, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_BoxCast_" data-uid="Jolt.Physics.JoltPhysics.BoxCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_BoxCast_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.BoxCast(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">BoxCast(Vector3, Vector3, Vector3, Quaternion, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a box given by half extents, like Unity, and reports whether it hit anything. A default orientation means identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool BoxCast(Vector3 center, Vector3 halfExtents, Vector3 direction, Quaternion orientation = default, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_BoxCastAll_" data-uid="Jolt.Physics.JoltPhysics.BoxCastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_BoxCastAll_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.BoxCastAll(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">BoxCastAll(Vector3, Vector3, Vector3, Quaternion, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a box given by half extents and returns every hit, nearest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] BoxCastAll(Vector3 center, Vector3 halfExtents, Vector3 direction, Quaternion orientation = default, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_BoxCastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.BoxCastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_BoxCastNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit___UnityEngine_Quaternion_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.BoxCastNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit[],UnityEngine.Quaternion,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">BoxCastNonAlloc(Vector3, Vector3, Vector3, JoltRaycastHit[], Quaternion, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a box given by half extents and writes the nearest hits into <code class="paramref">results</code>. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int BoxCastNonAlloc(Vector3 center, Vector3 halfExtents, Vector3 direction, JoltRaycastHit[] results, Quaternion orientation = default, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CapsuleCast_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CapsuleCast_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit__System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCast(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit@,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CapsuleCast(Vector3, Vector3, float, Vector3, out JoltRaycastHit, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a capsule and returns the closest hit. Colliders the capsule overlaps at the start are skipped.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CapsuleCast(Vector3 point1, Vector3 point2, float radius, Vector3 direction, out JoltRaycastHit hitInfo, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point2</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CapsuleCast_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CapsuleCast_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCast(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CapsuleCast(Vector3, Vector3, float, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a capsule given by its two sphere centers and reports whether it hit anything.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CapsuleCast(Vector3 point1, Vector3 point2, float radius, Vector3 direction, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point2</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CapsuleCastAll_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CapsuleCastAll_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCastAll(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CapsuleCastAll(Vector3, Vector3, float, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a capsule and returns every hit, nearest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] CapsuleCastAll(Vector3 point1, Vector3 point2, float radius, Vector3 direction, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point2</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CapsuleCastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CapsuleCastNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit___System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CapsuleCastNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit[],System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CapsuleCastNonAlloc(Vector3, Vector3, float, Vector3, JoltRaycastHit[], float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a capsule and writes the nearest hits into <code class="paramref">results</code>. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int CapsuleCastNonAlloc(Vector3 point1, Vector3 point2, float radius, Vector3 direction, JoltRaycastHit[] results, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point2</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CheckBox_" data-uid="Jolt.Physics.JoltPhysics.CheckBox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CheckBox_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CheckBox(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CheckBox(Vector3, Vector3, Quaternion, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if any collider touches or is inside the box given by half extents.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CheckBox(Vector3 center, Vector3 halfExtents, Quaternion orientation = default, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CheckCapsule_" data-uid="Jolt.Physics.JoltPhysics.CheckCapsule*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CheckCapsule_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CheckCapsule(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CheckCapsule(Vector3, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if any collider touches or is inside the capsule.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CheckCapsule(Vector3 start, Vector3 end, float radius, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_CheckSphere_" data-uid="Jolt.Physics.JoltPhysics.CheckSphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_CheckSphere_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.CheckSphere(UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">CheckSphere(Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if any collider touches or is inside the sphere.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool CheckSphere(Vector3 position, float radius, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Initialize_" data-uid="Jolt.Physics.JoltPhysics.Initialize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Initialize_Jolt_Physics_Configuration_JoltConfiguration_" data-uid="Jolt.Physics.JoltPhysics.Initialize(Jolt.Physics.Configuration.JoltConfiguration)">
+    <span dir="auto">Initialize(JoltConfiguration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Starts the physics world without a <a class="xref" href="Jolt.Physics.Jolt.html">Jolt</a> component, from <code class="paramref">config</code> or the project
+configuration when null. Returns true when a world is running afterwards. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Initialize_Jolt_Physics_Configuration_JoltConfiguration_">Initialize(JoltConfiguration)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Initialize(JoltConfiguration config = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>config</code> <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Linecast_" data-uid="Jolt.Physics.JoltPhysics.Linecast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Linecast_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Linecast(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Linecast(Vector3, Vector3, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True if any collider intersects the line from <code class="paramref">start</code> to <code class="paramref">end</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Linecast(Vector3 start, Vector3 end, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Linecast_" data-uid="Jolt.Physics.JoltPhysics.Linecast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Linecast_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit__Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Linecast(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit@,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Linecast(Vector3, Vector3, out JoltRaycastHit, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the first hit on the line from <code class="paramref">start</code> to <code class="paramref">end</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Linecast(Vector3 start, Vector3 end, out JoltRaycastHit hitInfo, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapBox_" data-uid="Jolt.Physics.JoltPhysics.OverlapBox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapBox_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapBox(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapBox(Vector3, Vector3, Quaternion, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the colliders touching or inside the box given by half extents, one per collider. A default orientation means identity.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsShape[] OverlapBox(Vector3 center, Vector3 halfExtents, Quaternion orientation = default, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit___UnityEngine_Quaternion_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit[],UnityEngine.Quaternion,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapBoxNonAlloc(Vector3, Vector3, JoltRaycastHit[], Quaternion, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes one hit with contact point, normal and penetration depth per collider overlapping the box. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapBoxNonAlloc(Vector3 center, Vector3 halfExtents, JoltRaycastHit[] results, Quaternion orientation = default, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_PhysicsBody___UnityEngine_Quaternion_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.PhysicsBody[],UnityEngine.Quaternion,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapBoxNonAlloc(Vector3, Vector3, PhysicsBody[], Quaternion, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the bodies touching or inside the box into <code class="paramref">results</code>, one per body. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapBoxNonAlloc(Vector3 center, Vector3 halfExtents, PhysicsBody[] results, Quaternion orientation = default, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a>[]</dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapBoxNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_PhysicsShape___UnityEngine_Quaternion_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapBoxNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.PhysicsShape[],UnityEngine.Quaternion,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapBoxNonAlloc(Vector3, Vector3, PhysicsShape[], Quaternion, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the colliders touching or inside the box into <code class="paramref">results</code>, one per collider. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapBoxNonAlloc(Vector3 center, Vector3 halfExtents, PhysicsShape[] results, Quaternion orientation = default, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+    <dt><code>orientation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapCapsule_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsule*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapCapsule_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsule(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapCapsule(Vector3, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the colliders touching or inside the capsule given by two sphere centers and a radius, one per collider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsShape[] OverlapCapsule(Vector3 point0, Vector3 point1, float radius, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point0</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltRaycastHit___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltRaycastHit[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapCapsuleNonAlloc(Vector3, Vector3, float, JoltRaycastHit[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes one hit with contact point, normal and penetration depth per collider overlapping the capsule. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapCapsuleNonAlloc(Vector3 point0, Vector3 point1, float radius, JoltRaycastHit[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point0</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_PhysicsBody___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.PhysicsBody[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapCapsuleNonAlloc(Vector3, Vector3, float, PhysicsBody[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the bodies touching or inside the capsule into <code class="paramref">results</code>, one per body. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapCapsuleNonAlloc(Vector3 point0, Vector3 point1, float radius, PhysicsBody[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point0</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapCapsuleNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_PhysicsShape___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapCapsuleNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.PhysicsShape[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapCapsuleNonAlloc(Vector3, Vector3, float, PhysicsShape[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the colliders touching or inside the capsule into <code class="paramref">results</code>, one per collider. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapCapsuleNonAlloc(Vector3 point0, Vector3 point1, float radius, PhysicsShape[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point0</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>point1</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapSphere_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapSphere_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphere(UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapSphere(Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the colliders touching or inside the sphere, one per collider and compound children separately.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsShape[] OverlapSphere(Vector3 position, float radius, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltRaycastHit___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc(UnityEngine.Vector3,System.Single,Jolt.Physics.JoltRaycastHit[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapSphereNonAlloc(Vector3, float, JoltRaycastHit[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes one hit with contact point, normal and penetration depth per overlapping collider. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapSphereNonAlloc(Vector3 position, float radius, JoltRaycastHit[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_UnityEngine_Vector3_System_Single_Jolt_Physics_PhysicsBody___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc(UnityEngine.Vector3,System.Single,Jolt.Physics.PhysicsBody[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapSphereNonAlloc(Vector3, float, PhysicsBody[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the bodies touching or inside the sphere into <code class="paramref">results</code>, one per body. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapSphereNonAlloc(Vector3 position, float radius, PhysicsBody[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_OverlapSphereNonAlloc_UnityEngine_Vector3_System_Single_Jolt_Physics_PhysicsShape___Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.OverlapSphereNonAlloc(UnityEngine.Vector3,System.Single,Jolt.Physics.PhysicsShape[],Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">OverlapSphereNonAlloc(Vector3, float, PhysicsShape[], JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes the colliders touching or inside the sphere into <code class="paramref">results</code>, one per collider. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int OverlapSphereNonAlloc(Vector3 position, float radius, PhysicsShape[] results, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>position</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>[]</dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Raycast_" data-uid="Jolt.Physics.JoltPhysics.Raycast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Raycast_UnityEngine_Ray_Jolt_Physics_JoltRaycastHit__System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Raycast(UnityEngine.Ray,Jolt.Physics.JoltRaycastHit@,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Raycast(Ray, out JoltRaycastHit, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and returns the closest hit in <code class="paramref">hitInfo</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Raycast(Ray ray, out JoltRaycastHit hitInfo, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Raycast_" data-uid="Jolt.Physics.JoltPhysics.Raycast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Raycast_UnityEngine_Ray_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Raycast(UnityEngine.Ray,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Raycast(Ray, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and reports whether it hit anything.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Raycast(Ray ray, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Raycast_" data-uid="Jolt.Physics.JoltPhysics.Raycast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Raycast_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit__System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Raycast(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit@,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Raycast(Vector3, Vector3, out JoltRaycastHit, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and returns the closest hit in <code class="paramref">hitInfo</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Raycast(Vector3 origin, Vector3 direction, out JoltRaycastHit hitInfo, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Raycast_" data-uid="Jolt.Physics.JoltPhysics.Raycast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Raycast_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.Raycast(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">Raycast(Vector3, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and reports whether it hit anything.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Raycast(Vector3 origin, Vector3 direction, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_RaycastAll_" data-uid="Jolt.Physics.JoltPhysics.RaycastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_RaycastAll_UnityEngine_Ray_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.RaycastAll(UnityEngine.Ray,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">RaycastAll(Ray, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and returns every hit, nearest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] RaycastAll(Ray ray, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_RaycastAll_" data-uid="Jolt.Physics.JoltPhysics.RaycastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_RaycastAll_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.RaycastAll(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">RaycastAll(Vector3, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and returns every hit, nearest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] RaycastAll(Vector3 origin, Vector3 direction, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_RaycastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.RaycastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_RaycastNonAlloc_UnityEngine_Ray_Jolt_Physics_JoltRaycastHit___System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.RaycastNonAlloc(UnityEngine.Ray,Jolt.Physics.JoltRaycastHit[],System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">RaycastNonAlloc(Ray, JoltRaycastHit[], float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and writes the nearest hits into <code class="paramref">results</code>. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int RaycastNonAlloc(Ray ray, JoltRaycastHit[] results, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_RaycastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.RaycastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_RaycastNonAlloc_UnityEngine_Vector3_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit___System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.RaycastNonAlloc(UnityEngine.Vector3,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit[],System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">RaycastNonAlloc(Vector3, Vector3, JoltRaycastHit[], float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Casts a ray and writes the nearest hits into <code class="paramref">results</code>. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int RaycastNonAlloc(Vector3 origin, Vector3 direction, JoltRaycastHit[] results, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Reinitialize_" data-uid="Jolt.Physics.JoltPhysics.Reinitialize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Reinitialize_Jolt_Physics_Configuration_JoltConfiguration_" data-uid="Jolt.Physics.JoltPhysics.Reinitialize(Jolt.Physics.Configuration.JoltConfiguration)">
+    <span dir="auto">Reinitialize(JoltConfiguration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p><a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_Shutdown">Shutdown()</a> then <a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_Initialize_Jolt_Physics_Configuration_JoltConfiguration_">Initialize(JoltConfiguration)</a>, with <code class="paramref">config</code> or the configuration of the
+world being replaced when null. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Reinitialize_Jolt_Physics_Configuration_JoltConfiguration_">Reinitialize(JoltConfiguration)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Reinitialize(JoltConfiguration config = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>config</code> <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_Shutdown_" data-uid="Jolt.Physics.JoltPhysics.Shutdown*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_Shutdown" data-uid="Jolt.Physics.JoltPhysics.Shutdown">
+    <span dir="auto">Shutdown()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Destroys the physics world and everything in it. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Shutdown">Shutdown()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Shutdown()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCast_" data-uid="Jolt.Physics.JoltPhysics.SphereCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCast_UnityEngine_Ray_System_Single_Jolt_Physics_JoltRaycastHit__System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCast(UnityEngine.Ray,System.Single,Jolt.Physics.JoltRaycastHit@,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCast(Ray, float, out JoltRaycastHit, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere along a ray and returns the closest hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool SphereCast(Ray ray, float radius, out JoltRaycastHit hitInfo, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCast_" data-uid="Jolt.Physics.JoltPhysics.SphereCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCast_UnityEngine_Ray_System_Single_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCast(UnityEngine.Ray,System.Single,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCast(Ray, float, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere along a ray and reports whether it hit anything.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool SphereCast(Ray ray, float radius, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCast_" data-uid="Jolt.Physics.JoltPhysics.SphereCast*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCast_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit__System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCast(UnityEngine.Vector3,System.Single,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit@,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCast(Vector3, float, Vector3, out JoltRaycastHit, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere and returns the closest hit. Colliders the sphere overlaps at the start are skipped.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool SphereCast(Vector3 origin, float radius, Vector3 direction, out JoltRaycastHit hitInfo, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>hitInfo</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCastAll_" data-uid="Jolt.Physics.JoltPhysics.SphereCastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCastAll_UnityEngine_Ray_System_Single_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCastAll(UnityEngine.Ray,System.Single,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCastAll(Ray, float, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere along a ray and returns every hit, nearest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] SphereCastAll(Ray ray, float radius, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCastAll_" data-uid="Jolt.Physics.JoltPhysics.SphereCastAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCastAll_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCastAll(UnityEngine.Vector3,System.Single,UnityEngine.Vector3,System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCastAll(Vector3, float, Vector3, float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere and returns every hit, nearest first. Start overlaps are reported at distance 0.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static JoltRaycastHit[] SphereCastAll(Vector3 origin, float radius, Vector3 direction, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.SphereCastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCastNonAlloc_UnityEngine_Ray_System_Single_Jolt_Physics_JoltRaycastHit___System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCastNonAlloc(UnityEngine.Ray,System.Single,Jolt.Physics.JoltRaycastHit[],System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCastNonAlloc(Ray, float, JoltRaycastHit[], float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere along a ray and writes the nearest hits into <code class="paramref">results</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int SphereCastNonAlloc(Ray ray, float radius, JoltRaycastHit[] results, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ray">Ray</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltPhysics_SphereCastNonAlloc_" data-uid="Jolt.Physics.JoltPhysics.SphereCastNonAlloc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltPhysics_SphereCastNonAlloc_UnityEngine_Vector3_System_Single_UnityEngine_Vector3_Jolt_Physics_JoltRaycastHit___System_Single_Jolt_Physics_JoltLayerMask_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.JoltPhysics.SphereCastNonAlloc(UnityEngine.Vector3,System.Single,UnityEngine.Vector3,Jolt.Physics.JoltRaycastHit[],System.Single,Jolt.Physics.JoltLayerMask,Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">SphereCastNonAlloc(Vector3, float, Vector3, JoltRaycastHit[], float, JoltLayerMask, JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sweeps a sphere and writes the nearest hits into <code class="paramref">results</code>. Returns the number written.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int SphereCastNonAlloc(Vector3 origin, float radius, Vector3 direction, JoltRaycastHit[] results, float maxDistance = Infinity, JoltLayerMask layerMask = default, JoltQueryTriggerInteraction queryTriggerInteraction = JoltQueryTriggerInteraction.UseGlobal)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>origin</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>results</code> <a class="xref" href="Jolt.Physics.JoltRaycastHit.html">JoltRaycastHit</a>[]</dt>
+    <dd></dd>
+    <dt><code>maxDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_JoltPhysics_OnInitialized" data-uid="Jolt.Physics.JoltPhysics.OnInitialized">
+    <span dir="auto">OnInitialized</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when a physics world has been created. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_OnInitialized">OnInitialized</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action OnInitialized</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_JoltPhysics_OnShutdown" data-uid="Jolt.Physics.JoltPhysics.OnShutdown">
+    <span dir="auto">OnShutdown</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised at the start of <a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_Shutdown">Shutdown()</a>, before the world is destroyed. Same as <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_OnShutdown">OnShutdown</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static event Action OnShutdown</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

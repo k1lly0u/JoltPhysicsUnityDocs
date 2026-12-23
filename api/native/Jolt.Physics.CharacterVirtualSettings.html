@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CharacterVirtualSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CharacterVirtualSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.CharacterVirtualSettings">
+
+
+
+  <h1 id="Jolt_Physics_CharacterVirtualSettings" data-uid="Jolt.Physics.CharacterVirtualSettings" class="text-break">
+    <span dir="auto">Class CharacterVirtualSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class CharacterVirtualSettings : CharacterBaseSettings, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_CharacterBaseSettings.html">JPH_CharacterBaseSettings</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.CharacterBaseSettings.html">CharacterBaseSettings</a></div>
+      <div><span class="xref">CharacterVirtualSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.CharacterBaseSettings.html#Jolt_Physics_CharacterBaseSettings_EnhancedInternalEdgeRemoval">CharacterBaseSettings.EnhancedInternalEdgeRemoval</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.CharacterBaseSettings.html#Jolt_Physics_CharacterBaseSettings_MaxSlopeAngle">CharacterBaseSettings.MaxSlopeAngle</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.CharacterBaseSettings.html#Jolt_Physics_CharacterBaseSettings_Shape">CharacterBaseSettings.Shape</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.CharacterBaseSettings.html#Jolt_Physics_CharacterBaseSettings_SupportingVolume">CharacterBaseSettings.SupportingVolume</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.CharacterBaseSettings.html#Jolt_Physics_CharacterBaseSettings_Up">CharacterBaseSettings.Up</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings__ctor_" data-uid="Jolt.Physics.CharacterVirtualSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.CharacterVirtualSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">CharacterVirtualSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterVirtualSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_BackFaceMode_" data-uid="Jolt.Physics.CharacterVirtualSettings.BackFaceMode*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_BackFaceMode" data-uid="Jolt.Physics.CharacterVirtualSettings.BackFaceMode">
+    <span dir="auto">BackFaceMode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>When colliding with back faces, the character will not be able to move through back facing triangles. Use this if you have triangles that need to collide on both sides.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BackFaceMode BackFaceMode { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BackFaceMode.html">BackFaceMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_CharacterPadding_" data-uid="Jolt.Physics.CharacterVirtualSettings.CharacterPadding*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_CharacterPadding" data-uid="Jolt.Physics.CharacterVirtualSettings.CharacterPadding">
+    <span dir="auto">CharacterPadding</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How far to stay away from the geometry (m), a small collision tolerance buffer</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float CharacterPadding { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_CollisionTolerance_" data-uid="Jolt.Physics.CharacterVirtualSettings.CollisionTolerance*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_CollisionTolerance" data-uid="Jolt.Physics.CharacterVirtualSettings.CollisionTolerance">
+    <span dir="auto">CollisionTolerance</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How far we're willing to penetrate geometry (m)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float CollisionTolerance { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_HitReductionCosMaxAngle_" data-uid="Jolt.Physics.CharacterVirtualSettings.HitReductionCosMaxAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_HitReductionCosMaxAngle" data-uid="Jolt.Physics.CharacterVirtualSettings.HitReductionCosMaxAngle">
+    <span dir="auto">HitReductionCosMaxAngle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cos(angle) where angle is the maximum angle between two hits to discard one of them</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float HitReductionCosMaxAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_ID_" data-uid="Jolt.Physics.CharacterVirtualSettings.ID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_ID" data-uid="Jolt.Physics.CharacterVirtualSettings.ID">
+    <span dir="auto">ID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>ID to give to this character (used for deterministic sorting and to identify the character in the contact removal callback)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterID ID { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterID.html">CharacterID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_InnerBodyIDOverride_" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyIDOverride*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_InnerBodyIDOverride" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyIDOverride">
+    <span dir="auto">InnerBodyIDOverride</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>For a deterministic simulation, the deterministic body ID to give the inner body (only used when mInnerBodyShape is set). Leave default for a generated ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID InnerBodyIDOverride { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_InnerBodyLayer_" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyLayer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_InnerBodyLayer" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyLayer">
+    <span dir="auto">InnerBodyLayer</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Layer that the inner rigid body will be added to</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectLayer InnerBodyLayer { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_InnerBodyShape_" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_InnerBodyShape" data-uid="Jolt.Physics.CharacterVirtualSettings.InnerBodyShape">
+    <span dir="auto">InnerBodyShape</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optional inner rigid body shape. When set, the character gets presence in the world (raycasts hit it, contact callbacks fire, fast LinearCast objects can't pass through). Borrowed pointer.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Shape InnerBodyShape { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Shape.html">Shape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_Mass_" data-uid="Jolt.Physics.CharacterVirtualSettings.Mass*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_Mass" data-uid="Jolt.Physics.CharacterVirtualSettings.Mass">
+    <span dir="auto">Mass</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Character mass (kg). Used to push down objects with gravity when the character is standing on top of them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Mass { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_MaxCollisionIterations_" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxCollisionIterations*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_MaxCollisionIterations" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxCollisionIterations">
+    <span dir="auto">MaxCollisionIterations</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Max number of collision loops while solving constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint MaxCollisionIterations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_MaxConstraintIterations_" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxConstraintIterations*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_MaxConstraintIterations" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxConstraintIterations">
+    <span dir="auto">MaxConstraintIterations</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How often to try stepping in the constraint solving</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint MaxConstraintIterations { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_MaxNumHits_" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxNumHits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_MaxNumHits" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxNumHits">
+    <span dir="auto">MaxNumHits</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Max num hits to collect in order to avoid excess of contact points collection</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint MaxNumHits { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_MaxStrength_" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxStrength*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_MaxStrength" data-uid="Jolt.Physics.CharacterVirtualSettings.MaxStrength">
+    <span dir="auto">MaxStrength</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum force with which the character can push other bodies (N)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxStrength { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_MinTimeRemaining_" data-uid="Jolt.Physics.CharacterVirtualSettings.MinTimeRemaining*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_MinTimeRemaining" data-uid="Jolt.Physics.CharacterVirtualSettings.MinTimeRemaining">
+    <span dir="auto">MinTimeRemaining</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Early-out: stop simulating if less than this much time is left (s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MinTimeRemaining { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_PenetrationRecoverySpeed_" data-uid="Jolt.Physics.CharacterVirtualSettings.PenetrationRecoverySpeed*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_PenetrationRecoverySpeed" data-uid="Jolt.Physics.CharacterVirtualSettings.PenetrationRecoverySpeed">
+    <span dir="auto">PenetrationRecoverySpeed</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How quickly the character recovers from penetration (1 = instant, fraction per step)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float PenetrationRecoverySpeed { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_PredictiveContactDistance_" data-uid="Jolt.Physics.CharacterVirtualSettings.PredictiveContactDistance*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_PredictiveContactDistance" data-uid="Jolt.Physics.CharacterVirtualSettings.PredictiveContactDistance">
+    <span dir="auto">PredictiveContactDistance</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How far to scan outside of the shape for predictive contacts (m)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float PredictiveContactDistance { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_ShapeOffset_" data-uid="Jolt.Physics.CharacterVirtualSettings.ShapeOffset*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_ShapeOffset" data-uid="Jolt.Physics.CharacterVirtualSettings.ShapeOffset">
+    <span dir="auto">ShapeOffset</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>An extra offset applied to the shape in local space. This allows applying an extra offset to the shape in local space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 ShapeOffset { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_Create_" data-uid="Jolt.Physics.CharacterVirtualSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_Create_System_Boolean_" data-uid="Jolt.Physics.CharacterVirtualSettings.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static CharacterVirtualSettings Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterVirtualSettings.html">CharacterVirtualSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_DisposeNative_" data-uid="Jolt.Physics.CharacterVirtualSettings.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_DisposeNative" data-uid="Jolt.Physics.CharacterVirtualSettings.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterVirtualSettings_op_Implicit_" data-uid="Jolt.Physics.CharacterVirtualSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterVirtualSettings_op_Implicit_Jolt_Physics_CharacterVirtualSettings__Jolt_Physics_JPH_CharacterVirtualSettings_" data-uid="Jolt.Physics.CharacterVirtualSettings.op_Implicit(Jolt.Physics.CharacterVirtualSettings)~Jolt.Physics.JPH_CharacterVirtualSettings*">
+    <span dir="auto">implicit operator JPH_CharacterVirtualSettings*(CharacterVirtualSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_CharacterVirtualSettings*(CharacterVirtualSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.CharacterVirtualSettings.html">CharacterVirtualSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_CharacterVirtualSettings.html">JPH_CharacterVirtualSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

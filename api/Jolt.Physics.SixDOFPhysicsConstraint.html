@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SixDOFPhysicsConstraint | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SixDOFPhysicsConstraint | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Generic six degree of freedom constraint, like Unity&#39;s ConfigurableJoint. The X axis of the frame is , its Y axis is  and its Z axis is X &#215; Y. Each translation and rotation axis is Free, Limited or Locked, with its own friction and motor. Translation axes also have a limit spring. Translation is in metres, rotation in degrees. https://jrouwe.github.io/JoltPhysics/class_six_d_o_f_constraint.html">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SixDOFPhysicsConstraint">
+
+
+
+  <h1 id="Jolt_Physics_SixDOFPhysicsConstraint" data-uid="Jolt.Physics.SixDOFPhysicsConstraint" class="text-break">
+    <span dir="auto">Class SixDOFPhysicsConstraint</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Generic six degree of freedom constraint, like Unity's ConfigurableJoint. The X axis of the frame is
+<a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Axis">Axis</a>, its Y axis is <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_SecondaryAxis">SecondaryAxis</a>
+and its Z axis is X × Y. Each translation and rotation axis is Free, Limited or Locked, with its own friction and
+motor. Translation axes also have a limit spring. Translation is in metres, rotation in degrees.
+<a href="https://jrouwe.github.io/JoltPhysics/class_six_d_o_f_constraint.html">https://jrouwe.github.io/JoltPhysics/class_six_d_o_f_constraint.html</a></p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/constraints.html">Constraints</a> in the manual.
+Its Inspector settings are listed on its <a href="../components/SixDOFPhysicsConstraint.html">Component reference page</a>.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[AddComponentMenu(&quot;Jolt/Constraint/Six DOF Constraint&quot;)]
+[JoltDocs(&quot;class_six_d_o_f_constraint.html&quot;)]
+[JoltSource(&quot;Physics/Constraints/SixDOFConstraint.h&quot;)]
+[JoltWraps(new string[] { &quot;SixDOFConstraint&quot;, &quot;SixDOFConstraintSettings&quot; })]
+[HelpURL(&quot;https://k1lly0u.github.io/JoltPhysicsUnityDocs/components/SixDOFPhysicsConstraint.html&quot;)]
+public class SixDOFPhysicsConstraint : TwoBodyPhysicsConstraint</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object">Object</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component">Component</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour">Behaviour</a></div>
+      <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour">MonoBehaviour</a></div>
+      <div><a class="xref" href="Jolt.Physics.NativeBehaviour-1.html">NativeBehaviour</a>&lt;<a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.PhysicsConstraint.html">PhysicsConstraint</a></div>
+      <div><a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html">TwoBodyPhysicsConstraint</a></div>
+      <div><span class="xref">SixDOFPhysicsConstraint</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_body1">TwoBodyPhysicsConstraint.body1</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_body2">TwoBodyPhysicsConstraint.body2</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_enableCollision">TwoBodyPhysicsConstraint.enableCollision</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_anchor">TwoBodyPhysicsConstraint.anchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_axis">TwoBodyPhysicsConstraint.axis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_secondaryAxis">TwoBodyPhysicsConstraint.secondaryAxis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_autoConfigureConnectedAnchor">TwoBodyPhysicsConstraint.autoConfigureConnectedAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_connectedAnchor">TwoBodyPhysicsConstraint.connectedAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_breakForce">TwoBodyPhysicsConstraint.breakForce</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_breakTorque">TwoBodyPhysicsConstraint.breakTorque</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_destroyOnBreak">TwoBodyPhysicsConstraint.destroyOnBreak</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OnBreak">TwoBodyPhysicsConstraint.OnBreak</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Body">TwoBodyPhysicsConstraint.Body</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_ConnectedBody">TwoBodyPhysicsConstraint.ConnectedBody</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Anchor">TwoBodyPhysicsConstraint.Anchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Axis">TwoBodyPhysicsConstraint.Axis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_SecondaryAxis">TwoBodyPhysicsConstraint.SecondaryAxis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_EnableCollision">TwoBodyPhysicsConstraint.EnableCollision</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_AutoConfigureConnectedAnchor">TwoBodyPhysicsConstraint.AutoConfigureConnectedAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_ConnectedAnchor">TwoBodyPhysicsConstraint.ConnectedAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_BreakForce">TwoBodyPhysicsConstraint.BreakForce</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_BreakTorque">TwoBodyPhysicsConstraint.BreakTorque</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_DestroyOnBreak">TwoBodyPhysicsConstraint.DestroyOnBreak</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_IsBroken">TwoBodyPhysicsConstraint.IsBroken</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_CurrentForce">TwoBodyPhysicsConstraint.CurrentForce</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_CurrentTorque">TwoBodyPhysicsConstraint.CurrentTorque</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_WorldAnchor">TwoBodyPhysicsConstraint.WorldAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_WorldConnectedAnchor">TwoBodyPhysicsConstraint.WorldConnectedAnchor</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_WorldAxis">TwoBodyPhysicsConstraint.WorldAxis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_WorldSecondaryAxis">TwoBodyPhysicsConstraint.WorldSecondaryAxis</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_GetWorldAttachmentPoints_UnityEngine_Vector3__UnityEngine_Vector3__">TwoBodyPhysicsConstraint.GetWorldAttachmentPoints(out Vector3, out Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_PrimaryAxisLocal">TwoBodyPhysicsConstraint.PrimaryAxisLocal</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_SecondaryAxisLocal">TwoBodyPhysicsConstraint.SecondaryAxisLocal</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_SupportsAutoConfigure">TwoBodyPhysicsConstraint.SupportsAutoConfigure</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_SubStepDeltaTime">TwoBodyPhysicsConstraint.SubStepDeltaTime</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Reset">TwoBodyPhysicsConstraint.Reset()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OnValidate">TwoBodyPhysicsConstraint.OnValidate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_GetCreateReadiness_System_String__">TwoBodyPhysicsConstraint.GetCreateReadiness(out string)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_CanCreateNow">TwoBodyPhysicsConstraint.CanCreateNow()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_CreateTwoBodyConstraint_Jolt_Physics_TwoBodyPhysicsConstraint_TwoBodyConstraintFactory_">TwoBodyPhysicsConstraint.CreateTwoBodyConstraint(TwoBodyPhysicsConstraint.TwoBodyConstraintFactory)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_BodiesInWorld">TwoBodyPhysicsConstraint.BodiesInWorld</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_RefreshNativeEnabled">TwoBodyPhysicsConstraint.RefreshNativeEnabled()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_ComputeWorldFrame">TwoBodyPhysicsConstraint.ComputeWorldFrame()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OwnBodyIsJoltBody2">TwoBodyPhysicsConstraint.OwnBodyIsJoltBody2</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_JoltBody1">TwoBodyPhysicsConstraint.JoltBody1</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_JoltBody2">TwoBodyPhysicsConstraint.JoltBody2</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_GetBodyPose_Jolt_Physics_PhysicsBody_UnityEngine_Vector3__UnityEngine_Quaternion__">TwoBodyPhysicsConstraint.GetBodyPose(PhysicsBody, out Vector3, out Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Perpendicular_UnityEngine_Vector3_UnityEngine_Vector3_">TwoBodyPhysicsConstraint.Perpendicular(Vector3, Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_ToRVec3_UnityEngine_Vector3_">TwoBodyPhysicsConstraint.ToRVec3(Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_RecreateConstraint">TwoBodyPhysicsConstraint.RecreateConstraint()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_RecreateConstraint_System_Boolean_">TwoBodyPhysicsConstraint.RecreateConstraint(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_NeedsPhysicsStepCallbacks">TwoBodyPhysicsConstraint.NeedsPhysicsStepCallbacks</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OnPrePhysicsStep">TwoBodyPhysicsConstraint.OnPrePhysicsStep()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OnPostPhysicsStep_System_Single_">TwoBodyPhysicsConstraint.OnPostPhysicsStep(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Break_System_Single_">TwoBodyPhysicsConstraint.Break(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_NativeEnable">TwoBodyPhysicsConstraint.NativeEnable()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_NativeDisable">TwoBodyPhysicsConstraint.NativeDisable()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_NativeDestroy">TwoBodyPhysicsConstraint.NativeDestroy()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_OnDestroy">TwoBodyPhysicsConstraint.OnDestroy()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyPhysicsConstraint.html#Jolt_Physics_TwoBodyPhysicsConstraint_Length_System_Single_System_Single_System_Single_">TwoBodyPhysicsConstraint.Length(float, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_constraintPriority">PhysicsConstraint.constraintPriority</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_numVelocityStepsOverride">PhysicsConstraint.numVelocityStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_numPositionStepsOverride">PhysicsConstraint.numPositionStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_drawConstraintSize">PhysicsConstraint.drawConstraintSize</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_userData">PhysicsConstraint.userData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_ConstraintOrThrow">PhysicsConstraint.ConstraintOrThrow</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_HasConstraint">PhysicsConstraint.HasConstraint</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_IsActive">PhysicsConstraint.IsActive</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_ConstraintPriority">PhysicsConstraint.ConstraintPriority</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_NumVelocityStepsOverride">PhysicsConstraint.NumVelocityStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_NumPositionStepsOverride">PhysicsConstraint.NumPositionStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_UserData">PhysicsConstraint.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_NativeAs__1">PhysicsConstraint.NativeAs&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_DeferNativeCreation">PhysicsConstraint.DeferNativeCreation</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_Awake">PhysicsConstraint.Awake()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_Start">PhysicsConstraint.Start()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_NativeCreate">PhysicsConstraint.NativeCreate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_OnPostCreate">PhysicsConstraint.OnPostCreate()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_TryCreateNative">PhysicsConstraint.TryCreateNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_DestroyNative">PhysicsConstraint.DestroyNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_ApplyCommonSettings_Jolt_Physics_ConstraintSettings_">PhysicsConstraint.ApplyCommonSettings(ConstraintSettings)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.PhysicsConstraint.html#Jolt_Physics_PhysicsConstraint_Untrack">PhysicsConstraint.Untrack()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_IsValid">NativeBehaviour&lt;Constraint&gt;.IsValid</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_WorldGeneration">NativeBehaviour&lt;Constraint&gt;.WorldGeneration</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_OnEnable">NativeBehaviour&lt;Constraint&gt;.OnEnable()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_OnDisable">NativeBehaviour&lt;Constraint&gt;.OnDisable()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_GetOrCreateNative">NativeBehaviour&lt;Constraint&gt;.GetOrCreateNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeBehaviour-1.html#Jolt_Physics_NativeBehaviour_1_OnNativeForgotten">NativeBehaviour&lt;Constraint&gt;.OnNativeForgotten()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/isinvoking">MonoBehaviour.IsInvoking()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/cancelinvoke">MonoBehaviour.CancelInvoke()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.Invoke(string, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.InvokeRepeating(string, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.CancelInvoke(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.IsInvoking(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StartCoroutine(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StartCoroutine_Auto(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">MonoBehaviour.StopCoroutine(IEnumerator)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopcoroutine">MonoBehaviour.StopCoroutine(Coroutine)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">MonoBehaviour.StopCoroutine(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/stopallcoroutines">MonoBehaviour.StopAllCoroutines()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">MonoBehaviour.print(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/destroycancellationtoken">MonoBehaviour.destroyCancellationToken</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/useguilayout">MonoBehaviour.useGUILayout</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didstart">MonoBehaviour.didStart</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/didawake">MonoBehaviour.didAwake</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/monobehaviour/runineditmode">MonoBehaviour.runInEditMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/enabled">Behaviour.enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/behaviour/isactiveandenabled">Behaviour.isActiveAndEnabled</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponent">Component.GetComponent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.TryGetComponent(Type, out Component)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/trygetcomponent">Component.TryGetComponent&lt;T&gt;(out T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.GetComponent(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <span class="xref">Component.GetComponentInChildren&lt;T&gt;()</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInChildren(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInChildren&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinchildren">Component.GetComponentsInChildren&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponentsInChildren&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentinparent">Component.GetComponentInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponentsInParent(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Component.GetComponentsInParent&lt;T&gt;(bool, List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentsinparent">Component.GetComponentsInParent&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Component.GetComponents(Type, List&lt;Component&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">Component.GetComponents&lt;T&gt;(List&lt;T&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponents">Component.GetComponents&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/getcomponentindex">Component.GetComponentIndex()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.CompareTag(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/comparetag">Component.CompareTag(TagHandle)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessageUpwards(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.SendMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Component.BroadcastMessage(string, SendMessageOptions)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transform">Component.transform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/transformhandle">Component.transformHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/gameobject">Component.gameObject</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/component/tag">Component.tag</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getentityid">Object.GetEntityId()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/getinstanceid">Object.GetInstanceID()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/gethashcode">Object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiateasync">Object.InstantiateAsync&lt;T&gt;(T, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, Vector3, Quaternion, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Transform, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">Object.InstantiateAsync&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, Vector3, Quaternion, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">Object.InstantiateAsync&lt;T&gt;(T, int, ReadOnlySpan&lt;Vector3&gt;, ReadOnlySpan&lt;Quaternion&gt;, InstantiateParameters, CancellationToken)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Scene)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, InstantiateParameters)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate(Object, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate(Object, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Vector3, Quaternion, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/instantiate">Object.Instantiate&lt;T&gt;(T, Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.Instantiate&lt;T&gt;(T, Transform, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.Destroy(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.Destroy(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.DestroyImmediate(Object, bool)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyImmediate(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsByType(Type, FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/dontdestroyonload">Object.DontDestroyOnLoad(Object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">Object.DestroyObject(Object, float)</a>
+    </div>
+    <div>
+      <span class="xref">Object.DestroyObject(Object)</span>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindSceneObjectsOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeIncludingAssets(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsoftype">Object.FindObjectsOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectsOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectsbytype">Object.FindObjectsByType&lt;T&gt;(FindObjectsInactive, FindObjectsSortMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findobjectoftype">Object.FindObjectOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Object.FindObjectOfType&lt;T&gt;(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findfirstobjectbytype">Object.FindFirstObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/findanyobjectbytype">Object.FindAnyObjectByType&lt;T&gt;(FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectsOfTypeAll(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindObjectOfType(Type, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindFirstObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Object.FindAnyObjectByType(Type, FindObjectsInactive)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/tostring">Object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/name">Object.name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/object/hideflags">Object.hideFlags</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_Constraint_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.Constraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_Constraint" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.Constraint">
+    <span dir="auto">Constraint</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native six-DOF constraint. Throws if it was not created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SixDOFConstraint Constraint { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SixDOFConstraint.html">SixDOFConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_CurrentRotation_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CurrentRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_CurrentRotation" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CurrentRotation">
+    <span dir="auto">CurrentRotation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Rotation of the body relative to the connected body in constraint space, or identity when not created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Quaternion CurrentRotation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_CurrentTranslation_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CurrentTranslation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_CurrentTranslation" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CurrentTranslation">
+    <span dir="auto">CurrentTranslation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Position in m of the body's attachment point relative to the connected body's, in constraint space. Zero when not created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 CurrentTranslation { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SwingType_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SwingType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SwingType" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SwingType">
+    <span dir="auto">SwingType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How the rotation Y and Z limits combine. Cone makes a symmetric cone that only uses the max limit, and
+Pyramid limits Y and Z independently. Set in the Inspector before the constraint is created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SwingType SwingType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SwingType.html">SwingType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_TargetAngularVelocity_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetAngularVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_TargetAngularVelocity" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetAngularVelocity">
+    <span dir="auto">TargetAngularVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Target angular velocity in degrees per second, in the body's constraint space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 TargetAngularVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_TargetPosition_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_TargetPosition" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetPosition">
+    <span dir="auto">TargetPosition</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Target position (m) in the connected body's constraint space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 TargetPosition { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_TargetRotation_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_TargetRotation" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetRotation">
+    <span dir="auto">TargetRotation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Target rotation in constraint space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Quaternion TargetRotation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_TargetVelocity_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_TargetVelocity" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.TargetVelocity">
+    <span dir="auto">TargetVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Target velocity (m/s) in the connected body's constraint space.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 TargetVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_ApplyAxisSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.ApplyAxisSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_ApplyAxisSettings_Jolt_Physics_SixDOFAxis_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.ApplyAxisSettings(Jolt.Physics.SixDOFAxis)">
+    <span dir="auto">ApplyAxisSettings(SixDOFAxis)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pushes everything in <a class="xref" href="Jolt.Physics.SixDOFPhysicsConstraint.html#Jolt_Physics_SixDOFPhysicsConstraint_GetAxisSettings_Jolt_Physics_SixDOFAxis_">GetAxisSettings(SixDOFAxis)</a> for one axis to the running constraint.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyAxisSettings(SixDOFAxis axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_ApplyRuntimeSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.ApplyRuntimeSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_ApplyRuntimeSettings" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.ApplyRuntimeSettings">
+    <span dir="auto">ApplyRuntimeSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pushes every setting a running constraint can change, such as limits, motors, springs and friction, to the
+native constraint. Called after Inspector edits in play mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void ApplyRuntimeSettings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_CreateConstraint_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CreateConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_CreateConstraint" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.CreateConstraint">
+    <span dir="auto">CreateConstraint()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Builds the native constraint from the serialized settings. The base class then applies the shared
+settings and adds it to the physics system. Return null when it cannot be created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Constraint CreateConstraint()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_GetAxisMode_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetAxisMode*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_GetAxisMode_Jolt_Physics_SixDOFAxis_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetAxisMode(Jolt.Physics.SixDOFAxis)">
+    <span dir="auto">GetAxisMode(SixDOFAxis)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether an axis is free, limited or locked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SixDOFAxisMode GetAxisMode(SixDOFAxis axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SixDOFAxisMode.html">SixDOFAxisMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_GetAxisSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetAxisSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_GetAxisSettings_Jolt_Physics_SixDOFAxis_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetAxisSettings(Jolt.Physics.SixDOFAxis)">
+    <span dir="auto">GetAxisSettings(SixDOFAxis)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The settings object of an axis. Changes to it reach a running constraint after <a class="xref" href="Jolt.Physics.SixDOFPhysicsConstraint.html#Jolt_Physics_SixDOFPhysicsConstraint_ApplyAxisSettings_Jolt_Physics_SixDOFAxis_">ApplyAxisSettings(SixDOFAxis)</a>.
+The setters below apply their change right away.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SixDOFAxisSettings GetAxisSettings(SixDOFAxis axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SixDOFAxisSettings.html">SixDOFAxisSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_GetLastStepImpulses_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetLastStepImpulses*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_GetLastStepImpulses_System_Single__System_Single__" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetLastStepImpulses(System.Single@,System.Single@)">
+    <span dir="auto">GetLastStepImpulses(out float, out float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Magnitudes of the linear (N s) and angular (N m s) impulses the constraint applied in the last collision
+sub-step, from Jolt's total lambdas. Motor and friction impulses are not included.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void GetLastStepImpulses(out float linear, out float angular)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>linear</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>angular</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_GetMotorState_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetMotorState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_GetMotorState_Jolt_Physics_SixDOFAxis_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.GetMotorState(Jolt.Physics.SixDOFAxis)">
+    <span dir="auto">GetMotorState(SixDOFAxis)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The motor state of an axis.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorState GetMotorState(SixDOFAxis axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.MotorState.html">MotorState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_OnConstraintCreated_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.OnConstraintCreated*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_OnConstraintCreated" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.OnConstraintCreated">
+    <span dir="auto">OnConstraintCreated()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called right after the native constraint has been created and added to the world.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnConstraintCreated()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetAxisMode_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetAxisMode*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetAxisMode_Jolt_Physics_SixDOFAxis_Jolt_Physics_SixDOFAxisMode_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetAxisMode(Jolt.Physics.SixDOFAxis,Jolt.Physics.SixDOFAxisMode)">
+    <span dir="auto">SetAxisMode(SixDOFAxis, SixDOFAxisMode)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Makes an axis free, limited or locked, and applies the limits to a running constraint at once. Like
+setting ConfigurableJoint.xMotion.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetAxisMode(SixDOFAxis axis, SixDOFAxisMode mode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>mode</code> <a class="xref" href="Jolt.Physics.SixDOFAxisMode.html">SixDOFAxisMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetLimits_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetLimits_Jolt_Physics_SixDOFAxis_System_Single_System_Single_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetLimits(Jolt.Physics.SixDOFAxis,System.Single,System.Single)">
+    <span dir="auto">SetLimits(SixDOFAxis, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Limits an axis to [min, max] in m or degrees and sets its mode to Limited.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLimits(SixDOFAxis axis, float min, float max)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetLimitsSpring_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetLimitsSpring*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetLimitsSpring_Jolt_Physics_SixDOFAxis_Jolt_Physics_ConstraintSpringSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetLimitsSpring(Jolt.Physics.SixDOFAxis,Jolt.Physics.ConstraintSpringSettings)">
+    <span dir="auto">SetLimitsSpring(SixDOFAxis, ConstraintSpringSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Spring for the limits of a translation axis. Jolt has no rotation limit springs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLimitsSpring(SixDOFAxis axis, ConstraintSpringSettings spring)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>spring</code> <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html">ConstraintSpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetMaxFriction_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMaxFriction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetMaxFriction_Jolt_Physics_SixDOFAxis_System_Single_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMaxFriction(Jolt.Physics.SixDOFAxis,System.Single)">
+    <span dir="auto">SetMaxFriction(SixDOFAxis, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the friction of an axis while its motor is off. A force in newtons for translation, or a torque in
+newton metres for rotation. Negative values become 0. Applies at once.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaxFriction(SixDOFAxis axis, float maxFriction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>maxFriction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetMotorSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMotorSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetMotorSettings_Jolt_Physics_SixDOFAxis_Jolt_Physics_ConstraintMotorSettings_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMotorSettings(Jolt.Physics.SixDOFAxis,Jolt.Physics.ConstraintMotorSettings)">
+    <span dir="auto">SetMotorSettings(SixDOFAxis, ConstraintMotorSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets the force or torque limits and spring of an axis' motor. Null uses default settings. Applies at once.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMotorSettings(SixDOFAxis axis, ConstraintMotorSettings motor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>motor</code> <a class="xref" href="Jolt.Physics.ConstraintMotorSettings.html">ConstraintMotorSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFPhysicsConstraint_SetMotorState_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMotorState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFPhysicsConstraint_SetMotorState_Jolt_Physics_SixDOFAxis_Jolt_Physics_MotorState_" data-uid="Jolt.Physics.SixDOFPhysicsConstraint.SetMotorState(Jolt.Physics.SixDOFAxis,Jolt.Physics.MotorState)">
+    <span dir="auto">SetMotorState(SixDOFAxis, MotorState)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Turns the motor of an axis off, or makes it drive to a velocity, a position or both. Applies at once.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMotorState(SixDOFAxis axis, MotorState state)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="Jolt.Physics.SixDOFAxis.html">SixDOFAxis</a></dt>
+    <dd></dd>
+    <dt><code>state</code> <a class="xref" href="native/Jolt.Physics.MotorState.html">MotorState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+﻿/* Jolt Physics for Unity additions to DocFX's modern template. */
+
+/* Keep the top navigation labels on one line. */
+#navbar .nav-link {
+  white-space: nowrap;
+}
+
+/* A smaller logo, so the bar stays compact. */
+.navbar-brand #logo {
+  width: 32px;
+  height: 32px;
+  margin-right: 0.5rem;
+}
+
+/* Wide Inspector tables scroll instead of squeezing the description column. */
+article table {
+  display: block;
+  overflow-x: auto;
+}

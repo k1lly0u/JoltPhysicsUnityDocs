@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PhysicsTrace | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PhysicsTrace | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Fluent world-query entry points against the Jolt physics world. Each method returns a . Chain filters, then call Run(), RunAll() or Any(). Results are s, which carry Jolt specifics such as BodyID, fraction and material. For drop-in Physics.Raycast-style calls use .  Sizes follow Unity. Boxes take half extents, and cast distance is the length of end minus start, measured for the shape&#39;s center. World queries only see bodies, including the implicit static body of a shape with no body. Use  for per-shape ray tests. Main thread only.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.PhysicsTrace">
+
+
+
+  <h1 id="Jolt_Physics_PhysicsTrace" data-uid="Jolt.Physics.PhysicsTrace" class="text-break">
+    <span dir="auto">Class PhysicsTrace</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Fluent world-query entry points against the Jolt physics world. Each method returns a
+<a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a>. Chain filters, then call <code>Run()</code>, <code>RunAll()</code> or <code>Any()</code>.
+Results are <a class="xref" href="Jolt.Physics.TraceResult.html">TraceResult</a>s, which carry Jolt specifics such as BodyID, fraction and material.
+For drop-in <code>Physics.Raycast</code>-style calls use <a class="xref" href="Jolt.Physics.JoltPhysics.html">JoltPhysics</a>.</p>
+<p>
+Sizes follow Unity. Boxes take half extents, and cast distance is the length of end minus start, measured for
+the shape's center. World queries only see <em>bodies</em>, including the implicit static body of a shape with
+no body. Use <a class="xref" href="Jolt.Physics.PhysicsShape.html#Jolt_Physics_PhysicsShape_CastRay_Unity_Mathematics_float3__Unity_Mathematics_float3__Jolt_Physics_RayCastResult__">CastRay(in float3, in float3, out RayCastResult)</a> for per-shape ray tests. Main thread only.
+</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/queries-and-layers.html">Queries and layers</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class PhysicsTrace</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">PhysicsTrace</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsTrace_Box_" data-uid="Jolt.Physics.PhysicsTrace.Box*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_Box_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.Box(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion)">
+    <span dir="auto">Box(Vector3, Vector3, Vector3, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Box cast that sweeps an oriented box with <code class="paramref">halfExtents</code> from start to end, like Unity's BoxCast.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder Box(Vector3 start, Vector3 end, Vector3 halfExtents, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_Capsule_" data-uid="Jolt.Physics.PhysicsTrace.Capsule*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_Capsule_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.Capsule(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,UnityEngine.Quaternion)">
+    <span dir="auto">Capsule(Vector3, Vector3, float, float, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Capsule cast. <code class="paramref">halfHeight</code> is half the cylinder portion, so the full capsule length is
+2 × (halfHeight + radius). Local up axis is Y. Pass <code class="paramref">rotation</code> to orient it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder Capsule(Vector3 start, Vector3 end, float halfHeight, float radius, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_Cylinder_" data-uid="Jolt.Physics.PhysicsTrace.Cylinder*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_Cylinder_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.Cylinder(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,UnityEngine.Quaternion)">
+    <span dir="auto">Cylinder(Vector3, Vector3, float, float, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cylinder cast. Local up axis is Y and the total height is 2 × halfHeight.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder Cylinder(Vector3 start, Vector3 end, float halfHeight, float radius, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_OverlapBox_" data-uid="Jolt.Physics.PhysicsTrace.OverlapBox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_OverlapBox_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.OverlapBox(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion)">
+    <span dir="auto">OverlapBox(Vector3, Vector3, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shapes overlapping an oriented box whose full extents are 2 × <code class="paramref">halfExtents</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder OverlapBox(Vector3 center, Vector3 halfExtents, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfExtents</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_OverlapCapsule_" data-uid="Jolt.Physics.PhysicsTrace.OverlapCapsule*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_OverlapCapsule_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.OverlapCapsule(UnityEngine.Vector3,System.Single,System.Single,UnityEngine.Quaternion)">
+    <span dir="auto">OverlapCapsule(Vector3, float, float, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shapes overlapping an oriented capsule. Local up axis is Y.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder OverlapCapsule(Vector3 center, float halfHeight, float radius, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_OverlapCylinder_" data-uid="Jolt.Physics.PhysicsTrace.OverlapCylinder*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_OverlapCylinder_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsTrace.OverlapCylinder(UnityEngine.Vector3,System.Single,System.Single,UnityEngine.Quaternion)">
+    <span dir="auto">OverlapCylinder(Vector3, float, float, Quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shapes overlapping an oriented cylinder. Local up axis is Y.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder OverlapCylinder(Vector3 center, float halfHeight, float radius, Quaternion rotation)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>halfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_OverlapSphere_" data-uid="Jolt.Physics.PhysicsTrace.OverlapSphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_OverlapSphere_UnityEngine_Vector3_System_Single_" data-uid="Jolt.Physics.PhysicsTrace.OverlapSphere(UnityEngine.Vector3,System.Single)">
+    <span dir="auto">OverlapSphere(Vector3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shapes overlapping a sphere of <code class="paramref">radius</code> at <code class="paramref">center</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder OverlapSphere(Vector3 center, float radius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>center</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_Ray_" data-uid="Jolt.Physics.PhysicsTrace.Ray*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_Ray_UnityEngine_Vector3_UnityEngine_Vector3_" data-uid="Jolt.Physics.PhysicsTrace.Ray(UnityEngine.Vector3,UnityEngine.Vector3)">
+    <span dir="auto">Ray(Vector3, Vector3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray trace from <code class="paramref">start</code> to <code class="paramref">end</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder Ray(Vector3 start, Vector3 end)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTrace_Sphere_" data-uid="Jolt.Physics.PhysicsTrace.Sphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTrace_Sphere_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_" data-uid="Jolt.Physics.PhysicsTrace.Sphere(UnityEngine.Vector3,UnityEngine.Vector3,System.Single)">
+    <span dir="auto">Sphere(Vector3, Vector3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sphere cast that sweeps a sphere of <code class="paramref">radius</code> from <code class="paramref">start</code> to <code class="paramref">end</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsTraceBuilder Sphere(Vector3 start, Vector3 end, float radius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>start</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>end</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

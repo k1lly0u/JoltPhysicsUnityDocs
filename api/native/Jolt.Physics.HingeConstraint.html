@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class HingeConstraint | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class HingeConstraint | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.HingeConstraint">
+
+
+
+  <h1 id="Jolt_Physics_HingeConstraint" data-uid="Jolt.Physics.HingeConstraint" class="text-break">
+    <span dir="auto">Class HingeConstraint</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class HingeConstraint : TwoBodyConstraint, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_Constraint.html">JPH_Constraint</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.Constraint.html">Constraint</a></div>
+      <div><a class="xref" href="Jolt.Physics.TwoBodyConstraint.html">TwoBodyConstraint</a></div>
+      <div><span class="xref">HingeConstraint</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetBody1ID">TwoBodyConstraint.GetBody1ID()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetBody2ID">TwoBodyConstraint.GetBody2ID()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetConstraintToBody1Matrix">TwoBodyConstraint.GetConstraintToBody1Matrix()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetConstraintToBody2Matrix">TwoBodyConstraint.GetConstraintToBody2Matrix()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ConstraintPriority">Constraint.ConstraintPriority</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DrawConstraintSize">Constraint.DrawConstraintSize</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Enabled">Constraint.Enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumPositionStepsOverride">Constraint.NumPositionStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumVelocityStepsOverride">Constraint.NumVelocityStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_UserData">Constraint.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DisposeNative">Constraint.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_AddRef">Constraint.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetConstraintSettings">Constraint.GetConstraintSettings()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetSubType">Constraint.GetSubType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetType">Constraint.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_IsActive">Constraint.IsActive()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NotifyShapeChanged_Jolt_Physics_BodyID_Unity_Mathematics_float3__">Constraint.NotifyShapeChanged(BodyID, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Release">Constraint.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ResetWarmStart">Constraint.ResetWarmStart()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_HingeConstraint__ctor_" data-uid="Jolt.Physics.HingeConstraint.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.HingeConstraint.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">HingeConstraint(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HingeConstraint(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_HingeConstraint_LimitsSpringSettings_" data-uid="Jolt.Physics.HingeConstraint.LimitsSpringSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_LimitsSpringSettings" data-uid="Jolt.Physics.HingeConstraint.LimitsSpringSettings">
+    <span dir="auto">LimitsSpringSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the spring settings used to drive the rotation to the limits</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SpringSettings LimitsSpringSettings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SpringSettings.html">SpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_MaxFrictionTorque_" data-uid="Jolt.Physics.HingeConstraint.MaxFrictionTorque*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_MaxFrictionTorque" data-uid="Jolt.Physics.HingeConstraint.MaxFrictionTorque">
+    <span dir="auto">MaxFrictionTorque</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxFrictionTorque { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_MotorSettings_" data-uid="Jolt.Physics.HingeConstraint.MotorSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_MotorSettings" data-uid="Jolt.Physics.HingeConstraint.MotorSettings">
+    <span dir="auto">MotorSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the motor settings for this hinge (copied out as a POD)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorSettings MotorSettings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotorSettings.html">MotorSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_MotorState_" data-uid="Jolt.Physics.HingeConstraint.MotorState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_MotorState" data-uid="Jolt.Physics.HingeConstraint.MotorState">
+    <span dir="auto">MotorState</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorState MotorState { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotorState.html">MotorState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_TargetAngle_" data-uid="Jolt.Physics.HingeConstraint.TargetAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_TargetAngle" data-uid="Jolt.Physics.HingeConstraint.TargetAngle">
+    <span dir="auto">TargetAngle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float TargetAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_TargetAngularVelocity_" data-uid="Jolt.Physics.HingeConstraint.TargetAngularVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_TargetAngularVelocity" data-uid="Jolt.Physics.HingeConstraint.TargetAngularVelocity">
+    <span dir="auto">TargetAngularVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float TargetAngularVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_HingeConstraint_Create_" data-uid="Jolt.Physics.HingeConstraint.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_Create_Jolt_Physics_Body_Jolt_Physics_Body_Jolt_Physics_HingeConstraintSettings_System_Boolean_" data-uid="Jolt.Physics.HingeConstraint.Create(Jolt.Physics.Body,Jolt.Physics.Body,Jolt.Physics.HingeConstraintSettings,System.Boolean)">
+    <span dir="auto">Create(Body, Body, HingeConstraintSettings, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Construct a HingeConstraint connecting body1 and body2 using inSettings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static HingeConstraint Create(Body body1, Body body2, HingeConstraintSettings settings, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body1</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>body2</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.HingeConstraintSettings.html">HingeConstraintSettings</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.HingeConstraint.html">HingeConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetCurrentAngle_" data-uid="Jolt.Physics.HingeConstraint.GetCurrentAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetCurrentAngle" data-uid="Jolt.Physics.HingeConstraint.GetCurrentAngle">
+    <span dir="auto">GetCurrentAngle()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the current rotation angle from the rest position</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetCurrentAngle()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLimitsMax_" data-uid="Jolt.Physics.HingeConstraint.GetLimitsMax*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLimitsMax" data-uid="Jolt.Physics.HingeConstraint.GetLimitsMax">
+    <span dir="auto">GetLimitsMax()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetLimitsMax()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLimitsMin_" data-uid="Jolt.Physics.HingeConstraint.GetLimitsMin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLimitsMin" data-uid="Jolt.Physics.HingeConstraint.GetLimitsMin">
+    <span dir="auto">GetLimitsMin()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetLimitsMin()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpaceHingeAxis1_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceHingeAxis1*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpaceHingeAxis1" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceHingeAxis1">
+    <span dir="auto">GetLocalSpaceHingeAxis1()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the hinge axis relative to body 1 COM</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpaceHingeAxis1()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpaceHingeAxis2_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceHingeAxis2*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpaceHingeAxis2" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceHingeAxis2">
+    <span dir="auto">GetLocalSpaceHingeAxis2()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the hinge axis relative to body 2 COM</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpaceHingeAxis2()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpaceNormalAxis1_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceNormalAxis1*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpaceNormalAxis1" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceNormalAxis1">
+    <span dir="auto">GetLocalSpaceNormalAxis1()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the normal axis relative to body 1 COM</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpaceNormalAxis1()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpaceNormalAxis2_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceNormalAxis2*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpaceNormalAxis2" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpaceNormalAxis2">
+    <span dir="auto">GetLocalSpaceNormalAxis2()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the normal axis relative to body 2 COM</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpaceNormalAxis2()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpacePoint1_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpacePoint1*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpacePoint1" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpacePoint1">
+    <span dir="auto">GetLocalSpacePoint1()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the attachment point for body 1 relative to body 1 COM (transform by Body::GetCenterOfMassTransform to take to world space)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpacePoint1()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetLocalSpacePoint2_" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpacePoint2*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetLocalSpacePoint2" data-uid="Jolt.Physics.HingeConstraint.GetLocalSpacePoint2">
+    <span dir="auto">GetLocalSpacePoint2()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the attachment point for body 2 relative to body 2 COM</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetLocalSpacePoint2()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetTotalLambdaMotor_" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaMotor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetTotalLambdaMotor" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaMotor">
+    <span dir="auto">GetTotalLambdaMotor()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>HingeConstraint: total motor Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetTotalLambdaMotor()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetTotalLambdaPosition_" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetTotalLambdaPosition" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaPosition">
+    <span dir="auto">GetTotalLambdaPosition()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>HingeConstraint: total position Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTotalLambdaPosition()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetTotalLambdaRotation_" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetTotalLambdaRotation_System_Single__" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaRotation(System.Single*)">
+    <span dir="auto">GetTotalLambdaRotation(float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>HingeConstraint: total rotation Lagrange multiplier (2 components) from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetTotalLambdaRotation(float* out2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>out2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_GetTotalLambdaRotationLimits_" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaRotationLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_GetTotalLambdaRotationLimits" data-uid="Jolt.Physics.HingeConstraint.GetTotalLambdaRotationLimits">
+    <span dir="auto">GetTotalLambdaRotationLimits()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>HingeConstraint: total rotation-limits Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetTotalLambdaRotationLimits()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_HasLimits_" data-uid="Jolt.Physics.HingeConstraint.HasLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_HasLimits" data-uid="Jolt.Physics.HingeConstraint.HasLimits">
+    <span dir="auto">HasLimits()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the rotation limits of the hinge, value in radians (see HingeConstraintSettings)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasLimits()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_HingeConstraint_SetLimits_" data-uid="Jolt.Physics.HingeConstraint.SetLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_SetLimits_System_Single_System_Single_" data-uid="Jolt.Physics.HingeConstraint.SetLimits(System.Single,System.Single)">
+    <span dir="auto">SetLimits(float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the rotation limits of the hinge, value in radians (see HingeConstraintSettings)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLimits(float lo, float hi)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>lo</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>hi</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_HingeConstraint_op_Implicit_" data-uid="Jolt.Physics.HingeConstraint.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_HingeConstraint_op_Implicit_Jolt_Physics_HingeConstraint__Jolt_Physics_JPH_HingeConstraint_" data-uid="Jolt.Physics.HingeConstraint.op_Implicit(Jolt.Physics.HingeConstraint)~Jolt.Physics.JPH_HingeConstraint*">
+    <span dir="auto">implicit operator JPH_HingeConstraint*(HingeConstraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_HingeConstraint*(HingeConstraint c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.HingeConstraint.html">HingeConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_HingeConstraint.html">JPH_HingeConstraint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct CharacterCollisionHitInfo | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct CharacterCollisionHitInfo | Jolt Physics for Unity ">
+      
+      <meta name="description" content="One hit of  or , in Unity types.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo">
+
+
+
+  <h1 id="Jolt_Physics_Characters_CharacterCollisionHitInfo" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo" class="text-break">
+    <span dir="auto">Struct CharacterCollisionHitInfo</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a>.<a class="xref" href="Jolt.Physics.Characters.html">Characters</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>One hit of <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_CheckCollision_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_System_Single_Jolt_Physics_Shape_System_Span_Jolt_Physics_CharacterCollisionHit__">CheckCollision(Vector3, Quaternion, Vector3, float, Shape, Span&lt;CharacterCollisionHit&gt;)</a> or <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_CheckCollision_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_System_Single_Jolt_Physics_Shape_System_Span_Jolt_Physics_CharacterCollisionHit__">CheckCollision(Vector3, Quaternion, Vector3, float, Shape, Span&lt;CharacterCollisionHit&gt;)</a>, in Unity types.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/characters.html">Characters</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly struct CharacterCollisionHitInfo</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo__ctor_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo__ctor_Jolt_Physics_CharacterCollisionHit__" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.#ctor(Jolt.Physics.CharacterCollisionHit@)">
+    <span dir="auto">CharacterCollisionHitInfo(in CharacterCollisionHit)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Wraps a Jolt collision hit so it can be read with Unity types.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterCollisionHitInfo(in CharacterCollisionHit raw)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>raw</code> <a class="xref" href="native/Jolt.Physics.CharacterCollisionHit.html">CharacterCollisionHit</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_BodyID_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.BodyID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_BodyID" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.BodyID">
+    <span dir="auto">BodyID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The body that was hit. Invalid when <a class="xref" href="Jolt.Physics.Characters.CharacterCollisionHitInfo.html#Jolt_Physics_Characters_CharacterCollisionHitInfo_IsCharacter">IsCharacter</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID BodyID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_CharacterID_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.CharacterID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_CharacterID" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.CharacterID">
+    <span dir="auto">CharacterID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The virtual character that was hit. Invalid for body hits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterID CharacterID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CharacterID.html">CharacterID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_IsCharacter_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.IsCharacter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_IsCharacter" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.IsCharacter">
+    <span dir="auto">IsCharacter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the hit is another virtual character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsCharacter { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_IsSensor_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.IsSensor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_IsSensor" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.IsSensor">
+    <span dir="auto">IsSensor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the body that was hit is a sensor, which is Jolt's trigger. Always false for characters.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSensor { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_PenetrationAxis_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.PenetrationAxis*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_PenetrationAxis" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.PenetrationAxis">
+    <span dir="auto">PenetrationAxis</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Penetration axis from the character into the other object, not normalized.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 PenetrationAxis { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_PenetrationDepth_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.PenetrationDepth*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_PenetrationDepth" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.PenetrationDepth">
+    <span dir="auto">PenetrationDepth</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Penetration depth. Positive while overlapping, negative when separated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float PenetrationDepth { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_Point_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.Point*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_Point" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.Point">
+    <span dir="auto">Point</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World-space contact point on the other body or character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 Point { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_Raw_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.Raw*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_Raw" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.Raw">
+    <span dir="auto">Raw</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Jolt hit as returned by the native query.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterCollisionHit Raw { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CharacterCollisionHit.html">CharacterCollisionHit</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterCollisionHitInfo_SubShapeID_" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.SubShapeID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterCollisionHitInfo_SubShapeID" data-uid="Jolt.Physics.Characters.CharacterCollisionHitInfo.SubShapeID">
+    <span dir="auto">SubShapeID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The sub shape of the body or character that was hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SubShapeID SubShapeID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

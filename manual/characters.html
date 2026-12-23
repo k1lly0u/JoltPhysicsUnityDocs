@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Characters | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Characters | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-characters">
+<h1 id="characters">Characters</h1>
+
+<p>Jolt has two kinds of character. Both are in the <code>Jolt.Physics.Characters</code> namespace and share the ground detection
+and slope settings of <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterBase.html">PhysicsCharacterBase</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Jolt class</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a></td>
+<td>CharacterVirtual</td>
+<td>Player characters. It moves by collision checks, like Unity's CharacterController.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html">PhysicsCharacter</a></td>
+<td>Character</td>
+<td>A character that is a real dynamic body in the world, with its rotation locked</td>
+</tr>
+</tbody>
+</table>
+<p>GameObject &gt; Jolt &gt; Character (Virtual) creates a virtual character with a capsule.</p>
+<h2 id="shape">Shape</h2>
+<p>Without a shape component the character builds its own capsule from Height, Radius and Center, the same fields as a
+CharacterController. Add a <a href="shapes.html">shape</a> to the GameObject to use that instead, for example a box for a crate
+shaped robot. <code>SetShape</code> swaps the shape at runtime, for example to crouch, and can check first that the new shape fits.</p>
+<h2 id="the-virtual-character">The virtual character</h2>
+<p><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a> is not simulated. Each update it moves along the requested
+velocity, slides along what it hits, walks up steps, sticks to the floor on the way down and pushes dynamic bodies with
+up to Max Strength newtons. It has two ways to drive it.</p>
+<p><strong>Like a CharacterController.</strong> Call <code>Move(motion)</code> with a distance in metres, or <code>SimpleMove(speed)</code> with a speed in
+metres per second. <code>Move</code> adds no gravity, the same as Unity. <code>SimpleMove</code> adds gravity and moves along the ground.</p>
+<pre><code class="lang-csharp">using Jolt.Physics.Characters;
+using UnityEngine;
+
+public class Walker : MonoBehaviour
+{
+    public PhysicsCharacterVirtual character;
+    public float speed = 4f;
+
+    Vector3 velocity;
+
+    void Update()
+    {
+        Vector3 input = new Vector3(Input.GetAxis(&quot;Horizontal&quot;), 0f, Input.GetAxis(&quot;Vertical&quot;));
+        if (character.isGrounded)
+            velocity.y = 0f;
+
+        velocity.y += Physics.gravity.y * Time.deltaTime;
+        character.Move((input * speed + Vector3.up * velocity.y) * Time.deltaTime);
+    }
+}
+</code></pre>
+<p><strong>By velocity.</strong> Set <code>DesiredVelocity</code> and leave <code>AutoUpdate</code> on. The character then updates itself every physics step
+with gravity, <code>Jump(speed)</code> and the ground's velocity. The first <code>Move</code> or <code>SimpleMove</code> call turns <code>AutoUpdate</code> off, so
+drive a character from one place only.</p>
+<p>The CharacterController names are there too. <code>isGrounded</code>, <code>collisionFlags</code>, <code>velocity</code>, <code>slopeLimit</code>, <code>stepOffset</code>,
+<code>skinWidth</code>, <code>minMoveDistance</code>, <code>center</code>, <code>height</code> and <code>radius</code> behave like Unity's. <code>GroundState</code>, <code>GroundNormal</code>,
+<code>GroundVelocity</code> and <code>GroundBody</code> tell you more about what the character stands on.</p>
+<h3 id="collisions-of-a-virtual-character">Collisions of a virtual character</h3>
+<p>What the character hits while it moves is sent as <code>OnJoltControllerColliderHit(JoltControllerColliderHit hit)</code> to its
+scripts, like <code>OnControllerColliderHit</code>, and as the <code>ControllerColliderHit</code> event. The <code>ContactAdded</code>,
+<code>ContactPersisted</code> and <code>ContactRemoved</code> events report contacts on the main thread after the update.</p>
+<p>Three events run inside Jolt's update and let you change how the character collides. <code>ContactValidate</code> can ignore a
+contact, for one way platforms. <code>ContactSettings</code> decides per contact whether the character can push or be pushed.
+<code>AdjustBodyVelocity</code> changes the velocity of a body as the character sees it, for conveyor belts.</p>
+<p>With Create Inner Body on, the character gets a kinematic body that follows it, so raycasts, triggers and rigid bodies
+see it. Collide With Characters makes virtual characters block each other.</p>
+<h3 id="gravity-and-up">Gravity and up</h3>
+<p><code>Up</code> is the character's up direction and can change every frame. Together with <code>Gravity</code> this gives walking on a
+planet or on walls. See the PlanetGravity example.</p>
+<h2 id="the-rigid-character">The rigid character</h2>
+<p><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html">PhysicsCharacter</a> is a dynamic body whose rotation is locked. Gravity and contacts act on
+it like on any body, and other bodies push it. Drive it with <code>SimpleMove</code>, <code>Jump</code> and <code>LinearVelocity</code>. With Inherit
+Ground Velocity on it rides moving platforms.</p>
+<h2 id="examples">Examples</h2>
+<p>The Characters group has RigidCharacterCourse and VirtualCharacterCourse, the same course of slopes, stairs and moving
+platforms for each kind. CharacterControllerStyle drives a virtual character with <code>Move</code> from a script written for
+Unity's CharacterController. CharacterVsCharacter and PlanetGravity cover the rest. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

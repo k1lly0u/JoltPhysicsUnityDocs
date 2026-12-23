@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class RagdollSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class RagdollSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.RagdollSettings">
+
+
+
+  <h1 id="Jolt_Physics_RagdollSettings" data-uid="Jolt.Physics.RagdollSettings" class="text-break">
+    <span dir="auto">Class RagdollSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class RagdollSettings : NativeHandle&lt;JPH_RagdollSettings&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_RagdollSettings.html">JPH_RagdollSettings</a>&gt;</div>
+      <div><span class="xref">RagdollSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_RagdollSettings__ctor_" data-uid="Jolt.Physics.RagdollSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.RagdollSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">RagdollSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RagdollSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_RagdollSettings_Skeleton_" data-uid="Jolt.Physics.RagdollSettings.Skeleton*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_Skeleton" data-uid="Jolt.Physics.RagdollSettings.Skeleton">
+    <span dir="auto">Skeleton</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the skeleton of this ragdoll</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Skeleton Skeleton { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Skeleton.html">Skeleton</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_RagdollSettings_AddAdditionalConstraint_" data-uid="Jolt.Physics.RagdollSettings.AddAdditionalConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_AddAdditionalConstraint_System_Int32_System_Int32_Jolt_Physics_TwoBodyConstraintSettings_" data-uid="Jolt.Physics.RagdollSettings.AddAdditionalConstraint(System.Int32,System.Int32,Jolt.Physics.TwoBodyConstraintSettings)">
+    <span dir="auto">AddAdditionalConstraint(int, int, TwoBodyConstraintSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append an additional constraint connecting body part bodyIdx1 and bodyIdx2 (indices into the parts list) using the given constraint settings (reference counted).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddAdditionalConstraint(int bodyIdx1, int bodyIdx2, TwoBodyConstraintSettings constraint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyIdx1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>bodyIdx2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>constraint</code> <a class="xref" href="Jolt.Physics.TwoBodyConstraintSettings.html">TwoBodyConstraintSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_AddAdditionalConstraintObject_" data-uid="Jolt.Physics.RagdollSettings.AddAdditionalConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_AddAdditionalConstraintObject_Jolt_Physics_RagdollAdditionalConstraint_" data-uid="Jolt.Physics.RagdollSettings.AddAdditionalConstraintObject(Jolt.Physics.RagdollAdditionalConstraint)">
+    <span dir="auto">AddAdditionalConstraintObject(RagdollAdditionalConstraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a copy of an AdditionalConstraint object to the ragdoll settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddAdditionalConstraintObject(RagdollAdditionalConstraint constraint)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>constraint</code> <a class="xref" href="Jolt.Physics.RagdollAdditionalConstraint.html">RagdollAdditionalConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_AddPart_" data-uid="Jolt.Physics.RagdollSettings.AddPart*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_AddPart_System_UInt32__" data-uid="Jolt.Physics.RagdollSettings.AddPart(System.UInt32*)">
+    <span dir="auto">AddPart(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append one default-constructed part and return a borrowed pointer to it. The part list must end up 1-on-1 with the skeleton joints before CreateRagdoll. NOTE: the returned pointer (and any earlier JPH_RagdollPart* into this settings) is invalidated by a subsequent AddPart / ResizeParts. If outIndex is non-null it receives the new part's index.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RagdollPart AddPart(uint* outIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.RagdollPart.html">RagdollPart</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_AddPartObject_" data-uid="Jolt.Physics.RagdollSettings.AddPartObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_AddPartObject_Jolt_Physics_RagdollPart_" data-uid="Jolt.Physics.RagdollSettings.AddPartObject(Jolt.Physics.RagdollPart)">
+    <span dir="auto">AddPartObject(RagdollPart)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a copy of a standalone part (created with JPH_RagdollPart_Create) to the part list. The skeleton, body and mToParent constraint references are copied into the settings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddPartObject(RagdollPart part)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>part</code> <a class="xref" href="Jolt.Physics.RagdollPart.html">RagdollPart</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_AddRef_" data-uid="Jolt.Physics.RagdollSettings.AddRef*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_AddRef" data-uid="Jolt.Physics.RagdollSettings.AddRef">
+    <span dir="auto">AddRef()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRef()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_CalculateBodyIndexToConstraintIndex_" data-uid="Jolt.Physics.RagdollSettings.CalculateBodyIndexToConstraintIndex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_CalculateBodyIndexToConstraintIndex" data-uid="Jolt.Physics.RagdollSettings.CalculateBodyIndexToConstraintIndex">
+    <span dir="auto">CalculateBodyIndexToConstraintIndex()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the map needed for GetBodyIndexToConstraintIndex()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateBodyIndexToConstraintIndex()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_CalculateConstraintIndexToBodyIdxPair_" data-uid="Jolt.Physics.RagdollSettings.CalculateConstraintIndexToBodyIdxPair*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_CalculateConstraintIndexToBodyIdxPair" data-uid="Jolt.Physics.RagdollSettings.CalculateConstraintIndexToBodyIdxPair">
+    <span dir="auto">CalculateConstraintIndexToBodyIdxPair()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the map needed for GetConstraintIndexToBodyIdxPair()</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateConstraintIndexToBodyIdxPair()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_CalculateConstraintPriorities_" data-uid="Jolt.Physics.RagdollSettings.CalculateConstraintPriorities*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_CalculateConstraintPriorities_System_UInt32_" data-uid="Jolt.Physics.RagdollSettings.CalculateConstraintPriorities(System.UInt32)">
+    <span dir="auto">CalculateConstraintPriorities(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes constraint priorities so constraints near the leaves get a lower priority than those near the root. @param inBasePriority The lowest priority that will be used.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void CalculateConstraintPriorities(uint basePriority)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>basePriority</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_ClearParts_" data-uid="Jolt.Physics.RagdollSettings.ClearParts*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_ClearParts" data-uid="Jolt.Physics.RagdollSettings.ClearParts">
+    <span dir="auto">ClearParts()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all parts (does not touch the skeleton or additional constraints). Invalidates any JPH_RagdollPart* borrowed from this settings.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearParts()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_Create_" data-uid="Jolt.Physics.RagdollSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_Create_System_Boolean_" data-uid="Jolt.Physics.RagdollSettings.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static RagdollSettings Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.RagdollSettings.html">RagdollSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_CreateRagdoll_" data-uid="Jolt.Physics.RagdollSettings.CreateRagdoll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_CreateRagdoll_Jolt_Physics_CollisionGroupID_System_UInt64_Jolt_Physics_PhysicsSystem_" data-uid="Jolt.Physics.RagdollSettings.CreateRagdoll(Jolt.Physics.CollisionGroupID,System.UInt64,Jolt.Physics.PhysicsSystem)">
+    <span dir="auto">CreateRagdoll(CollisionGroupID, ulong, PhysicsSystem)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create ragdoll instance from these settings @return Newly created ragdoll or null when out of bodies</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Ragdoll CreateRagdoll(CollisionGroupID groupID, ulong userData, PhysicsSystem system)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>groupID</code> <a class="xref" href="Jolt.Physics.CollisionGroupID.html">CollisionGroupID</a></dt>
+    <dd></dd>
+    <dt><code>userData</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+    <dt><code>system</code> <a class="xref" href="../Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="../Jolt.Physics.Ragdoll.html">Ragdoll</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_DisableParentChildCollisions_" data-uid="Jolt.Physics.RagdollSettings.DisableParentChildCollisions*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_DisableParentChildCollisions" data-uid="Jolt.Physics.RagdollSettings.DisableParentChildCollisions">
+    <span dir="auto">DisableParentChildCollisions()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>After the ragdoll has been fully configured, call this function to automatically create and add a GroupFilterTable collision filter to all bodies and configure them so that parent and children don't collide. This will: - Create a GroupFilterTable and assign it to all of the bodies in a ragdoll. - Each body in your ragdoll will get a SubGroupID that is equal to the joint index in the Skeleton that it is attached to. - Loop over all joints in the Skeleton and call GroupFilterTable::DisableCollision(joint index, parent joint index). - When a pose is provided through inJointMatrices the function will detect collisions between joints (they must be separated by more than inMinSeparationDistance to be treated as not colliding) and automatically disable collisions. When you create an instance using Ragdoll::CreateRagdoll pass in a unique GroupID for each ragdoll (e.g. a simple counter), note that this number should be unique throughout the PhysicsSystem, so if you have different types of ragdolls they should not share the same GroupID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DisableParentChildCollisions()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_DisableParentChildCollisionsEx_" data-uid="Jolt.Physics.RagdollSettings.DisableParentChildCollisionsEx*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_DisableParentChildCollisionsEx_System_ReadOnlySpan_Unity_Mathematics_float4x4__System_Single_" data-uid="Jolt.Physics.RagdollSettings.DisableParentChildCollisionsEx(System.ReadOnlySpan{Unity.Mathematics.float4x4},System.Single)">
+    <span dir="auto">DisableParentChildCollisionsEx(ReadOnlySpan&lt;float4x4&gt;, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>DisableParentChildCollisions variant taking an optional pose (array of joint matrices, at least the skeleton joint count, pass count 0 for no pose) and a minimum separation distance. Returns false (and does nothing) when a pose is given with fewer matrices than joints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool DisableParentChildCollisionsEx(ReadOnlySpan&lt;float4x4&gt; jointMatrices, float minSeparationDistance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>jointMatrices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<span class="xref">float4x4</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>minSeparationDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_DisposeNative_" data-uid="Jolt.Physics.RagdollSettings.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_DisposeNative" data-uid="Jolt.Physics.RagdollSettings.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetAdditionalConstraint_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetAdditionalConstraint_System_UInt32_System_Int32__System_Int32__" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraint(System.UInt32,System.Int32*,System.Int32*)">
+    <span dir="auto">GetAdditionalConstraint(uint, int*, int*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the two part indices connected by additional constraint inIndex. Out pointers may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetAdditionalConstraint(uint index, int* outBodyIdx1, int* outBodyIdx2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outBodyIdx1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>*</dt>
+    <dd></dd>
+    <dt><code>outBodyIdx2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintCount_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintCount" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintCount">
+    <span dir="auto">GetAdditionalConstraintCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of additional constraints</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetAdditionalConstraintCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintObject_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintObject_System_UInt32_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintObject(System.UInt32)">
+    <span dir="auto">GetAdditionalConstraintObject(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the AdditionalConstraint at inIndex (&lt; GetAdditionalConstraintCount). Invalidated if the additional-constraint list is modified.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RagdollAdditionalConstraint GetAdditionalConstraintObject(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.RagdollAdditionalConstraint.html">RagdollAdditionalConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintSettings_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetAdditionalConstraintSettings_System_UInt32_" data-uid="Jolt.Physics.RagdollSettings.GetAdditionalConstraintSettings(System.UInt32)">
+    <span dir="auto">GetAdditionalConstraintSettings(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the constraint settings of additional constraint inIndex (borrowed)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TwoBodyConstraintSettings GetAdditionalConstraintSettings(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.TwoBodyConstraintSettings.html">TwoBodyConstraintSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetBodyIndexToConstraintIndexCount_" data-uid="Jolt.Physics.RagdollSettings.GetBodyIndexToConstraintIndexCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetBodyIndexToConstraintIndexCount" data-uid="Jolt.Physics.RagdollSettings.GetBodyIndexToConstraintIndexCount">
+    <span dir="auto">GetBodyIndexToConstraintIndexCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of entries in the body-&gt;constraint-index map (== number of bodies)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetBodyIndexToConstraintIndexCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetBodyIndicesForConstraintIndex_" data-uid="Jolt.Physics.RagdollSettings.GetBodyIndicesForConstraintIndex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetBodyIndicesForConstraintIndex_System_Int32_System_Int32__System_Int32__" data-uid="Jolt.Physics.RagdollSettings.GetBodyIndicesForConstraintIndex(System.Int32,System.Int32*,System.Int32*)">
+    <span dir="auto">GetBodyIndicesForConstraintIndex(int, int*, int*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the two body indices connected by inConstraintIndex. Any out pointer may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetBodyIndicesForConstraintIndex(int constraintIndex, int* outBody1, int* outBody2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>constraintIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>outBody1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>*</dt>
+    <dd></dd>
+    <dt><code>outBody2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetConstraintIndexForBodyIndex_" data-uid="Jolt.Physics.RagdollSettings.GetConstraintIndexForBodyIndex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetConstraintIndexForBodyIndex_System_Int32_" data-uid="Jolt.Physics.RagdollSettings.GetConstraintIndexForBodyIndex(System.Int32)">
+    <span dir="auto">GetConstraintIndexForBodyIndex(int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the constraint index that connects inBodyIndex to its parent (-1 if none)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetConstraintIndexForBodyIndex(int bodyIndex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetConstraintIndexToBodyIdxPairCount_" data-uid="Jolt.Physics.RagdollSettings.GetConstraintIndexToBodyIdxPairCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetConstraintIndexToBodyIdxPairCount" data-uid="Jolt.Physics.RagdollSettings.GetConstraintIndexToBodyIdxPairCount">
+    <span dir="auto">GetConstraintIndexToBodyIdxPairCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of entries in the constraint-&gt;body-index-pair map (== number of constraints)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetConstraintIndexToBodyIdxPairCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetPart_" data-uid="Jolt.Physics.RagdollSettings.GetPart*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetPart_System_UInt32_" data-uid="Jolt.Physics.RagdollSettings.GetPart(System.UInt32)">
+    <span dir="auto">GetPart(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the part at inIndex (&lt; GetPartCount). Invalidated by ResizeParts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RagdollPart GetPart(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.RagdollPart.html">RagdollPart</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetPartCount_" data-uid="Jolt.Physics.RagdollSettings.GetPartCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetPartCount" data-uid="Jolt.Physics.RagdollSettings.GetPartCount">
+    <span dir="auto">GetPartCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of parts (rigid bodies) configured on these settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetPartCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_GetSkeletonMutable_" data-uid="Jolt.Physics.RagdollSettings.GetSkeletonMutable*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_GetSkeletonMutable" data-uid="Jolt.Physics.RagdollSettings.GetSkeletonMutable">
+    <span dir="auto">GetSkeletonMutable()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Mutable access to the skeleton of this ragdoll</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Skeleton GetSkeletonMutable()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Skeleton.html">Skeleton</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_Release_" data-uid="Jolt.Physics.RagdollSettings.Release*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_Release" data-uid="Jolt.Physics.RagdollSettings.Release">
+    <span dir="auto">Release()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint Release()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_ResizeParts_" data-uid="Jolt.Physics.RagdollSettings.ResizeParts*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_ResizeParts_System_UInt32_" data-uid="Jolt.Physics.RagdollSettings.ResizeParts(System.UInt32)">
+    <span dir="auto">ResizeParts(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resize the part list (default-constructs / destroys parts). Must equal the skeleton joint count before calling CreateRagdoll. NOTE: any JPH_RagdollPart* obtained earlier is invalidated by this call.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResizeParts(uint count)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_SaveBinaryState_" data-uid="Jolt.Physics.RagdollSettings.SaveBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_SaveBinaryState_Jolt_Physics_StreamOut_System_Boolean_System_Boolean_" data-uid="Jolt.Physics.RagdollSettings.SaveBinaryState(Jolt.Physics.StreamOut,System.Boolean,System.Boolean)">
+    <span dir="auto">SaveBinaryState(StreamOut, bool, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Save the state of this ragdoll settings object in binary form to inStream. @param saveShapes Whether the shapes should be saved (may be shared between ragdolls). @param saveGroupFilter Whether the group filter should be saved (may be shared).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveBinaryState(StreamOut stream, bool saveShapes, bool saveGroupFilter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamOut.html">StreamOut</a></dt>
+    <dd></dd>
+    <dt><code>saveShapes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>saveGroupFilter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_sRestoreFromBinaryState_" data-uid="Jolt.Physics.RagdollSettings.sRestoreFromBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_sRestoreFromBinaryState_Jolt_Physics_StreamIn_System_String__System_Boolean_" data-uid="Jolt.Physics.RagdollSettings.sRestoreFromBinaryState(Jolt.Physics.StreamIn,System.String@,System.Boolean)">
+    <span dir="auto">sRestoreFromBinaryState(StreamIn, out string, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restore a ragdoll settings object written with JPH_RagdollSettings_SaveBinaryState. Returns an owned +1 handle on success (release with JPH_RagdollSettings_Release), or null on failure (errorMessage written to outError when non-null, thread-local buffer).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static RagdollSettings sRestoreFromBinaryState(StreamIn stream, out string outError, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamIn.html">StreamIn</a></dt>
+    <dd></dd>
+    <dt><code>outError</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.RagdollSettings.html">RagdollSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_RagdollSettings_Stabilize_" data-uid="Jolt.Physics.RagdollSettings.Stabilize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_Stabilize" data-uid="Jolt.Physics.RagdollSettings.Stabilize">
+    <span dir="auto">Stabilize()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stabilize the constraints of the ragdoll @return True on success, false on failure.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Stabilize()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_RagdollSettings_op_Implicit_" data-uid="Jolt.Physics.RagdollSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_RagdollSettings_op_Implicit_Jolt_Physics_RagdollSettings__Jolt_Physics_JPH_RagdollSettings_" data-uid="Jolt.Physics.RagdollSettings.op_Implicit(Jolt.Physics.RagdollSettings)~Jolt.Physics.JPH_RagdollSettings*">
+    <span dir="auto">implicit operator JPH_RagdollSettings*(RagdollSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_RagdollSettings*(RagdollSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.RagdollSettings.html">RagdollSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_RagdollSettings.html">JPH_RagdollSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

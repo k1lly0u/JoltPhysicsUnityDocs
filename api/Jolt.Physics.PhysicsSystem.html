@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class PhysicsSystem | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class PhysicsSystem | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Jolt&#39;s physics world, which holds the bodies and constraints and steps the simulation. The running one is . This part adds setup from a , managed contact and activation events, and per-body soft body contact handlers.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.PhysicsSystem">
+
+
+
+  <h1 id="Jolt_Physics_PhysicsSystem" data-uid="Jolt.Physics.PhysicsSystem" class="text-break">
+    <span dir="auto">Class PhysicsSystem</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Jolt's physics world, which holds the bodies and constraints and steps the simulation. The running one is
+<a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_PhysicsSystem">PhysicsSystem</a>. This part adds setup from a <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a>, managed contact
+and activation events, and per-body soft body contact handlers.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class PhysicsSystem : NativeHandle&lt;JPH_PhysicsSystem&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="native/Jolt.Physics.JPH_PhysicsSystem.html">JPH_PhysicsSystem</a>&gt;</div>
+      <div><span class="xref">PhysicsSystem</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsSystem__ctor_" data-uid="Jolt.Physics.PhysicsSystem.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.PhysicsSystem.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">PhysicsSystem(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsSystem(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsSystem_BodyActivationListener_" data-uid="Jolt.Physics.PhysicsSystem.BodyActivationListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_BodyActivationListener" data-uid="Jolt.Physics.PhysicsSystem.BodyActivationListener">
+    <span dir="auto">BodyActivationListener</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the body activation listener currently installed (the opaque handle passed to JPH_PhysicsSystem_SetBodyActivationListener, or null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyActivationListener BodyActivationListener { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyActivationListener.html">BodyActivationListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_BodyInterface_" data-uid="Jolt.Physics.PhysicsSystem.BodyInterface*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_BodyInterface" data-uid="Jolt.Physics.PhysicsSystem.BodyInterface">
+    <span dir="auto">BodyInterface</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The interface for creating, adding, removing and changing bodies by BodyID. Each call takes the body lock
+it needs, so it is safe to use from any thread outside the physics step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterface BodyInterface { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyInterface.html">BodyInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_BodyInterfaceNoLock_" data-uid="Jolt.Physics.PhysicsSystem.BodyInterfaceNoLock*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_BodyInterfaceNoLock" data-uid="Jolt.Physics.PhysicsSystem.BodyInterfaceNoLock">
+    <span dir="auto">BodyInterfaceNoLock</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Like <a class="xref" href="Jolt.Physics.PhysicsSystem.html#Jolt_Physics_PhysicsSystem_BodyInterface">BodyInterface</a> but takes no locks. Use it only where bodies are already locked, such as
+inside contact callbacks, or when nothing else touches the bodies at the same time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterface BodyInterfaceNoLock { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyInterface.html">BodyInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_BodyLockInterface_" data-uid="Jolt.Physics.PhysicsSystem.BodyLockInterface*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_BodyLockInterface" data-uid="Jolt.Physics.PhysicsSystem.BodyLockInterface">
+    <span dir="auto">BodyLockInterface</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gives read or write locks on single bodies, for direct access to a Body while it is locked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyLockInterface BodyLockInterface { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyLockInterface.html">BodyLockInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_BodyLockInterfaceNoLock_" data-uid="Jolt.Physics.PhysicsSystem.BodyLockInterfaceNoLock*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_BodyLockInterfaceNoLock" data-uid="Jolt.Physics.PhysicsSystem.BodyLockInterfaceNoLock">
+    <span dir="auto">BodyLockInterfaceNoLock</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Like <a class="xref" href="Jolt.Physics.PhysicsSystem.html#Jolt_Physics_PhysicsSystem_BodyLockInterface">BodyLockInterface</a> but the locks do nothing. Use it only where bodies are already locked,
+such as inside contact callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyLockInterface BodyLockInterfaceNoLock { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyLockInterface.html">BodyLockInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_ContactListener_" data-uid="Jolt.Physics.PhysicsSystem.ContactListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_ContactListener" data-uid="Jolt.Physics.PhysicsSystem.ContactListener">
+    <span dir="auto">ContactListener</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the contact listener currently installed on the system (the opaque handle passed to JPH_PhysicsSystem_SetContactListener, or null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ContactListener ContactListener { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.ContactListener.html">ContactListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_Gravity_" data-uid="Jolt.Physics.PhysicsSystem.Gravity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_Gravity" data-uid="Jolt.Physics.PhysicsSystem.Gravity">
+    <span dir="auto">Gravity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set gravity value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 Gravity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_PhysicsSettings_" data-uid="Jolt.Physics.PhysicsSystem.PhysicsSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_PhysicsSettings" data-uid="Jolt.Physics.PhysicsSystem.PhysicsSettings">
+    <span dir="auto">PhysicsSettings</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructor / Destructor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsSettings PhysicsSettings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.PhysicsSettings.html">PhysicsSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SimShapeFilter_" data-uid="Jolt.Physics.PhysicsSystem.SimShapeFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SimShapeFilter" data-uid="Jolt.Physics.PhysicsSystem.SimShapeFilter">
+    <span dir="auto">SimShapeFilter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the simulation shape filter currently installed (the handle passed to JPH_PhysicsSystem_SetSimShapeFilter, or null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SimShapeFilter SimShapeFilter { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SimShapeFilter.html">SimShapeFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SoftBodyContactListener_" data-uid="Jolt.Physics.PhysicsSystem.SoftBodyContactListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SoftBodyContactListener" data-uid="Jolt.Physics.PhysicsSystem.SoftBodyContactListener">
+    <span dir="auto">SoftBodyContactListener</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the soft body contact listener currently installed (or null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodyContactListener SoftBodyContactListener { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SoftBodyContactListener.html">SoftBodyContactListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsSystem_ActivateBody_" data-uid="Jolt.Physics.PhysicsSystem.ActivateBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_ActivateBody_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsSystem.ActivateBody(Jolt.Physics.BodyID)">
+    <span dir="auto">ActivateBody(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Wakes a sleeping body, like <code>Rigidbody.WakeUp</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ActivateBody(BodyID bodyID)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_AddConstraint_" data-uid="Jolt.Physics.PhysicsSystem.AddConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_AddConstraint_Jolt_Physics_Constraint_" data-uid="Jolt.Physics.PhysicsSystem.AddConstraint(Jolt.Physics.Constraint)">
+    <span dir="auto">AddConstraint(Constraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add constraint to the world</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddConstraint(Constraint c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_AddConstraints_" data-uid="Jolt.Physics.PhysicsSystem.AddConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_AddConstraints_System_ReadOnlySpan_Jolt_Physics_Constraint__" data-uid="Jolt.Physics.PhysicsSystem.AddConstraints(System.ReadOnlySpan{Jolt.Physics.Constraint})">
+    <span dir="auto">AddConstraints(ReadOnlySpan&lt;Constraint&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Batch add constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddConstraints(ReadOnlySpan&lt;Constraint&gt; constraints)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>constraints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_AddStepListener_" data-uid="Jolt.Physics.PhysicsSystem.AddStepListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_AddStepListener_Jolt_Physics_PhysicsStepListener_" data-uid="Jolt.Physics.PhysicsSystem.AddStepListener(Jolt.Physics.PhysicsStepListener)">
+    <span dir="auto">AddStepListener(PhysicsStepListener)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a new step listener</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddStepListener(PhysicsStepListener l)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>l</code> <a class="xref" href="native/Jolt.Physics.PhysicsStepListener.html">PhysicsStepListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_Create_" data-uid="Jolt.Physics.PhysicsSystem.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_Create_System_Boolean_" data-uid="Jolt.Physics.PhysicsSystem.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static PhysicsSystem Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DeactivateBody_" data-uid="Jolt.Physics.PhysicsSystem.DeactivateBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DeactivateBody_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsSystem.DeactivateBody(Jolt.Physics.BodyID)">
+    <span dir="auto">DeactivateBody(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Puts a body to sleep, like <code>Rigidbody.Sleep</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DeactivateBody(BodyID bodyID)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DispatchContactEvents_" data-uid="Jolt.Physics.PhysicsSystem.DispatchContactEvents*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DispatchContactEvents" data-uid="Jolt.Physics.PhysicsSystem.DispatchContactEvents">
+    <span dir="auto">DispatchContactEvents()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sends the main-thread collision and trigger callbacks, such as OnJoltCollisionEnter, for the contacts of
+the last <a class="xref" href="Jolt.Physics.PhysicsSystem.html#Jolt_Physics_PhysicsSystem_Update_System_Single_System_Int32_Jolt_Physics_TempAllocator_Jolt_Physics_JobSystem_">Update(float, int, TempAllocator, JobSystem)</a>. The world calls this after every step. Call it yourself only when you step
+a system manually. Main thread only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DispatchContactEvents()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DisposeNative_" data-uid="Jolt.Physics.PhysicsSystem.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DisposeNative" data-uid="Jolt.Physics.PhysicsSystem.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DrawBodies_" data-uid="Jolt.Physics.PhysicsSystem.DrawBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DrawBodies_Jolt_Physics_BodyDrawSettings__Jolt_Physics_DebugRenderer_Jolt_Physics_BodyDrawFilter_" data-uid="Jolt.Physics.PhysicsSystem.DrawBodies(Jolt.Physics.BodyDrawSettings@,Jolt.Physics.DebugRenderer,Jolt.Physics.BodyDrawFilter)">
+    <span dir="auto">DrawBodies(in BodyDrawSettings, DebugRenderer, BodyDrawFilter)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the state of the bodies (debugging purposes). Pass settings = null to use Jolt's defaults, filter = null to draw all bodies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawBodies(in BodyDrawSettings settings, DebugRenderer renderer, BodyDrawFilter filter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="native/Jolt.Physics.BodyDrawSettings.html">BodyDrawSettings</a></dt>
+    <dd></dd>
+    <dt><code>renderer</code> <a class="xref" href="native/Jolt.Physics.DebugRenderer.html">DebugRenderer</a></dt>
+    <dd></dd>
+    <dt><code>filter</code> <a class="xref" href="native/Jolt.Physics.BodyDrawFilter.html">BodyDrawFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DrawConstraintLimits_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraintLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DrawConstraintLimits_Jolt_Physics_DebugRenderer_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraintLimits(Jolt.Physics.DebugRenderer)">
+    <span dir="auto">DrawConstraintLimits(DebugRenderer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the constraint limits only (debugging purposes)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawConstraintLimits(DebugRenderer renderer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>renderer</code> <a class="xref" href="native/Jolt.Physics.DebugRenderer.html">DebugRenderer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DrawConstraintReferenceFrame_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraintReferenceFrame*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DrawConstraintReferenceFrame_Jolt_Physics_DebugRenderer_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraintReferenceFrame(Jolt.Physics.DebugRenderer)">
+    <span dir="auto">DrawConstraintReferenceFrame(DebugRenderer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the constraint reference frames only (debugging purposes)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawConstraintReferenceFrame(DebugRenderer renderer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>renderer</code> <a class="xref" href="native/Jolt.Physics.DebugRenderer.html">DebugRenderer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_DrawConstraints_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_DrawConstraints_Jolt_Physics_DebugRenderer_" data-uid="Jolt.Physics.PhysicsSystem.DrawConstraints(Jolt.Physics.DebugRenderer)">
+    <span dir="auto">DrawConstraints(DebugRenderer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the constraints only (debugging purposes)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawConstraints(DebugRenderer renderer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>renderer</code> <a class="xref" href="native/Jolt.Physics.DebugRenderer.html">DebugRenderer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetActiveBodies_" data-uid="Jolt.Physics.PhysicsSystem.GetActiveBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetActiveBodies_Jolt_Physics_BodyType_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.PhysicsSystem.GetActiveBodies(Jolt.Physics.BodyType,System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">GetActiveBodies(BodyType, Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get copy of the list of active bodies under protection of a lock. @param inType The type of bodies to get @param outBodyIDs On return, this will contain the list of BodyIDs</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetActiveBodies(BodyType type, Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="native/Jolt.Physics.BodyType.html">BodyType</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetActiveBodiesUnsafe_" data-uid="Jolt.Physics.PhysicsSystem.GetActiveBodiesUnsafe*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetActiveBodiesUnsafe_Jolt_Physics_BodyType_" data-uid="Jolt.Physics.PhysicsSystem.GetActiveBodiesUnsafe(Jolt.Physics.BodyType)">
+    <span dir="auto">GetActiveBodiesUnsafe(BodyType)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the list of active bodies, use GetNumActiveBodies() to find out how long the list is. NOT thread safe: the active bodies list can change at any moment when other threads are doing work, this returns a BORROWED pointer into internal storage. Use GetActiveBodies() for a thread-safe copy. JPH::BodyID is a single uint32 — layout-compatible with JPH_BodyID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID* GetActiveBodiesUnsafe(BodyType type)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="native/Jolt.Physics.BodyType.html">BodyType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodies_" data-uid="Jolt.Physics.PhysicsSystem.GetBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodies_System_Span_Jolt_Physics_BodyID__" data-uid="Jolt.Physics.PhysicsSystem.GetBodies(System.Span{Jolt.Physics.BodyID})">
+    <span dir="auto">GetBodies(Span&lt;BodyID&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get copy of the list of all bodies under protection of a lock. @param outBodyIDs On return, this will contain the list of BodyIDs</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetBodies(Span&lt;BodyID&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodiesCount_" data-uid="Jolt.Physics.PhysicsSystem.GetBodiesCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodiesCount" data-uid="Jolt.Physics.PhysicsSystem.GetBodiesCount">
+    <span dir="auto">GetBodiesCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetBodiesCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodyInterface_" data-uid="Jolt.Physics.PhysicsSystem.GetBodyInterface*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodyInterface" data-uid="Jolt.Physics.PhysicsSystem.GetBodyInterface">
+    <span dir="auto">GetBodyInterface()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the body interface. This interface allows to to create / remove bodies and to change their properties.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterface GetBodyInterface()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyInterface.html">BodyInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodyInterfaceNoLock_" data-uid="Jolt.Physics.PhysicsSystem.GetBodyInterfaceNoLock*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodyInterfaceNoLock" data-uid="Jolt.Physics.PhysicsSystem.GetBodyInterfaceNoLock">
+    <span dir="auto">GetBodyInterfaceNoLock()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Body interfaces</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterface GetBodyInterfaceNoLock()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyInterface.html">BodyInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodyLockInterface_" data-uid="Jolt.Physics.PhysicsSystem.GetBodyLockInterface*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodyLockInterface" data-uid="Jolt.Physics.PhysicsSystem.GetBodyLockInterface">
+    <span dir="auto">GetBodyLockInterface()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a locking interface that locks the body so other threads cannot modify it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyLockInterface GetBodyLockInterface()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyLockInterface.html">BodyLockInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodyLockInterfaceNoLock_" data-uid="Jolt.Physics.PhysicsSystem.GetBodyLockInterfaceNoLock*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodyLockInterfaceNoLock" data-uid="Jolt.Physics.PhysicsSystem.GetBodyLockInterfaceNoLock">
+    <span dir="auto">GetBodyLockInterfaceNoLock()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a locking interface that won't actually lock the body. Use with great care!</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyLockInterface GetBodyLockInterfaceNoLock()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyLockInterface.html">BodyLockInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBodyStats_" data-uid="Jolt.Physics.PhysicsSystem.GetBodyStats*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBodyStats" data-uid="Jolt.Physics.PhysicsSystem.GetBodyStats">
+    <span dir="auto">GetBodyStats()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get a breakdown of body counts (total / static / dynamic / kinematic / soft, active vs. inactive). Copied out as a POD.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyStats GetBodyStats()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyStats.html">BodyStats</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBounds_" data-uid="Jolt.Physics.PhysicsSystem.GetBounds*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBounds" data-uid="Jolt.Physics.PhysicsSystem.GetBounds">
+    <span dir="auto">GetBounds()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the bounding box of all bodies in the physics system. Deprecated: Use GetBroadPhaseQuery().GetBounds() instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MinMaxAABB GetBounds()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBroadPhaseLayerInterface_" data-uid="Jolt.Physics.PhysicsSystem.GetBroadPhaseLayerInterface*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBroadPhaseLayerInterface" data-uid="Jolt.Physics.PhysicsSystem.GetBroadPhaseLayerInterface">
+    <span dir="auto">GetBroadPhaseLayerInterface()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the broad phase layer interface the system was created with (owned by the caller of Init, not by the system)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadPhaseLayerInterface GetBroadPhaseLayerInterface()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BroadPhaseLayerInterface.html">BroadPhaseLayerInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetBroadPhaseQuery_" data-uid="Jolt.Physics.PhysicsSystem.GetBroadPhaseQuery*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetBroadPhaseQuery" data-uid="Jolt.Physics.PhysicsSystem.GetBroadPhaseQuery">
+    <span dir="auto">GetBroadPhaseQuery()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the broadphase interface that allows coarse collision queries</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadPhaseQuery GetBroadPhaseQuery()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BroadPhaseQuery.html">BroadPhaseQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetConstraints_" data-uid="Jolt.Physics.PhysicsSystem.GetConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetConstraints_System_Span_Jolt_Physics_Constraint__" data-uid="Jolt.Physics.PhysicsSystem.GetConstraints(System.Span{Jolt.Physics.Constraint})">
+    <span dir="auto">GetConstraints(Span&lt;Constraint&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy borrowed constraint handles into a caller buffer, returns the total constraint count (which may exceed capacity, only min(count,capacity) entries are written).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetConstraints(Span&lt;Constraint&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetConstraintsCount_" data-uid="Jolt.Physics.PhysicsSystem.GetConstraintsCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetConstraintsCount" data-uid="Jolt.Physics.PhysicsSystem.GetConstraintsCount">
+    <span dir="auto">GetConstraintsCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of constraints currently in the world</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetConstraintsCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetDefaultBroadPhaseLayerFilter_" data-uid="Jolt.Physics.PhysicsSystem.GetDefaultBroadPhaseLayerFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetDefaultBroadPhaseLayerFilter_Jolt_Physics_ObjectLayer_" data-uid="Jolt.Physics.PhysicsSystem.GetDefaultBroadPhaseLayerFilter(Jolt.Physics.ObjectLayer)">
+    <span dir="auto">GetDefaultBroadPhaseLayerFilter(ObjectLayer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get a broadphase layer filter that uses the system's default pair filter and a specified object layer. Returns a NEW heap object — free it with JPH_BroadPhaseLayerFilter_Destroy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadPhaseLayerFilter GetDefaultBroadPhaseLayerFilter(ObjectLayer layer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>layer</code> <a class="xref" href="native/Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BroadPhaseLayerFilter.html">BroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetDefaultLayerFilter_" data-uid="Jolt.Physics.PhysicsSystem.GetDefaultLayerFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetDefaultLayerFilter_Jolt_Physics_ObjectLayer_" data-uid="Jolt.Physics.PhysicsSystem.GetDefaultLayerFilter(Jolt.Physics.ObjectLayer)">
+    <span dir="auto">GetDefaultLayerFilter(ObjectLayer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get an object layer filter that uses the system's default pair filter and a specified layer. Returns a NEW heap object — free it with JPH_ObjectLayerFilter_Destroy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectLayerFilter GetDefaultLayerFilter(ObjectLayer layer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>layer</code> <a class="xref" href="native/Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.ObjectLayerFilter.html">ObjectLayerFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetMaxBodies_" data-uid="Jolt.Physics.PhysicsSystem.GetMaxBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetMaxBodies" data-uid="Jolt.Physics.PhysicsSystem.GetMaxBodies">
+    <span dir="auto">GetMaxBodies()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the maximum amount of bodies that this physics system supports</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetMaxBodies()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetNarrowPhaseQuery_" data-uid="Jolt.Physics.PhysicsSystem.GetNarrowPhaseQuery*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetNarrowPhaseQuery" data-uid="Jolt.Physics.PhysicsSystem.GetNarrowPhaseQuery">
+    <span dir="auto">GetNarrowPhaseQuery()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Interface that allows fine collision queries against first the broad phase and then the narrow phase.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NarrowPhaseQuery GetNarrowPhaseQuery()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.NarrowPhaseQuery.html">NarrowPhaseQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetNarrowPhaseQueryNoLock_" data-uid="Jolt.Physics.PhysicsSystem.GetNarrowPhaseQueryNoLock*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetNarrowPhaseQueryNoLock" data-uid="Jolt.Physics.PhysicsSystem.GetNarrowPhaseQueryNoLock">
+    <span dir="auto">GetNarrowPhaseQueryNoLock()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Narrow phase query interface</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public NarrowPhaseQuery GetNarrowPhaseQueryNoLock()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.NarrowPhaseQuery.html">NarrowPhaseQuery</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetNumActiveBodies_" data-uid="Jolt.Physics.PhysicsSystem.GetNumActiveBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetNumActiveBodies_Jolt_Physics_BodyType_" data-uid="Jolt.Physics.PhysicsSystem.GetNumActiveBodies(Jolt.Physics.BodyType)">
+    <span dir="auto">GetNumActiveBodies(BodyType)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the current amount of active bodies that are in the body manager</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumActiveBodies(BodyType type)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>type</code> <a class="xref" href="native/Jolt.Physics.BodyType.html">BodyType</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetNumBodies_" data-uid="Jolt.Physics.PhysicsSystem.GetNumBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetNumBodies" data-uid="Jolt.Physics.PhysicsSystem.GetNumBodies">
+    <span dir="auto">GetNumBodies()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the current amount of bodies that are in the body manager</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumBodies()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetObjectLayerPairFilter_" data-uid="Jolt.Physics.PhysicsSystem.GetObjectLayerPairFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetObjectLayerPairFilter" data-uid="Jolt.Physics.PhysicsSystem.GetObjectLayerPairFilter">
+    <span dir="auto">GetObjectLayerPairFilter()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Object layer filter that decides if two objects can collide, this was passed to the Init function (borrowed, owned by whatever was passed to Init).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectLayerPairFilter GetObjectLayerPairFilter()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.ObjectLayerPairFilter.html">ObjectLayerPairFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_GetObjectVsBroadPhaseLayerFilter_" data-uid="Jolt.Physics.PhysicsSystem.GetObjectVsBroadPhaseLayerFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_GetObjectVsBroadPhaseLayerFilter" data-uid="Jolt.Physics.PhysicsSystem.GetObjectVsBroadPhaseLayerFilter">
+    <span dir="auto">GetObjectVsBroadPhaseLayerFilter()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Broadphase layer filter that decides if two objects can collide, this was passed to the Init function (borrowed, owned by whatever was passed to Init).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectVsBroadPhaseLayerFilter GetObjectVsBroadPhaseLayerFilter()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.ObjectVsBroadPhaseLayerFilter.html">ObjectVsBroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_Init_" data-uid="Jolt.Physics.PhysicsSystem.Init*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_Init_System_UInt32_System_UInt32_System_UInt32_System_UInt32_Jolt_Physics_BroadPhaseLayerInterface_Jolt_Physics_ObjectVsBroadPhaseLayerFilter_Jolt_Physics_ObjectLayerPairFilter_" data-uid="Jolt.Physics.PhysicsSystem.Init(System.UInt32,System.UInt32,System.UInt32,System.UInt32,Jolt.Physics.BroadPhaseLayerInterface,Jolt.Physics.ObjectVsBroadPhaseLayerFilter,Jolt.Physics.ObjectLayerPairFilter)">
+    <span dir="auto">Init(uint, uint, uint, uint, BroadPhaseLayerInterface, ObjectVsBroadPhaseLayerFilter, ObjectLayerPairFilter)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initialize the system. @param inMaxBodies Maximum number of bodies to support. @param inNumBodyMutexes Number of body mutexes to use. Should be a power of 2 in the range [1, 64], use 0 to auto detect. @param inMaxBodyPairs Maximum amount of body pairs to process (anything else will fall through the world), this number should generally be much higher than the max amount of contact points as there will be lots of bodies close that are not actually touching. @param inMaxContactConstraints Maximum amount of contact constraints to process (anything else will fall through the world). @param inBroadPhaseLayerInterface Information on the mapping of object layers to broad phase layers. Since this is a virtual interface, the instance needs to stay alive during the lifetime of the PhysicsSystem. @param inObjectVsBroadPhaseLayerFilter Filter callback function that is used to determine if an object layer collides with a broad phase layer. Since this is a virtual interface, the instance needs to stay alive during the lifetime of the PhysicsSystem. @param inObjectLayerPairFilter Filter callback function that is used to determine if two object layers collide. Since this is a virtual interface, the instance needs to stay alive during the lifetime of the PhysicsSystem.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Init(uint maxBodies, uint numBodyMutexes, uint maxBodyPairs, uint maxContactConstraints, BroadPhaseLayerInterface bpli, ObjectVsBroadPhaseLayerFilter ovbpf, ObjectLayerPairFilter olpf)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>maxBodies</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>numBodyMutexes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>maxBodyPairs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>maxContactConstraints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>bpli</code> <a class="xref" href="native/Jolt.Physics.BroadPhaseLayerInterface.html">BroadPhaseLayerInterface</a></dt>
+    <dd></dd>
+    <dt><code>ovbpf</code> <a class="xref" href="native/Jolt.Physics.ObjectVsBroadPhaseLayerFilter.html">ObjectVsBroadPhaseLayerFilter</a></dt>
+    <dd></dd>
+    <dt><code>olpf</code> <a class="xref" href="native/Jolt.Physics.ObjectLayerPairFilter.html">ObjectLayerPairFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_Initialize_" data-uid="Jolt.Physics.PhysicsSystem.Initialize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_Initialize_Jolt_Physics_Configuration_JoltConfiguration_" data-uid="Jolt.Physics.PhysicsSystem.Initialize(Jolt.Physics.Configuration.JoltConfiguration)">
+    <span dir="auto">Initialize(JoltConfiguration)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sets up the system from <code class="paramref">configuration</code>. Builds the layer tables, sets capacity, gravity
+and solver settings, and installs the contact, activation and soft body listeners behind the managed
+events. Collision messages are sent after every physics tick of the world. Call it once, right after
+creating the system. The physics world does this for you.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Initialize(JoltConfiguration configuration)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>configuration</code> <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_OptimizeBroadPhase_" data-uid="Jolt.Physics.PhysicsSystem.OptimizeBroadPhase*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OptimizeBroadPhase" data-uid="Jolt.Physics.PhysicsSystem.OptimizeBroadPhase">
+    <span dir="auto">OptimizeBroadPhase()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Optimize the broadphase, needed only if you've added many bodies prior to calling Update() for the first time. Don't call this every frame as PhysicsSystem::Update spreads out the same work over multiple frames. If you add many bodies through BodyInterface::AddBodiesPrepare/AddBodiesFinalize and if the bodies in a batch are in a roughly unoccupied space (e.g. a new level section) then a call to OptimizeBroadPhase is also not needed as batch adding creates an efficient bounding volume hierarchy. Don't call this function while bodies are being modified from another thread or use the locking BodyInterface to modify bodies.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void OptimizeBroadPhase()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RegisterSoftBodyContactHandler_" data-uid="Jolt.Physics.PhysicsSystem.RegisterSoftBodyContactHandler*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RegisterSoftBodyContactHandler_Jolt_Physics_BodyID_Jolt_Physics_ISoftBodyContactHandler_" data-uid="Jolt.Physics.PhysicsSystem.RegisterSoftBodyContactHandler(Jolt.Physics.BodyID,Jolt.Physics.ISoftBodyContactHandler)">
+    <span dir="auto">RegisterSoftBodyContactHandler(BodyID, ISoftBodyContactHandler)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Routes Jolt's soft body contact callbacks for <code class="paramref">softBody</code> to <code class="paramref">handler</code>.
+They run on worker threads, see <a class="xref" href="Jolt.Physics.ISoftBodyContactHandler.html">ISoftBodyContactHandler</a>. Replaces an earlier handler of the
+same body. Call it on the main thread, outside the physics step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RegisterSoftBodyContactHandler(BodyID softBody, ISoftBodyContactHandler handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>softBody</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>handler</code> <a class="xref" href="Jolt.Physics.ISoftBodyContactHandler.html">ISoftBodyContactHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RemoveAndDestroyBody_" data-uid="Jolt.Physics.PhysicsSystem.RemoveAndDestroyBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RemoveAndDestroyBody_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsSystem.RemoveAndDestroyBody(Jolt.Physics.BodyID)">
+    <span dir="auto">RemoveAndDestroyBody(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes a body from the world and destroys it. The body must have been added. Use it for bodies you created
+through the body interface, not for bodies owned by a <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a> component.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveAndDestroyBody(BodyID bodyID)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>bodyID</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RemoveConstraint_" data-uid="Jolt.Physics.PhysicsSystem.RemoveConstraint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RemoveConstraint_Jolt_Physics_Constraint_" data-uid="Jolt.Physics.PhysicsSystem.RemoveConstraint(Jolt.Physics.Constraint)">
+    <span dir="auto">RemoveConstraint(Constraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove constraint from the world</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveConstraint(Constraint c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RemoveConstraints_" data-uid="Jolt.Physics.PhysicsSystem.RemoveConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RemoveConstraints_System_ReadOnlySpan_Jolt_Physics_Constraint__" data-uid="Jolt.Physics.PhysicsSystem.RemoveConstraints(System.ReadOnlySpan{Jolt.Physics.Constraint})">
+    <span dir="auto">RemoveConstraints(ReadOnlySpan&lt;Constraint&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Batch remove constraints.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveConstraints(ReadOnlySpan&lt;Constraint&gt; constraints)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>constraints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="native/Jolt.Physics.Constraint.html">Constraint</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RemoveStepListener_" data-uid="Jolt.Physics.PhysicsSystem.RemoveStepListener*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RemoveStepListener_Jolt_Physics_PhysicsStepListener_" data-uid="Jolt.Physics.PhysicsSystem.RemoveStepListener(Jolt.Physics.PhysicsStepListener)">
+    <span dir="auto">RemoveStepListener(PhysicsStepListener)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes a step listener</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemoveStepListener(PhysicsStepListener l)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>l</code> <a class="xref" href="native/Jolt.Physics.PhysicsStepListener.html">PhysicsStepListener</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RestoreBodyState_" data-uid="Jolt.Physics.PhysicsSystem.RestoreBodyState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RestoreBodyState_Jolt_Physics_Body_Jolt_Physics_StateRecorder_" data-uid="Jolt.Physics.PhysicsSystem.RestoreBodyState(Jolt.Physics.Body,Jolt.Physics.StateRecorder)">
+    <span dir="auto">RestoreBodyState(Body, StateRecorder)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restoring state of a single body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreBodyState(Body body, StateRecorder recorder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body</code> <a class="xref" href="native/Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RestoreState_" data-uid="Jolt.Physics.PhysicsSystem.RestoreState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RestoreState_Jolt_Physics_StateRecorder_" data-uid="Jolt.Physics.PhysicsSystem.RestoreState(Jolt.Physics.StateRecorder)">
+    <span dir="auto">RestoreState(StateRecorder)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restoring state for replay. Returns false if failed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RestoreState(StateRecorder recorder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_RestoreStateWithFilter_" data-uid="Jolt.Physics.PhysicsSystem.RestoreStateWithFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_RestoreStateWithFilter_Jolt_Physics_StateRecorder_Jolt_Physics_StateRecorderFilter_" data-uid="Jolt.Physics.PhysicsSystem.RestoreStateWithFilter(Jolt.Physics.StateRecorder,Jolt.Physics.StateRecorderFilter)">
+    <span dir="auto">RestoreStateWithFilter(StateRecorder, StateRecorderFilter)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restoring state for replay, with an optional StateRecorderFilter (pass null). Returns false if failed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RestoreStateWithFilter(StateRecorder recorder, StateRecorderFilter filter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+    <dt><code>filter</code> <a class="xref" href="native/Jolt.Physics.StateRecorderFilter.html">StateRecorderFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SaveBodyState_" data-uid="Jolt.Physics.PhysicsSystem.SaveBodyState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SaveBodyState_Jolt_Physics_Body_Jolt_Physics_StateRecorder_" data-uid="Jolt.Physics.PhysicsSystem.SaveBodyState(Jolt.Physics.Body,Jolt.Physics.StateRecorder)">
+    <span dir="auto">SaveBodyState(Body, StateRecorder)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saving state of a single body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveBodyState(Body body, StateRecorder recorder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body</code> <a class="xref" href="native/Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SaveState_" data-uid="Jolt.Physics.PhysicsSystem.SaveState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SaveState_Jolt_Physics_StateRecorder_Jolt_Physics_StateRecorderState_" data-uid="Jolt.Physics.PhysicsSystem.SaveState(Jolt.Physics.StateRecorder,Jolt.Physics.StateRecorderState)">
+    <span dir="auto">SaveState(StateRecorder, StateRecorderState)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saving state for replay</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveState(StateRecorder recorder, StateRecorderState which)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+    <dt><code>which</code> <a class="xref" href="native/Jolt.Physics.StateRecorderState.html">StateRecorderState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SaveStateWithFilter_" data-uid="Jolt.Physics.PhysicsSystem.SaveStateWithFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SaveStateWithFilter_Jolt_Physics_StateRecorder_Jolt_Physics_StateRecorderState_Jolt_Physics_StateRecorderFilter_" data-uid="Jolt.Physics.PhysicsSystem.SaveStateWithFilter(Jolt.Physics.StateRecorder,Jolt.Physics.StateRecorderState,Jolt.Physics.StateRecorderFilter)">
+    <span dir="auto">SaveStateWithFilter(StateRecorder, StateRecorderState, StateRecorderFilter)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saving state for replay, with an optional StateRecorderFilter (pass null for no filter)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveStateWithFilter(StateRecorder recorder, StateRecorderState which, StateRecorderFilter filter)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>recorder</code> <a class="xref" href="native/Jolt.Physics.StateRecorder.html">StateRecorder</a></dt>
+    <dd></dd>
+    <dt><code>which</code> <a class="xref" href="native/Jolt.Physics.StateRecorderState.html">StateRecorderState</a></dt>
+    <dd></dd>
+    <dt><code>filter</code> <a class="xref" href="native/Jolt.Physics.StateRecorderFilter.html">StateRecorderFilter</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_SetMaterialCombineEnabled_" data-uid="Jolt.Physics.PhysicsSystem.SetMaterialCombineEnabled*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_SetMaterialCombineEnabled_System_Boolean_" data-uid="Jolt.Physics.PhysicsSystem.SetMaterialCombineEnabled(System.Boolean)">
+    <span dir="auto">SetMaterialCombineEnabled(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>When enabled, contact friction / restitution come from the CustomPhysicsMaterial of each sub shape (JPH_CustomPhysicsMaterial_SetSurface), combined natively with the pair's mode. A side without a custom material uses its body's friction / restitution (mode Average), pairs with no custom material use Jolt's default (sqrt(f1 * f2), max(r1, r2)). Disabling restores Jolt's default. Replaces any function set with JPH_PhysicsSystem_SetCombineFriction / SetCombineRestitution.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaterialCombineEnabled(bool enabled)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>enabled</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_UnregisterSoftBodyContactHandler_" data-uid="Jolt.Physics.PhysicsSystem.UnregisterSoftBodyContactHandler*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_UnregisterSoftBodyContactHandler_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsSystem.UnregisterSoftBodyContactHandler(Jolt.Physics.BodyID)">
+    <span dir="auto">UnregisterSoftBodyContactHandler(BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops routing soft body contacts of <code class="paramref">softBody</code>. Call it on the main thread, outside the physics step.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UnregisterSoftBodyContactHandler(BodyID softBody)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>softBody</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_Update_" data-uid="Jolt.Physics.PhysicsSystem.Update*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_Update_System_Single_System_Int32_Jolt_Physics_TempAllocator_Jolt_Physics_JobSystem_" data-uid="Jolt.Physics.PhysicsSystem.Update(System.Single,System.Int32,Jolt.Physics.TempAllocator,Jolt.Physics.JobSystem)">
+    <span dir="auto">Update(float, int, TempAllocator, JobSystem)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Simulate the system. The world steps for a total of inDeltaTime seconds. This is divided in inCollisionSteps iterations. Each iteration consists of collision detection followed by an integration step. This function internally spawns jobs using inJobSystem and waits for them to complete, so no jobs will be running when this function returns. The temp allocator is used, for example, to store the list of bodies that are in contact, how they form islands together and data to solve the contacts between bodies. At the end of the Update call, all allocated memory will have been freed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsUpdateError Update(float deltaTime, int collisionSteps, TempAllocator tempAllocator, JobSystem jobSystem)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>collisionSteps</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>tempAllocator</code> <a class="xref" href="native/Jolt.Physics.TempAllocator.html">TempAllocator</a></dt>
+    <dd></dd>
+    <dt><code>jobSystem</code> <a class="xref" href="native/Jolt.Physics.JobSystem.html">JobSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.PhysicsUpdateError.html">PhysicsUpdateError</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsSystem_WereBodiesInContact_" data-uid="Jolt.Physics.PhysicsSystem.WereBodiesInContact*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_WereBodiesInContact_Jolt_Physics_BodyID_Jolt_Physics_BodyID_" data-uid="Jolt.Physics.PhysicsSystem.WereBodiesInContact(Jolt.Physics.BodyID,Jolt.Physics.BodyID)">
+    <span dir="auto">WereBodiesInContact(BodyID, BodyID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if 2 bodies were in contact during the last simulation step. Since contacts are only detected between active bodies, so at least one of the bodies must be active in order for this function to work. It queries the state at the time of the last PhysicsSystem::Update and will return true if the bodies were in contact, even if one of the bodies was moved / removed afterwards. This function can be called from any thread when the PhysicsSystem::Update is not running. During PhysicsSystem::Update this function is only valid during contact callbacks: - During the ContactListener::OnContactAdded callback this function can be used to determine if a different contact pair between the bodies was active in the previous simulation step (function returns true) or if this is the first step that the bodies are touching (function returns false). - During the ContactListener::OnContactRemoved callback this function can be used to determine if this is the last contact pair between the bodies (function returns false) or if there are other contacts still present (function returns true).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool WereBodiesInContact(BodyID b1, BodyID b2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>b1</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+    <dt><code>b2</code> <a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_CombineFriction" data-uid="Jolt.Physics.PhysicsSystem.CombineFriction">
+    <span dir="auto">CombineFriction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>CombineFriction callback. Wraps the C++ <code>JPH_PhysicsSystem::mCombineFriction</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_PhysicsSystem_SetCombineFriction</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CombineFunction CombineFriction</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CombineFunction.html">CombineFunction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_CombineRestitution" data-uid="Jolt.Physics.PhysicsSystem.CombineRestitution">
+    <span dir="auto">CombineRestitution</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>CombineRestitution callback. Wraps the C++ <code>JPH_PhysicsSystem::mCombineRestitution</code>
+<code>std::function&lt;&gt;</code> field — subscribers are dispatched through a static
+thunk and a per-instance <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.gchandle">GCHandle</a> so multiple managed handlers can
+coexist. The first <code>+=</code> registers the thunk with the native side via
+<code>JPH_PhysicsSystem_SetCombineRestitution</code>; the last <code>-=</code> clears it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CombineFunction CombineRestitution</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CombineFunction.html">CombineFunction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnBodyActivated" data-uid="Jolt.Physics.PhysicsSystem.OnBodyActivated">
+    <span dir="auto">OnBodyActivated</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a body activates, note this can be called from any thread so make sure your code is thread safe.
+At the time of the callback the body inBodyID will be locked and no bodies can be activated/deactivated from the callback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event BodyActivationHandler? OnBodyActivated</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyActivationHandler.html">BodyActivationHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnBodyDeactivated" data-uid="Jolt.Physics.PhysicsSystem.OnBodyDeactivated">
+    <span dir="auto">OnBodyDeactivated</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a body deactivates, note this can be called from any thread so make sure your code is thread safe.
+At the time of the callback the body inBodyID will be locked and no bodies can be activated/deactivated from the callback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event BodyActivationHandler? OnBodyDeactivated</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyActivationHandler.html">BodyActivationHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnContactAdded" data-uid="Jolt.Physics.PhysicsSystem.OnContactAdded">
+    <span dir="auto">OnContactAdded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a new contact point is detected.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+Body 1 and 2 will be sorted such that body 1 ID less than body 2 ID, so body 1 may not be dynamic.
+Note that only active bodies will report contacts, as soon as a body goes to sleep the contacts between that body and all other
+bodies will receive an OnContactRemoved callback, if this is the case then <a class="xref" href="native/Jolt.Physics.Body.html#Jolt_Physics_Body_IsActive">IsActive()</a> will return false during the callback.
+When contacts are added, the constraint solver has not run yet, so the collision impulse is unknown at that point.
+The velocities of inBody1 and inBody2 are the velocities before the contact has been resolved, so you can use this to
+estimate the collision impulse to e.g. determine the volume of the impact sound to play.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactAddedHandler? OnContactAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactAddedHandler.html">ContactAddedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnContactPersisted" data-uid="Jolt.Physics.PhysicsSystem.OnContactPersisted">
+    <span dir="auto">OnContactPersisted</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a contact is detected that was also detected last update.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+Body 1 and 2 will be sorted such that body 1 ID less than body 2 ID, so body 1 may not be dynamic.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactPersistedHandler? OnContactPersisted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactPersistedHandler.html">ContactPersistedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnContactRemoved" data-uid="Jolt.Physics.PhysicsSystem.OnContactRemoved">
+    <span dir="auto">OnContactRemoved</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a contact was detected last update but is not detected anymore.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+Note that we're using BodyID's since the bodies may have been removed at the time of callback.
+Body 1 and 2 will be sorted such that body 1 ID less than body 2 ID, so body 1 may not be dynamic.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactRemovedHandler? OnContactRemoved</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactRemovedHandler.html">ContactRemovedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_PhysicsSystem_OnContactValidate" data-uid="Jolt.Physics.PhysicsSystem.OnContactValidate">
+    <span dir="auto">OnContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called after detecting a collision between a body pair, but before calling OnContactAdded and before adding the contact constraint.
+If the function returns false, the contact will not be added and any other contacts between this body pair will not be processed.
+This function will only be called once per PhysicsSystem::Update per body pair and may not be called again the next update
+if a contact persists and no new contact pairs between sub shapes are found.
+This is a rather expensive time to reject a contact point since a lot of the collision detection has happened already, make sure you
+filter out the majority of undesired body pairs through the ObjectLayerPairFilter that is registered on the PhysicsSystem.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+The order of body 1 and 2 is undefined, but when one of the two bodies is dynamic it will be body 1</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactValidateHandler? OnContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactValidateHandler.html">ContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsSystem_op_Implicit_" data-uid="Jolt.Physics.PhysicsSystem.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsSystem_op_Implicit_Jolt_Physics_PhysicsSystem__Jolt_Physics_JPH_PhysicsSystem_" data-uid="Jolt.Physics.PhysicsSystem.op_Implicit(Jolt.Physics.PhysicsSystem)~Jolt.Physics.JPH_PhysicsSystem*">
+    <span dir="auto">implicit operator JPH_PhysicsSystem*(PhysicsSystem)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_PhysicsSystem*(PhysicsSystem c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.JPH_PhysicsSystem.html">JPH_PhysicsSystem</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Collision events | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Collision events | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-events">
+<h1 id="collision-events">Collision events</h1>
+
+<p>Jolt finds contacts on its worker threads during the physics step. The package turns them into Enter, Stay and Exit
+callbacks per body pair and sends them on the main thread after the step, like Unity's collision messages. For work
+that must happen during the step, such as changing the friction of one contact, there are lower level events.</p>
+<h2 id="messages">Messages</h2>
+<p>Scripts on the body's GameObject and on the collider's GameObject receive these methods. The names start with
+<code>OnJolt</code> so they never clash with PhysX messages in the same project.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Crate : MonoBehaviour
+{
+    void OnJoltCollisionEnter(JoltCollision collision)
+    {
+        if (collision.impulse.magnitude &gt; 500f)
+            Debug.Log($&quot;Hit {collision.gameObject.name} hard&quot;);
+    }
+
+    void OnJoltTriggerEnter(JoltCollision other)
+    {
+        Debug.Log($&quot;{other.gameObject.name} entered the trigger&quot;);
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Unity counterpart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnJoltCollisionEnter</code>, <code>OnJoltCollisionStay</code>, <code>OnJoltCollisionExit</code></td>
+<td><code>OnCollisionEnter</code>, <code>OnCollisionStay</code>, <code>OnCollisionExit</code></td>
+</tr>
+<tr>
+<td><code>OnJoltTriggerEnter</code>, <code>OnJoltTriggerStay</code>, <code>OnJoltTriggerExit</code></td>
+<td><code>OnTriggerEnter</code>, <code>OnTriggerStay</code>, <code>OnTriggerExit</code></td>
+</tr>
+<tr>
+<td><code>OnJoltControllerColliderHit</code></td>
+<td><code>OnControllerColliderHit</code>, see <a href="characters.html">Characters</a></td>
+</tr>
+<tr>
+<td><code>OnJointBreak</code></td>
+<td><code>OnJointBreak</code>, see <a href="constraints.html">Constraints</a></td>
+</tr>
+</tbody>
+</table>
+<p>The trigger messages also accept a <a class="xref" href="../api/Jolt.Physics.PhysicsShape.html">PhysicsShape</a> parameter or none at all. A trigger is a body with
+Is Sensor on. Trigger messages fire when either of the two is a sensor.</p>
+<p>They behave like Unity's messages, with these details.</p>
+<ul>
+<li>Stay comes once per touching body pair per step.</li>
+<li>A body going to sleep does not cause Exit. Exit follows when it wakes up away from the other object, or when either
+object is removed, disabled or destroyed.</li>
+<li>Messages also reach disabled scripts, as in Unity.</li>
+<li>The <a class="xref" href="../api/Jolt.Physics.JoltCollision.html">JoltCollision</a> passed in is reused after the call. Call <code>Clone()</code> to keep it. Turn off
+<code>JoltContactEvents.ReuseCollisionObjects</code> to get a new object every time.</li>
+</ul>
+<h2 id="joltcollision">JoltCollision</h2>
+<p><a class="xref" href="../api/Jolt.Physics.JoltCollision.html">JoltCollision</a> is the counterpart of Unity's Collision. <code>body</code>, <code>collider</code>, <code>gameObject</code> and
+<code>transform</code> are the other object, and <code>thisBody</code> and <code>thisCollider</code> are the one receiving the message. <code>normal</code> points
+from the other object toward the receiving one. <code>relativeVelocity</code> and <code>impulse</code> describe the hit, and <code>contacts</code> or
+<code>GetContacts</code> give the contact points. The impulse is Jolt's estimate at the first contact. Turn on
+<code>JoltContactEvents.EstimateImpulseOnStay</code> to have it on Stay as well.</p>
+<h2 id="handler-interfaces-and-c-events">Handler interfaces and C# events</h2>
+<p>With high code stripping, or when you prefer interfaces to message names, implement
+<a class="xref" href="../api/Jolt.Physics.IJoltCollisionEnterHandler.html">IJoltCollisionEnterHandler</a> and the other handler interfaces on a MonoBehaviour. They receive the
+same calls as the messages.</p>
+<p>To listen from another object, subscribe to the events of <code>JoltContactEvents.For(gameObject)</code>.</p>
+<pre><code class="lang-csharp">JoltContactEvents.For(door).TriggerEnter += other =&gt; Debug.Log(&quot;Door sensor entered&quot;);
+</code></pre>
+<p><code>JoltContactEvents.Enabled</code> turns the main thread callbacks off for the whole world when you do not use them.</p>
+<h2 id="contact-events-during-the-step">Contact events during the step</h2>
+<p>The running <a class="xref" href="../api/Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a>, which JoltPhysics.PhysicsSystem returns, has Jolt's contact listener as
+C# events. They run on a worker thread
+while the bodies are locked, so keep them short, do not touch Unity objects and do not lock bodies.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnContactValidate</code></td>
+<td>Reject a contact before it is added, for example for one way platforms</td>
+</tr>
+<tr>
+<td><code>OnContactAdded</code>, <code>OnContactPersisted</code></td>
+<td>Change the friction, restitution, mass scales, sensor flag or surface velocity of a contact through its <code>ContactSettings</code></td>
+</tr>
+<tr>
+<td><code>OnContactRemoved</code></td>
+<td>Learn that two bodies stopped touching</td>
+</tr>
+<tr>
+<td><code>OnBodyActivated</code>, <code>OnBodyDeactivated</code></td>
+<td>Learn that bodies woke up or went to sleep</td>
+</tr>
+</tbody>
+</table>
+<p>Jolt builds new contact settings every step, so an edit has to be made in both <code>OnContactAdded</code> and
+<code>OnContactPersisted</code> to last. The ContactModification example uses them for a conveyor belt, a different friction for one pair of bodies and changed
+mass scales. The handlers run on worker threads, so it compares body ids only.</p>
+<p>Soft bodies have their own contact events on <a class="xref" href="../api/Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>. See <a href="soft-bodies.html">Soft bodies</a>.</p>
+<h2 id="examples">Examples</h2>
+<p>The Queries group has CollisionEvents, SensorsAndTriggers and ContactModification. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class Shape | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class Shape | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Shape">
+
+
+
+  <h1 id="Jolt_Physics_Shape" data-uid="Jolt.Physics.Shape" class="text-break">
+    <span dir="auto">Class Shape</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class Shape : NativeHandle&lt;JPH_Shape&gt;, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_Shape.html">JPH_Shape</a>&gt;</div>
+      <div><span class="xref">Shape</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Jolt.Physics.CompoundShape.html">CompoundShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.ConvexShape.html">ConvexShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.DecoratedShape.html">DecoratedShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.EmptyShape.html">EmptyShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.HeightFieldShape.html">HeightFieldShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.MeshShape.html">MeshShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.PlaneShape.html">PlaneShape</a></div>
+      <div><a class="xref" href="Jolt.Physics.SoftBodyShape.html">SoftBodyShape</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_Shape__ctor_" data-uid="Jolt.Physics.Shape.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.Shape.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">Shape(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Shape(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_Shape_UserData_" data-uid="Jolt.Physics.Shape.UserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_UserData" data-uid="Jolt.Physics.Shape.UserData">
+    <span dir="auto">UserData</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>User data (to be used freely by the application)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong UserData { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_Shape_AddRef_" data-uid="Jolt.Physics.Shape.AddRef*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_AddRef" data-uid="Jolt.Physics.Shape.AddRef">
+    <span dir="auto">AddRef()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddRef()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_CastRay_" data-uid="Jolt.Physics.Shape.CastRay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_CastRay_Jolt_Physics_RayCast__Jolt_Physics_RayCastResult__" data-uid="Jolt.Physics.Shape.CastRay(Jolt.Physics.RayCast@,Jolt.Physics.RayCastResult@)">
+    <span dir="auto">CastRay(in RayCast, ref RayCastResult)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cast a ray against this shape (shape-local space), returning the closest hit. Returns true if hit, outResult receives fraction + subShapeID (bodyID is unused for a bare shape).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CastRay(in RayCast ray, ref RayCastResult outResult)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="Jolt.Physics.RayCast.html">RayCast</a></dt>
+    <dd></dd>
+    <dt><code>outResult</code> <a class="xref" href="Jolt.Physics.RayCastResult.html">RayCastResult</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_CastRay_" data-uid="Jolt.Physics.Shape.CastRay*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_CastRay_Jolt_Physics_RayCast__Jolt_Physics_RayCastSettings__Jolt_Physics_ShapeFilter_System_Span_Jolt_Physics_RayCastResult__" data-uid="Jolt.Physics.Shape.CastRay(Jolt.Physics.RayCast@,Jolt.Physics.RayCastSettings@,Jolt.Physics.ShapeFilter,System.Span{Jolt.Physics.RayCastResult})">
+    <span dir="auto">CastRay(in RayCast, in RayCastSettings, ShapeFilter, Span&lt;RayCastResult&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Overload #2 of Shape::CastRay: cast a ray and return ALL hits (shape-local space). The templated CastRayCollector is replaced by a result buffer (writes min(total,capacity), returns total). settings and shapeFilter may both be null (defaults used).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CastRay(in RayCast ray, in RayCastSettings settings, ShapeFilter shapeFilter, Span&lt;RayCastResult&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ray</code> <a class="xref" href="Jolt.Physics.RayCast.html">RayCast</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.RayCastSettings.html">RayCastSettings</a></dt>
+    <dd></dd>
+    <dt><code>shapeFilter</code> <a class="xref" href="Jolt.Physics.ShapeFilter.html">ShapeFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.RayCastResult.html">RayCastResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_CollidePoint_" data-uid="Jolt.Physics.Shape.CollidePoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_CollidePoint_Unity_Mathematics_float3__Jolt_Physics_ShapeFilter_System_Span_Jolt_Physics_CollidePointResult__" data-uid="Jolt.Physics.Shape.CollidePoint(Unity.Mathematics.float3@,Jolt.Physics.ShapeFilter,System.Span{Jolt.Physics.CollidePointResult})">
+    <span dir="auto">CollidePoint(in float3, ShapeFilter, Span&lt;CollidePointResult&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if inPoint is inside this shape (shape-local space). All shapes are treated as solid, for a mesh this only gives sensible info if it's a closed manifold. The templated CollidePointCollector is replaced by a result buffer: every containing sub shape is written to outBuffer (min(total,capacity)), the total count is returned (0 == not inside, pass capacity 0 for a pure inside test). shapeFilter may be null (default filter used).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint CollidePoint(in float3 point, ShapeFilter shapeFilter, Span&lt;CollidePointResult&gt; outBuffer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>shapeFilter</code> <a class="xref" href="Jolt.Physics.ShapeFilter.html">ShapeFilter</a></dt>
+    <dd></dd>
+    <dt><code>outBuffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.CollidePointResult.html">CollidePointResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_DisposeNative_" data-uid="Jolt.Physics.Shape.DisposeNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_DisposeNative" data-uid="Jolt.Physics.Shape.DisposeNative">
+    <span dir="auto">DisposeNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Override to free the native object. Only called when the wrapper owns a non-null pointer, and possibly
+from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">FromFinalizer</a> before doing anything thread-sensitive.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void DisposeNative()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetCenterOfMass_" data-uid="Jolt.Physics.Shape.GetCenterOfMass*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetCenterOfMass" data-uid="Jolt.Physics.Shape.GetCenterOfMass">
+    <span dir="auto">GetCenterOfMass()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>All shapes are centered around their center of mass. This function returns the center of mass position that needs to be applied to transform the shape to where it was created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetCenterOfMass()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetInnerRadius_" data-uid="Jolt.Physics.Shape.GetInnerRadius*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetInnerRadius" data-uid="Jolt.Physics.Shape.GetInnerRadius">
+    <span dir="auto">GetInnerRadius()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the radius of the biggest sphere that fits entirely in the shape. In case this shape consists of multiple sub shapes, it returns the smallest sphere of the parts. This can be used as a measure of how far the shape can be moved without risking going through geometry.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetInnerRadius()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetLeafShape_" data-uid="Jolt.Physics.Shape.GetLeafShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetLeafShape_Jolt_Physics_SubShapeID_Jolt_Physics_SubShapeID__" data-uid="Jolt.Physics.Shape.GetLeafShape(Jolt.Physics.SubShapeID,Jolt.Physics.SubShapeID@)">
+    <span dir="auto">GetLeafShape(SubShapeID, ref SubShapeID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the leaf shape for a particular sub shape ID. @param inSubShapeID The full sub shape ID that indicates the path to the leaf shape. @param outRemainder What remains of the sub shape ID after removing the path to the leaf shape (could e.g. refer to a triangle within a MeshShape). @return The shape or null if the sub shape ID is invalid.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Shape GetLeafShape(SubShapeID id, ref SubShapeID outRemainder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+    <dt><code>outRemainder</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Shape.html">Shape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetLocalBounds_" data-uid="Jolt.Physics.Shape.GetLocalBounds*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetLocalBounds" data-uid="Jolt.Physics.Shape.GetLocalBounds">
+    <span dir="auto">GetLocalBounds()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get local bounding box including convex radius, this box is centered around the center of mass rather than the world transform</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MinMaxAABB GetLocalBounds()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetMassProperties_" data-uid="Jolt.Physics.Shape.GetMassProperties*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetMassProperties" data-uid="Jolt.Physics.Shape.GetMassProperties">
+    <span dir="auto">GetMassProperties()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculate the mass and inertia of this shape</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MassProperties GetMassProperties()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MassProperties.html">MassProperties</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetMaterial_" data-uid="Jolt.Physics.Shape.GetMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetMaterial_Jolt_Physics_SubShapeID_" data-uid="Jolt.Physics.Shape.GetMaterial(Jolt.Physics.SubShapeID)">
+    <span dir="auto">GetMaterial(SubShapeID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the material assigned to a particular sub shape ID</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsMaterial GetMaterial(SubShapeID id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetRefCount_" data-uid="Jolt.Physics.Shape.GetRefCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetRefCount" data-uid="Jolt.Physics.Shape.GetRefCount">
+    <span dir="auto">GetRefCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetRefCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetStats_" data-uid="Jolt.Physics.Shape.GetStats*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetStats" data-uid="Jolt.Physics.Shape.GetStats">
+    <span dir="auto">GetStats()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get stats of this shape (memory size + triangle count). Does NOT include child shapes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShapeStats GetStats()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeStats.html">ShapeStats</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetStatsRecursive_" data-uid="Jolt.Physics.Shape.GetStatsRecursive*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetStatsRecursive" data-uid="Jolt.Physics.Shape.GetStatsRecursive">
+    <span dir="auto">GetStatsRecursive()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get stats of this shape including all child shapes (each unique shape counted once).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShapeStats GetStatsRecursive()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeStats.html">ShapeStats</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSubmergedVolume_" data-uid="Jolt.Physics.Shape.GetSubmergedVolume*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSubmergedVolume_Unity_Mathematics_float4x4__Unity_Mathematics_float3__Unity_Mathematics_Geometry_Plane__System_Single__System_Single__" data-uid="Jolt.Physics.Shape.GetSubmergedVolume(Unity.Mathematics.float4x4@,Unity.Mathematics.float3@,Unity.Mathematics.Geometry.Plane@,System.Single*,System.Single*)">
+    <span dir="auto">GetSubmergedVolume(in float4x4, in float3, in Plane, float*, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the properties needed to do buoyancy calculations for a body. @param inCenterOfMassTransform Transform that takes this shape (centered around center of mass) to world space. @param inScale Scale in local space of the shape. @param inSurface The surface plane of the liquid in world space. @param outTotalVolume On return this contains the total volume of the shape. @param outSubmergedVolume On return this contains the submerged volume of the shape. @param outCenterOfBuoyancy On return this contains the world space center of the submerged volume.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetSubmergedVolume(in float4x4 centerOfMassTransform, in float3 scale, in Plane surface, float* outTotalVolume, float* outSubmergedVolume)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>centerOfMassTransform</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>surface</code> <span class="xref">Plane</span></dt>
+    <dd></dd>
+    <dt><code>outTotalVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+    <dt><code>outSubmergedVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSubShapeIDBitsRecursive_" data-uid="Jolt.Physics.Shape.GetSubShapeIDBitsRecursive*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSubShapeIDBitsRecursive" data-uid="Jolt.Physics.Shape.GetSubShapeIDBitsRecursive">
+    <span dir="auto">GetSubShapeIDBitsRecursive()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the max number of sub shape ID bits that are needed to be able to address any leaf shape in this shape. Used mainly for checking that it is smaller or equal than SubShapeID::MaxBits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetSubShapeIDBitsRecursive()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSubShapeTransformedShape_" data-uid="Jolt.Physics.Shape.GetSubShapeTransformedShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSubShapeTransformedShape_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__Unity_Mathematics_quaternion__Unity_Mathematics_float3__Jolt_Physics_SubShapeID__" data-uid="Jolt.Physics.Shape.GetSubShapeTransformedShape(Jolt.Physics.SubShapeID,Unity.Mathematics.float3@,Unity.Mathematics.quaternion@,Unity.Mathematics.float3@,Jolt.Physics.SubShapeID@)">
+    <span dir="auto">GetSubShapeTransformedShape(SubShapeID, in float3, in quaternion, in float3, ref SubShapeID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get a transformed shape for a particular (non-leaf) sub shape. The returned handle is heap-allocated and must be freed with JPH_TransformedShape_Destroy. @param outRemainder receives the remaining part of the sub shape ID after the path to the returned shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TransformedShape GetSubShapeTransformedShape(SubShapeID id, in float3 positionCOM, in quaternion rotation, in float3 scale, ref SubShapeID outRemainder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+    <dt><code>positionCOM</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outRemainder</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.TransformedShape.html">TransformedShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSubShapeUserData_" data-uid="Jolt.Physics.Shape.GetSubShapeUserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSubShapeUserData_Jolt_Physics_SubShapeID_" data-uid="Jolt.Physics.Shape.GetSubShapeUserData(Jolt.Physics.SubShapeID)">
+    <span dir="auto">GetSubShapeUserData(SubShapeID)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the user data of a particular sub shape ID. Corresponds to the value stored in Shape::GetUserData of the leaf shape pointed to by inSubShapeID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong GetSubShapeUserData(SubShapeID id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSubType_" data-uid="Jolt.Physics.Shape.GetSubType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSubType" data-uid="Jolt.Physics.Shape.GetSubType">
+    <span dir="auto">GetSubType()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShapeSubType GetSubType()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeSubType.html">ShapeSubType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSupportingFace_" data-uid="Jolt.Physics.Shape.GetSupportingFace*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSupportingFace_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float4x4__Unity_Mathematics_float3__System_UInt32__" data-uid="Jolt.Physics.Shape.GetSupportingFace(Jolt.Physics.SubShapeID,Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float4x4@,Unity.Mathematics.float3@,System.UInt32*)">
+    <span dir="auto">GetSupportingFace(SubShapeID, in float3, in float3, in float4x4, ref float3, uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the vertices of the face that faces inDirection the most (includes any convex radius). Note that this function can only return faces of convex shapes or triangles, for other shapes an empty face is returned. outVertices must point to a buffer of at least 32 JPH_Vec3, *ioCount on input = buffer capacity, on output = number of vertices the face has (may exceed capacity, in which case only the first *ioCount were written).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetSupportingFace(SubShapeID id, in float3 direction, in float3 scale, in float4x4 centerOfMassTransform, ref float3 outVertices, uint* ioCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+    <dt><code>direction</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>centerOfMassTransform</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+    <dt><code>outVertices</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>ioCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetSurfaceNormal_" data-uid="Jolt.Physics.Shape.GetSurfaceNormal*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetSurfaceNormal_Jolt_Physics_SubShapeID_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.GetSurfaceNormal(Jolt.Physics.SubShapeID,Unity.Mathematics.float3@)">
+    <span dir="auto">GetSurfaceNormal(SubShapeID, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the surface normal of a particular sub shape ID and point on surface (all vectors are relative to center of mass for this shape). Note: When you have a CollideShapeResult or ShapeCastResult you should use -mPenetrationAxis.Normalized() as contact normal as GetSurfaceNormal will only return face normals (and not vertex or edge normals).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetSurfaceNormal(SubShapeID id, in float3 localPos)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+    <dt><code>localPos</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetTrianglesNext_" data-uid="Jolt.Physics.Shape.GetTrianglesNext*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetTrianglesNext_Jolt_Physics_GetTrianglesContext_System_Int32_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.GetTrianglesNext(Jolt.Physics.GetTrianglesContext,System.Int32,Unity.Mathematics.float3@)">
+    <span dir="auto">GetTrianglesNext(GetTrianglesContext, int, ref float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Call this repeatedly to get all triangles in the box. outTriangleVertices should be large enough to hold 3 * inMaxTriangleRequested entries. outMaterials (if it is not null) should contain inMaxTrianglesRequested entries. The function returns the amount of triangles that it found (which will be &lt;= inMaxTrianglesRequested), or 0 if there are no more triangles. Note that the function can return a value &lt; inMaxTrianglesRequested and still have more triangles to process (triangles can be returned in blocks). Note that the function may return triangles outside of the requested box, only coarse culling is performed on the returned triangles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetTrianglesNext(GetTrianglesContext ctx, int maxTrianglesRequested, ref float3 outVertices)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ctx</code> <a class="xref" href="Jolt.Physics.GetTrianglesContext.html">GetTrianglesContext</a></dt>
+    <dd></dd>
+    <dt><code>maxTrianglesRequested</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>outVertices</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetTrianglesNextWithMaterials_" data-uid="Jolt.Physics.Shape.GetTrianglesNextWithMaterials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetTrianglesNextWithMaterials_Jolt_Physics_GetTrianglesContext_System_Int32_Unity_Mathematics_float3__Jolt_Physics_JPH_PhysicsMaterial___" data-uid="Jolt.Physics.Shape.GetTrianglesNextWithMaterials(Jolt.Physics.GetTrianglesContext,System.Int32,Unity.Mathematics.float3@,Jolt.Physics.JPH_PhysicsMaterial**)">
+    <span dir="auto">GetTrianglesNextWithMaterials(GetTrianglesContext, int, ref float3, JPH_PhysicsMaterial**)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int GetTrianglesNextWithMaterials(GetTrianglesContext ctx, int maxTrianglesRequested, ref float3 outVertices, JPH_PhysicsMaterial** outMaterials)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ctx</code> <a class="xref" href="Jolt.Physics.GetTrianglesContext.html">GetTrianglesContext</a></dt>
+    <dd></dd>
+    <dt><code>maxTrianglesRequested</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>outVertices</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outMaterials</code> <a class="xref" href="Jolt.Physics.JPH_PhysicsMaterial.html">JPH_PhysicsMaterial</a>**</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetTrianglesStart_" data-uid="Jolt.Physics.Shape.GetTrianglesStart*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetTrianglesStart_Jolt_Physics_GetTrianglesContext_Unity_Mathematics_Geometry_MinMaxAABB__Unity_Mathematics_float3__Unity_Mathematics_quaternion__Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.GetTrianglesStart(Jolt.Physics.GetTrianglesContext,Unity.Mathematics.Geometry.MinMaxAABB@,Unity.Mathematics.float3@,Unity.Mathematics.quaternion@,Unity.Mathematics.float3@)">
+    <span dir="auto">GetTrianglesStart(GetTrianglesContext, in MinMaxAABB, in float3, in quaternion, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>To start iterating over triangles, call this function first. ioContext is a temporary buffer and should remain untouched until the last call to GetTrianglesNext. inBox is the world space bounding in which you want to get the triangles. inPositionCOM/inRotation/inScale describes the transform of this shape. To get the actual triangles call GetTrianglesNext.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetTrianglesStart(GetTrianglesContext ctx, in MinMaxAABB box, in float3 posCOM, in quaternion rotation, in float3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ctx</code> <a class="xref" href="Jolt.Physics.GetTrianglesContext.html">GetTrianglesContext</a></dt>
+    <dd></dd>
+    <dt><code>box</code> <span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+    <dt><code>posCOM</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetType_" data-uid="Jolt.Physics.Shape.GetType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetType" data-uid="Jolt.Physics.Shape.GetType">
+    <span dir="auto">GetType()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get type</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShapeType GetType()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeType.html">ShapeType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetVolume_" data-uid="Jolt.Physics.Shape.GetVolume*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetVolume" data-uid="Jolt.Physics.Shape.GetVolume">
+    <span dir="auto">GetVolume()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Volume of this shape (m^3). Note that for compound shapes the volume may be incorrect since child shapes can overlap which is not accounted for.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetVolume()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_GetWorldSpaceBounds_" data-uid="Jolt.Physics.Shape.GetWorldSpaceBounds*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_GetWorldSpaceBounds_Unity_Mathematics_float4x4__Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.GetWorldSpaceBounds(Unity.Mathematics.float4x4@,Unity.Mathematics.float3@)">
+    <span dir="auto">GetWorldSpaceBounds(in float4x4, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get world space bounds including convex radius. This shape is scaled by inScale in local space first. This function can be overridden to return a closer fitting world space bounding box, by default it will just transform what GetLocalBounds() returns.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MinMaxAABB GetWorldSpaceBounds(in float4x4 centerOfMassTransform, in float3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>centerOfMassTransform</code> <span class="xref">float4x4</span></dt>
+    <dd></dd>
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_IsValidScale_" data-uid="Jolt.Physics.Shape.IsValidScale*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_IsValidScale_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.IsValidScale(Unity.Mathematics.float3@)">
+    <span dir="auto">IsValidScale(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Test if inScale is a valid scale for this shape. Some shapes can only be scaled uniformly, compound shapes cannot handle shapes being rotated and scaled (this would cause shearing), scale can never be zero. When the scale is invalid, the function will return false. Here's a list of supported scales: * SphereShape: Scale must be uniform (signs of scale are ignored). * BoxShape: Any scale supported (signs of scale are ignored). * TriangleShape: Any scale supported when convex radius is zero, otherwise only uniform scale supported. * CapsuleShape: Scale must be uniform (signs of scale are ignored). * TaperedCapsuleShape: Scale must be uniform (sign of Y scale can be used to flip the capsule). * CylinderShape: Scale must be uniform in XZ plane, Y can scale independently (signs of scale are ignored). * RotatedTranslatedShape: Scale must not cause shear in the child shape. * CompoundShape: Scale must not cause shear in any of the child shapes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsValidScale(in float3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_MakeScaleValid_" data-uid="Jolt.Physics.Shape.MakeScaleValid*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_MakeScaleValid_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.MakeScaleValid(Unity.Mathematics.float3@)">
+    <span dir="auto">MakeScaleValid(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>This function will make sure that if you wrap this shape in a ScaledShape that the scale is valid. Note that this involves discarding components of the scale that are invalid, so the resulting scaled shape may be different than the requested scale. Compare the return value of this function with the scale you passed in to detect major inconsistencies and possibly warn the user. @param inScale Local space scale for this shape. @return Scale that can be used to wrap this shape in a ScaledShape. IsValidScale will return true for this scale.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 MakeScaleValid(in float3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_MustBeStatic_" data-uid="Jolt.Physics.Shape.MustBeStatic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_MustBeStatic" data-uid="Jolt.Physics.Shape.MustBeStatic">
+    <span dir="auto">MustBeStatic()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this shape can only be used to create a static body or if it can also be dynamic/kinematic</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool MustBeStatic()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_Release_" data-uid="Jolt.Physics.Shape.Release*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_Release" data-uid="Jolt.Physics.Shape.Release">
+    <span dir="auto">Release()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint Release()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_SaveBinaryState_" data-uid="Jolt.Physics.Shape.SaveBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_SaveBinaryState_Jolt_Physics_StreamOut_" data-uid="Jolt.Physics.Shape.SaveBinaryState(Jolt.Physics.StreamOut)">
+    <span dir="auto">SaveBinaryState(StreamOut)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Serialize this shape's own state to a stream (does NOT include child shapes / materials — save those separately with the material/sub-shape state, or use a higher level scheme).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveBinaryState(StreamOut stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamOut.html">StreamOut</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_SaveWithChildren_" data-uid="Jolt.Physics.Shape.SaveWithChildren*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_SaveWithChildren_Jolt_Physics_StreamOut_" data-uid="Jolt.Physics.Shape.SaveWithChildren(Jolt.Physics.StreamOut)">
+    <span dir="auto">SaveWithChildren(StreamOut)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Save this shape, all its children and its materials to a binary stream (shared sub shapes and materials are written once). Restore with JPH_Shape_sRestoreWithChildren.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveWithChildren(StreamOut stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamOut.html">StreamOut</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_SaveWithChildrenToMemory_" data-uid="Jolt.Physics.Shape.SaveWithChildrenToMemory*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_SaveWithChildrenToMemory_Jolt_Physics_StateRecorderImpl_" data-uid="Jolt.Physics.Shape.SaveWithChildrenToMemory(Jolt.Physics.StateRecorderImpl)">
+    <span dir="auto">SaveWithChildrenToMemory(StateRecorderImpl)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as JPH_Shape_SaveWithChildren but appends the bytes to an in-memory recorder: read them back with JPH_StateRecorderImpl_GetDataSize / JPH_StateRecorderImpl_CopyData.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveWithChildrenToMemory(StateRecorderImpl outMemory)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outMemory</code> <a class="xref" href="Jolt.Physics.StateRecorderImpl.html">StateRecorderImpl</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_ScaleShape_" data-uid="Jolt.Physics.Shape.ScaleShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_ScaleShape_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Shape.ScaleShape(Unity.Mathematics.float3@)">
+    <span dir="auto">ScaleShape(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create a copy of this shape scaled by inScale. Returns a JPH_ShapeResult — on success .value is a new +1-refcounted shape the caller owns, on failure .errorMessage is set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ShapeResult ScaleShape(in float3 scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scale</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeResult.html">ShapeResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_sRestoreFromBinaryState_" data-uid="Jolt.Physics.Shape.sRestoreFromBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_sRestoreFromBinaryState_Jolt_Physics_StreamIn_" data-uid="Jolt.Physics.Shape.sRestoreFromBinaryState(Jolt.Physics.StreamIn)">
+    <span dir="auto">sRestoreFromBinaryState(StreamIn)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Recreate a shape previously written with JPH_Shape_SaveBinaryState. Returns a JPH_ShapeResult (owned +1 shape on success / errorMessage on failure). Materials and sub-shapes must be restored separately if the shape uses them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ShapeResult sRestoreFromBinaryState(StreamIn stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamIn.html">StreamIn</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeResult.html">ShapeResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_sRestoreWithChildren_" data-uid="Jolt.Physics.Shape.sRestoreWithChildren*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_sRestoreWithChildren_Jolt_Physics_StreamIn_" data-uid="Jolt.Physics.Shape.sRestoreWithChildren(Jolt.Physics.StreamIn)">
+    <span dir="auto">sRestoreWithChildren(StreamIn)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restore a shape, its children and materials saved with JPH_Shape_SaveWithChildren. Returns a JPH_ShapeResult (owned +1 shape on success / errorMessage on failure).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ShapeResult sRestoreWithChildren(StreamIn stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="Jolt.Physics.StreamIn.html">StreamIn</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeResult.html">ShapeResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Shape_sRestoreWithChildrenFromMemory_" data-uid="Jolt.Physics.Shape.sRestoreWithChildrenFromMemory*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_sRestoreWithChildrenFromMemory_System_ReadOnlySpan_System_Byte__" data-uid="Jolt.Physics.Shape.sRestoreWithChildrenFromMemory(System.ReadOnlySpan{System.Byte})">
+    <span dir="auto">sRestoreWithChildrenFromMemory(ReadOnlySpan&lt;byte&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restore a shape saved with JPH_Shape_SaveWithChildren(ToMemory) from a byte buffer. Returns a JPH_ShapeResult (owned +1 shape on success / errorMessage on failure).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ShapeResult sRestoreWithChildrenFromMemory(ReadOnlySpan&lt;byte&gt; data)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>data</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ShapeResult.html">ShapeResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_Shape_op_Implicit_" data-uid="Jolt.Physics.Shape.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Shape_op_Implicit_Jolt_Physics_Shape__Jolt_Physics_JPH_Shape_" data-uid="Jolt.Physics.Shape.op_Implicit(Jolt.Physics.Shape)~Jolt.Physics.JPH_Shape*">
+    <span dir="auto">implicit operator JPH_Shape*(Shape)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_Shape*(Shape c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.Shape.html">Shape</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_Shape.html">JPH_Shape</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

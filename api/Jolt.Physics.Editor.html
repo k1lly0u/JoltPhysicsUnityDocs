@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace Jolt.Physics.Editor | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace Jolt.Physics.Editor | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Editor">
+
+  <h1 id="Jolt_Physics_Editor" data-uid="Jolt.Physics.Editor" class="text-break">Namespace Jolt.Physics.Editor</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.ConversionEntry.html">ConversionEntry</a></dt>
+      <dd><p>One line of the conversion report.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.ConversionOptions.html">ConversionOptions</a></dt>
+      <dd><p>Settings for <a class="xref" href="Jolt.Physics.Editor.PhysXToJoltConverter.html#Jolt_Physics_Editor_PhysXToJoltConverter_Run_System_Collections_Generic_IEnumerable_UnityEngine_GameObject__Jolt_Physics_Editor_ConversionOptions_System_Boolean_">Run(IEnumerable&lt;GameObject&gt;, ConversionOptions, bool)</a>.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.JoltComponentSetup.html">JoltComponentSetup</a></dt>
+      <dd><p>Sets serialized fields on Jolt components by name, so editor tools configure them exactly like the inspector
+does, with Undo. A missing field is reported instead of throwing, so tools keep working while a component's
+fields change.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html">JoltEditorBase</a></dt>
+      <dd><p>Base class for all Jolt component inspectors.</p>
+<p>
+Derived inspectors can override <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawHeaderExtras_UnityEngine_Rect_">DrawHeaderExtras(Rect)</a> to add controls to the header bar, and
+<a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawAdditionalGUI">DrawAdditionalGUI()</a> to add debug info, gizmo toggles or rebuild buttons below the default field
+list. A fully custom layout can override <a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_OnInspectorGUI">OnInspectorGUI()</a>, but should still call
+<a class="xref" href="Jolt.Physics.Editor.JoltEditorBase.html#Jolt_Physics_Editor_JoltEditorBase_DrawJoltHeader">DrawJoltHeader()</a> first so all Jolt inspectors look the same.
+</p>
+<p>
+With several targets selected, conditions are evaluated on the first target. Unity's SerializedProperty
+system then handles mixed values across the rest of the selection, as in a default inspector.
+</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.JoltLayerMapping.html">JoltLayerMapping</a></dt>
+      <dd><p>Maps Unity's named GameObject layers onto Jolt object layers of a configuration. Each Unity layer gets one
+object layer with the same name, with collisions copied from Unity's Layer Collision Matrix.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.JoltProjectSettings.html">JoltProjectSettings</a></dt>
+      <dd><p>The project's Jolt configuration. This is the <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a> asset named &quot;JoltConfiguration&quot;
+in a Resources folder, which <a class="xref" href="Jolt.Physics.Configuration.JoltConfiguration.html#Jolt_Physics_Configuration_JoltConfiguration_LoadOrDefault_System_Boolean_">LoadOrDefault(bool)</a> loads in the Editor and in players.
+Every scene without a Jolt component uses it, and so does every Jolt component with no configuration set.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.PhysicsRagdollBuilder.html">PhysicsRagdollBuilder</a></dt>
+      <dd><p>Builds a <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html">PhysicsRagdoll</a> on a character's bones, like Unity's Ragdoll Wizard. It adds capsules for
+the limbs, boxes for the pelvis and chest, a sphere for the head, swing-twist joints with human limits where
+knees and elbows bend one way only, and splits the total mass between the parts. The PhysicsRagdoll goes on
+the hips bone. Every change is recorded for Undo.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.html">PhysicsRagdollBuilder.Options</a></dt>
+      <dd><p>Build options.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.PhysXToJoltConverter.html">PhysXToJoltConverter</a></dt>
+      <dd><p>Converts PhysX components, Unity's built-in physics, to Jolt components. Run it once with
+<code>apply: false</code> for a report of what would change, then with <code>apply: true</code>. Scene edits are undoable
+as one step.</p>
+</dd>
+    </dl>
+    <h3 id="structs">
+Structs
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.PhysicsRagdollBuilder.BoneMap.html">PhysicsRagdollBuilder.BoneMap</a></dt>
+      <dd><p>The bones a ragdoll is built on. The hips, both upper and lower legs, the chest or spine and the head are required.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.ConversionStatus.html">ConversionStatus</a></dt>
+      <dd><p>How well one PhysX component converted.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.Editor.PhysXComponentHandling.html">PhysXComponentHandling</a></dt>
+      <dd><p>What happens to the PhysX components once their Jolt counterparts exist.</p>
+</dd>
+    </dl>
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

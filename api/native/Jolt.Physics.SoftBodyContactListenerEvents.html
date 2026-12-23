@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SoftBodyContactListenerEvents | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SoftBodyContactListenerEvents | Jolt Physics for Unity ">
+      
+      <meta name="description" content="A listener class that receives collision contact events for soft bodies against rigid bodies. It can be registered with the PhysicsSystem.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SoftBodyContactListenerEvents">
+
+
+
+  <h1 id="Jolt_Physics_SoftBodyContactListenerEvents" data-uid="Jolt.Physics.SoftBodyContactListenerEvents" class="text-break">
+    <span dir="auto">Class SoftBodyContactListenerEvents</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A listener class that receives collision contact events for soft bodies against rigid bodies.
+It can be registered with the PhysicsSystem.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SoftBodyContactListenerEvents : NativeListener, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeListener.html">NativeListener</a></div>
+      <div><span class="xref">SoftBodyContactListenerEvents</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">NativeListener.TryRegister&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_Recover__1_System_IntPtr_">NativeListener.Recover&lt;T&gt;(nint)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_InvokeFilter__1_System_Func___0_System_Boolean____0_">NativeListener.InvokeFilter&lt;T&gt;(Func&lt;T, bool&gt;, T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyContactListenerEvents__ctor_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents__ctor" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.#ctor">
+    <span dir="auto">SoftBodyContactListenerEvents()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodyContactListenerEvents()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyContactListenerEvents_Handle_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.Handle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_Handle" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.Handle">
+    <span dir="auto">Handle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native listener instance bound to this object's GCHandle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public nint Handle { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyContactListenerEvents_Dispose_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.Dispose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_Dispose" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases the GCHandle that keeps this listener alive for native callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyContactListenerEvents_EnsureProcsRegistered_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.EnsureProcsRegistered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_EnsureProcsRegistered" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.EnsureProcsRegistered">
+    <span dir="auto">EnsureProcsRegistered()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers the static native callbacks for this listener type. Called from the constructor of every
+instance, so use <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">TryRegister&lt;T&gt;()</a> to do the real work only once per type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void EnsureProcsRegistered()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_OnSoftBodyContactAdded" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.OnSoftBodyContactAdded">
+    <span dir="auto">OnSoftBodyContactAdded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called after all contact points for a soft body have been handled.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+You will receive a single callback for a soft body per simulation step for performance reasons, this callback will apply to all vertices in the soft body.
+@param inSoftBody The soft body that collided. It is safe to access this as the soft body is only updated on the current thread.
+@param inManifold The manifold that describes which vertices collide and with what body they collide. Other bodies may be modified by other threads during this callback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event SoftBodyContactListenerEvents.OnSoftBodyContactAddedHandler OnSoftBodyContactAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodyContactListenerEvents.html">SoftBodyContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.SoftBodyContactListenerEvents.OnSoftBodyContactAddedHandler.html">OnSoftBodyContactAddedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_OnSoftBodyContactValidate" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.OnSoftBodyContactValidate">
+    <span dir="auto">OnSoftBodyContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever the soft body's aabox overlaps with another body's aabox (so receiving this callback doesn't tell if any of the vertices will collide).
+This callback can be used to change the behavior of the collision response for all vertices in the soft body or to completely reject the contact.
+Note that this callback is called when all bodies are locked, so don't use any locking functions!
+@param inSoftBody The soft body that collided. It is safe to access this as the soft body is only updated on the current thread.
+@param inOtherBody The other body that collided. Note that accessing the position/orientation/velocity of inOtherBody may result in a race condition as other threads may be modifying the body at the same time.
+@param ioSettings The settings for all contact points that are generated by this collision.
+@return Whether the contact should be processed or not.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event SoftBodyContactListenerEvents.OnSoftBodyContactValidateHandler OnSoftBodyContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodyContactListenerEvents.html">SoftBodyContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.SoftBodyContactListenerEvents.OnSoftBodyContactValidateHandler.html">OnSoftBodyContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyContactListenerEvents_op_Implicit_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyContactListenerEvents_op_Implicit_Jolt_Physics_SoftBodyContactListenerEvents__Jolt_Physics_JPH_SoftBodyContactListener_" data-uid="Jolt.Physics.SoftBodyContactListenerEvents.op_Implicit(Jolt.Physics.SoftBodyContactListenerEvents)~Jolt.Physics.JPH_SoftBodyContactListener*">
+    <span dir="auto">implicit operator JPH_SoftBodyContactListener*(SoftBodyContactListenerEvents)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_SoftBodyContactListener*(SoftBodyContactListenerEvents e)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>e</code> <a class="xref" href="Jolt.Physics.SoftBodyContactListenerEvents.html">SoftBodyContactListenerEvents</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_SoftBodyContactListener.html">JPH_SoftBodyContactListener</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

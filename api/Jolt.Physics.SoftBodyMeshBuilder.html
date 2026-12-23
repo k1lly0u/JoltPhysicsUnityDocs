@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SoftBodyMeshBuilder | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SoftBodyMeshBuilder | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Generates runtime es with welded vertices, so every shared corner or edge vertex is exactly one entry in the vertex buffer.  needs this because Jolt&#39;s CreateConstraintsSimple builds edge constraints from triangle indices. Duplicated vertices, like the ones Unity&#39;s built-in primitives use for hard edge normals, would leave the soft body as a set of disconnected faces instead of one surface.  Every factory method returns a runtime mesh you own, so call  on it when you are done. Meshes are marked dynamic, normals and bounds are recalculated, and the result is readable right away. You can hand it to  without enabling Read/Write in the import settings.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SoftBodyMeshBuilder">
+
+
+
+  <h1 id="Jolt_Physics_SoftBodyMeshBuilder" data-uid="Jolt.Physics.SoftBodyMeshBuilder" class="text-break">
+    <span dir="auto">Class SoftBodyMeshBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Generates runtime <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a>es with welded vertices, so every shared corner or edge vertex is
+exactly one entry in the vertex buffer. <a class="xref" href="Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a> needs this because Jolt's
+<code>CreateConstraintsSimple</code> builds edge constraints from triangle indices. Duplicated vertices, like the
+ones Unity's built-in primitives use for hard edge normals, would leave the soft body as a set of
+disconnected faces instead of one surface.</p>
+<p>
+Every factory method returns a runtime mesh you own, so call <span class="xref">UnityEngine.Object.Destroy(UnityEngine.Object)</span> on it
+when you are done. Meshes are marked dynamic, normals and bounds are recalculated, and the result is
+readable right away. You can hand it to <span class="xref">Jolt.Physics.SoftPhysicsBody.sourceMesh</span> without enabling
+Read/Write in the import settings.
+</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/soft-bodies.html">Soft bodies</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class SoftBodyMeshBuilder</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">SoftBodyMeshBuilder</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SoftBodyMeshBuilder_CreateBox_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateBox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyMeshBuilder_CreateBox_UnityEngine_Vector3_System_Int32_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateBox(UnityEngine.Vector3,System.Int32)">
+    <span dir="auto">CreateBox(Vector3, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Axis-aligned box centred on the origin. Faces are subdivided into a grid, and vertices on shared
+edges and corners are welded so the whole box is one connected surface, which soft body
+constraints need.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh CreateBox(Vector3 size, int subdivisions = 4)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd><p>Full extent along each axis, not the half extent.</p>
+</dd>
+    <dt><code>subdivisions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Cuts per edge. 0 gives only the corners, 8 vertices and 12 triangles. Higher values
+greatly improve deformation quality. 4 to 8 is a good range for a typical soft cube.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyMeshBuilder_CreateCylinder_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateCylinder*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyMeshBuilder_CreateCylinder_System_Single_System_Single_System_Int32_System_Int32_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateCylinder(System.Single,System.Single,System.Int32,System.Int32)">
+    <span dir="auto">CreateCylinder(float, float, int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Y-axis cylinder centred on the origin. Side wall has <code class="paramref">heightSegments</code> rings, each
+with <code class="paramref">radialSegments</code> vertices welded into a closed loop. Each end cap is a fan of
+triangles around a single centre vertex.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh CreateCylinder(float radius = 0.5, float height = 1, int radialSegments = 16, int heightSegments = 4)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Cylinder radius.</p>
+</dd>
+    <dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Cylinder height along Y.</p>
+</dd>
+    <dt><code>radialSegments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of vertices around the circumference. Use 12 or more for round caps.</p>
+</dd>
+    <dt><code>heightSegments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of quad rings along the height. 1 means only the top and bottom rings.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyMeshBuilder_CreatePlane_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreatePlane*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyMeshBuilder_CreatePlane_UnityEngine_Vector2_System_Int32_System_Int32_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreatePlane(UnityEngine.Vector2,System.Int32,System.Int32)">
+    <span dir="auto">CreatePlane(Vector2, int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flat XZ plane centred on the origin at y = 0, with normals pointing along +Y. Good for cloth, flag and
+banner demos. It has (subdivisionsX + 1) * (subdivisionsZ + 1) vertices.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh CreatePlane(Vector2 size, int subdivisionsX = 16, int subdivisionsZ = 16)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>size</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector2">Vector2</a></dt>
+    <dd><p>Width along X and depth along Z in metres.</p>
+</dd>
+    <dt><code>subdivisionsX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of quad columns along X. Must be &gt;= 1.</p>
+</dd>
+    <dt><code>subdivisionsZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of quad rows along Z. Must be &gt;= 1.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyMeshBuilder_CreateSphere_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateSphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyMeshBuilder_CreateSphere_System_Single_System_Int32_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateSphere(System.Single,System.Int32)">
+    <span dir="auto">CreateSphere(float, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Evenly subdivided sphere built from an icosahedron. It has 10 * 4^n + 2 vertices, so 0 subdivisions give
+12, 1 gives 42, 2 gives 162 and 3 gives 642. It is welded by construction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh CreateSphere(float radius = 0.5, int subdivisions = 2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>radius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Radius in metres.</p>
+</dd>
+    <dt><code>subdivisions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of times each triangle is split into four. 2 or 3 suits soft body demos.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SoftBodyMeshBuilder_CreateTorus_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateTorus*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SoftBodyMeshBuilder_CreateTorus_System_Single_System_Single_System_Int32_System_Int32_" data-uid="Jolt.Physics.SoftBodyMeshBuilder.CreateTorus(System.Single,System.Single,System.Int32,System.Int32)">
+    <span dir="auto">CreateTorus(float, float, int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Torus centred on the origin with its hole along the Y axis. Both segment loops wrap around, so it is
+welded by construction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Mesh CreateTorus(float majorRadius = 0.5, float minorRadius = 0.15, int majorSegments = 24, int minorSegments = 12)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>majorRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Distance from origin to the centre of the tube.</p>
+</dd>
+    <dt><code>minorRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>Tube radius.</p>
+</dd>
+    <dt><code>majorSegments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Vertices around the donut hole.</p>
+</dd>
+    <dt><code>minorSegments</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Vertices around the tube cross-section.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

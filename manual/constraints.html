@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Constraints | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Constraints | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-constraints">
+<h1 id="constraints">Constraints</h1>
+
+<p>Constraints connect two bodies, or a body and the world, and limit how they move relative to each other. They are
+Jolt's version of Unity's joints, and the two body constraints are set up the same way as a Joint.</p>
+<h2 id="setting-one-up">Setting one up</h2>
+<p>Add a constraint component to a GameObject that has a <a href="bodies.html">body</a>. That body is body 1. Set Body 2, the
+connected body, to the other body, or leave it empty to attach body 1 to the world.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Like</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body 1</td>
+<td>the Joint's own Rigidbody</td>
+<td>The body the constraint belongs to. It defaults to the body on this GameObject.</td>
+</tr>
+<tr>
+<td>Body 2</td>
+<td><code>Joint.connectedBody</code></td>
+<td>The other body. Empty means the world.</td>
+</tr>
+<tr>
+<td>Anchor</td>
+<td><code>Joint.anchor</code></td>
+<td>The attachment point in body 1's local space</td>
+</tr>
+<tr>
+<td>Axis, Secondary Axis</td>
+<td><code>Joint.axis</code>, <code>ConfigurableJoint.secondaryAxis</code></td>
+<td>The hinge, slide or twist axis and the reference for angles, in body 1's local space</td>
+</tr>
+<tr>
+<td>Auto Configure Connected Anchor</td>
+<td><code>Joint.autoConfigureConnectedAnchor</code></td>
+<td>Places the connected anchor on the anchor when the constraint is created</td>
+</tr>
+<tr>
+<td>Enable Collision</td>
+<td><code>Joint.enableCollision</code></td>
+<td>Whether the two bodies collide with each other. Off by default.</td>
+</tr>
+<tr>
+<td>Break Force, Break Torque</td>
+<td><code>Joint.breakForce</code>, <code>Joint.breakTorque</code></td>
+<td>Force in newtons or torque in newton metres that breaks the constraint</td>
+</tr>
+</tbody>
+</table>
+<p>The pose of the bodies when the constraint is created is its rest pose. Angles, positions and limits are measured from
+it. The scene view draws the anchors, axes and limits of a selected constraint.</p>
+<h2 id="constraint-types">Constraint types</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Unity counterpart</th>
+<th>What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.FixedPhysicsConstraint.html">FixedPhysicsConstraint</a></td>
+<td>FixedJoint</td>
+<td>Nothing. The bodies move as one.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PointPhysicsConstraint.html">PointPhysicsConstraint</a></td>
+<td>none</td>
+<td>Rotation in any direction around a shared point, a ball joint</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.DistancePhysicsConstraint.html">DistancePhysicsConstraint</a></td>
+<td>SpringJoint</td>
+<td>Keeps the two anchors between Min Distance and Max Distance</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.HingePhysicsConstraint.html">HingePhysicsConstraint</a></td>
+<td>HingeJoint</td>
+<td>Rotation around one axis, with optional limits, motor and friction</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.SliderPhysicsConstraint.html">SliderPhysicsConstraint</a></td>
+<td>none</td>
+<td>Movement along one axis, a prismatic joint</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.ConePhysicsConstraint.html">ConePhysicsConstraint</a></td>
+<td>none</td>
+<td>Rotation that keeps the axis inside a cone</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.SwingTwistPhysicsConstraint.html">SwingTwistPhysicsConstraint</a></td>
+<td>CharacterJoint</td>
+<td>Swing inside a cone or pyramid plus limited twist, for shoulders and hips</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.SixDOFPhysicsConstraint.html">SixDOFPhysicsConstraint</a></td>
+<td>ConfigurableJoint</td>
+<td>Each of the three translation and three rotation axes is free, limited or locked</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PathPhysicsConstraint.html">PathPhysicsConstraint</a></td>
+<td>none</td>
+<td>Movement along a curve, like a rollercoaster cart</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.GearPhysicsConstraint.html">GearPhysicsConstraint</a></td>
+<td>none</td>
+<td>Couples the rotation of two hinged bodies by a ratio</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.RackAndPinionPhysicsConstraint.html">RackAndPinionPhysicsConstraint</a></td>
+<td>none</td>
+<td>Couples a rotation and a slide by a ratio</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PulleyPhysicsConstraint.html">PulleyPhysicsConstraint</a></td>
+<td>none</td>
+<td>Two bodies on a rope over two fixed points</td>
+</tr>
+</tbody>
+</table>
+<p>Gear and rack and pinion constraints only couple the motion. Each body still needs its own hinge or slider to hold it
+in place.</p>
+<h2 id="limits-springs-and-motors">Limits, springs and motors</h2>
+<p>Hinge, slider, distance, cone, swing twist and six DOF constraints have limits. A limit is hard by default. Where a constraint
+has a Limits Spring, give it a frequency above 0 to make the limit soft. See <a class="xref" href="../api/Jolt.Physics.ConstraintSpringSettings.html">ConstraintSpringSettings</a>, which takes either
+a frequency in Hz and a damping ratio, or a stiffness and a damping.</p>
+<p>A motor drives the constraint toward a target. Set Motor State to Velocity to drive at a target speed, or to Position
+to drive to a target angle or position with the motor's spring. <a class="xref" href="../api/Jolt.Physics.ConstraintMotorSettings.html">ConstraintMotorSettings</a> holds the
+largest force and torque the motor may use. Hinges and sliders also have a friction value that resists motion while
+the motor is off.</p>
+<p>Limits, motors and friction apply to a running constraint as soon as you set them. For the motor and spring settings,
+assign a new or changed instance so the change is pushed to Jolt.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Door : MonoBehaviour
+{
+    public HingePhysicsConstraint hinge;
+
+    public void Open()
+    {
+        hinge.MotorState = MotorState.Position;
+        hinge.TargetAngle = 90f;
+    }
+}
+</code></pre>
+<h2 id="breaking">Breaking</h2>
+<p>When the force or torque a constraint applied in a step goes over Break Force or Break Torque, the constraint breaks
+after the step. The <code>OnBreak</code> event is raised on the main thread with the force or torque that broke it, and the
+<code>OnJointBreak</code> message is sent as with Unity joints. With Destroy On Break on, which is the default, the component is
+then destroyed, as Unity does. <code>CurrentForce</code> and <code>CurrentTorque</code> read what the constraint applied in the last step.</p>
+<h2 id="solver-settings">Solver settings</h2>
+<p>Each constraint can override the number of velocity and position solver iterations Jolt uses for it. Raise them for
+long chains or heavy loads. Constraint Priority decides the order in which constraints are solved. A constraint with a
+higher priority is solved later and wins when constraints fight each other.</p>
+<h2 id="examples">Examples</h2>
+<p>The Constraints group covers every type. BasicJoints shows the simple ones side by side. Hinge, Slider, SwingTwist,
+SixDOF and PathConstraint each show one type with its limits and motors. Mechanisms shows gears, rack and pinion and a
+pulley. Springs, BreakForce and SolverSettings each cover one topic. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

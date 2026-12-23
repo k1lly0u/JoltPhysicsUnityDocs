@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Coming from PhysX | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Coming from PhysX | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="coming-from-physx">Coming from PhysX</h1>
+
+<p>All types are in the <code>Jolt.Physics</code> namespace (characters in <code>Jolt.Physics.Characters</code>).</p>
+<h2 id="what-maps-to-what">What maps to what</h2>
+<table>
+<thead>
+<tr>
+<th>Unity (PhysX)</th>
+<th>Jolt package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rigidbody</code></td>
+<td><code>RigidPhysicsBody</code> (Motion Type Static, Kinematic or Dynamic)</td>
+</tr>
+<tr>
+<td><code>Rigidbody.isKinematic</code></td>
+<td><code>MotionType = MotionType.Kinematic</code></td>
+</tr>
+<tr>
+<td><code>Collider</code></td>
+<td><code>PhysicsShape</code> and its subclasses (<code>BoxPhysicsShape</code>, <code>MeshPhysicsShape</code>, ...)</td>
+</tr>
+<tr>
+<td>Collider without a Rigidbody</td>
+<td>Shape without a body (implicit static collider)</td>
+</tr>
+<tr>
+<td><code>Collider.attachedRigidbody</code></td>
+<td><code>PhysicsShape.attachedBody</code></td>
+</tr>
+<tr>
+<td><code>Collider.isTrigger</code></td>
+<td><code>RigidPhysicsBody</code> Is Sensor (per body, see below)</td>
+</tr>
+<tr>
+<td><code>Collider.center</code></td>
+<td><code>RotatedTranslatedPhysicsShape</code> on the same GameObject wrapping the shape</td>
+</tr>
+<tr>
+<td><code>MeshCollider</code> convex / not convex</td>
+<td><code>ConvexHullPhysicsShape</code> / <code>MeshPhysicsShape</code> (a moving body that must tumble needs a convex hull, as in Unity)</td>
+</tr>
+<tr>
+<td><code>TerrainCollider</code></td>
+<td><code>HeightFieldPhysicsShape</code></td>
+</tr>
+<tr>
+<td><code>PhysicsMaterial</code></td>
+<td><code>PhysicsMaterialAsset</code> (Jolt &gt; Physics Material), assigned to <code>PhysicsShape.Material</code></td>
+</tr>
+<tr>
+<td><code>PhysicsMaterialCombine</code></td>
+<td><code>JoltMaterialCombine</code></td>
+</tr>
+<tr>
+<td><code>FixedJoint</code>, <code>HingeJoint</code>, <code>SpringJoint</code>, <code>CharacterJoint</code>, <code>ConfigurableJoint</code></td>
+<td><code>FixedPhysicsConstraint</code>, <code>HingePhysicsConstraint</code>, <code>DistancePhysicsConstraint</code>, <code>SwingTwistPhysicsConstraint</code>, <code>SixDOFPhysicsConstraint</code></td>
+</tr>
+<tr>
+<td><code>Joint.connectedBody</code>, <code>anchor</code>, <code>connectedAnchor</code>, <code>enableCollision</code>, <code>breakForce</code>, <code>OnJointBreak</code></td>
+<td>Same names on the two-body constraints (Body 2 is the connected body), plus the <code>OnBreak</code> event</td>
+</tr>
+<tr>
+<td>(no PhysX joint)</td>
+<td><code>PointPhysicsConstraint</code>, <code>ConePhysicsConstraint</code>, <code>SliderPhysicsConstraint</code>, <code>PathPhysicsConstraint</code>, <code>GearPhysicsConstraint</code>, <code>RackAndPinionPhysicsConstraint</code>, <code>PulleyPhysicsConstraint</code></td>
+</tr>
+<tr>
+<td><code>CharacterController</code></td>
+<td><code>PhysicsCharacterVirtual</code>: <code>Move</code>, <code>SimpleMove</code>, <code>isGrounded</code>, <code>collisionFlags</code>, <code>slopeLimit</code>, <code>stepOffset</code>, <code>skinWidth</code>, <code>minMoveDistance</code>, <code>center</code>, <code>height</code>, <code>radius</code></td>
+</tr>
+<tr>
+<td><code>OnControllerColliderHit</code></td>
+<td><code>OnJoltControllerColliderHit(JoltControllerColliderHit hit)</code></td>
+</tr>
+<tr>
+<td><code>Physics.Raycast</code>, <code>RaycastAll</code>, <code>RaycastNonAlloc</code>, <code>Linecast</code></td>
+<td><code>JoltPhysics.Raycast</code>, ... (same parameters)</td>
+</tr>
+<tr>
+<td><code>Physics.SphereCast</code>, <code>BoxCast</code>, <code>CapsuleCast</code> (+ <code>All</code>, <code>NonAlloc</code>)</td>
+<td><code>JoltPhysics.SphereCast</code>, ...</td>
+</tr>
+<tr>
+<td><code>Physics.OverlapSphere</code>, <code>OverlapBox</code>, <code>OverlapCapsule</code> (+ <code>NonAlloc</code>), <code>CheckSphere</code>, <code>CheckBox</code>, <code>CheckCapsule</code></td>
+<td><code>JoltPhysics.OverlapSphere</code>, ...</td>
+</tr>
+<tr>
+<td><code>RaycastHit</code></td>
+<td><code>JoltRaycastHit</code> (<code>point</code>, <code>normal</code>, <code>distance</code>, <code>collider</code>, <code>rigidbody</code> / <code>body</code>, <code>transform</code>, <code>gameObject</code>, <code>triangleIndex</code>)</td>
+</tr>
+<tr>
+<td><code>QueryTriggerInteraction</code></td>
+<td><code>JoltQueryTriggerInteraction</code></td>
+</tr>
+<tr>
+<td><code>Physics.queriesHitTriggers</code>, <code>queriesHitBackfaces</code></td>
+<td><code>JoltPhysics.queriesHitTriggers</code>, <code>queriesHitBackfaces</code></td>
+</tr>
+<tr>
+<td><code>OnCollisionEnter/Stay/Exit(Collision)</code></td>
+<td><code>OnJoltCollisionEnter/Stay/Exit(JoltCollision)</code></td>
+</tr>
+<tr>
+<td><code>OnTriggerEnter/Stay/Exit(Collider)</code></td>
+<td><code>OnJoltTriggerEnter/Stay/Exit(JoltCollision)</code> or <code>(PhysicsShape)</code></td>
+</tr>
+<tr>
+<td><code>Physics.gravity</code></td>
+<td><code>JoltPhysics.gravity</code> (the starting value is Gravity in the configuration)</td>
+</tr>
+<tr>
+<td><code>Physics.simulationMode</code>, <code>Physics.Simulate</code></td>
+<td>None: the world always steps in <code>FixedUpdate</code> with <code>Time.fixedDeltaTime</code></td>
+</tr>
+<tr>
+<td>(world start / stop)</td>
+<td><code>JoltPhysics.IsInitialized</code>, <code>Initialize</code>, <code>Shutdown</code>, <code>Reinitialize</code>, <code>OnInitialized</code>, <code>OnShutdown</code></td>
+</tr>
+<tr>
+<td><code>LayerMask</code> (query parameter or serialized field)</td>
+<td><code>JoltLayerMask</code> (bits are object layers; the field shows a dropdown of object layers)</td>
+</tr>
+<tr>
+<td><code>LayerMask.GetMask(&quot;A&quot;, &quot;B&quot;)</code> for a query</td>
+<td><code>JoltLayerMask.GetMask(&quot;A&quot;, &quot;B&quot;)</code> (object layer names; Unity layer names map by name)</td>
+</tr>
+<tr>
+<td><code>LayerMask.NameToLayer</code>, <code>LayerToName</code></td>
+<td><code>JoltLayerMask.NameToLayer</code>, <code>LayerToName</code> (object layers)</td>
+</tr>
+<tr>
+<td>A <code>LayerMask</code> field passed to a query</td>
+<td>Make it a <code>JoltLayerMask</code> field, or convert with <code>JoltLayerMask.FromLayerMask(mask)</code></td>
+</tr>
+<tr>
+<td>Layer Collision Matrix</td>
+<td>Object layers and their matrix in Project Settings &gt; Jolt Physics</td>
+</tr>
+<tr>
+<td><code>Physics.IgnoreCollision</code></td>
+<td>Collision groups (<code>PhysicsBody.SetCollisionGroup</code>, see the LayersAndFiltering example)</td>
+</tr>
+</tbody>
+</table>
+<p><code>PhysicsTrace</code> is a fluent query API with ignore lists and more shapes, for example
+<code>PhysicsTrace.Ray(start, end).IgnoreGameObject(gameObject).Run()</code>. It also has a cylinder cast and overlap.</p>
+<h2 id="differences-that-bite">Differences that bite</h2>
+<p><strong>Implicit static colliders.</strong> A shape with no <code>RigidPhysicsBody</code> (on itself or a parent), character or ragdoll gets a
+static body of its own at Start, on the Default Static Layer. Moving its Transform from script moves it; changing its
+scale rebuilds its shape before the next step; disabling it removes it. To give it another object layer or make it
+a trigger, add a <code>RigidPhysicsBody</code> with Motion Type Static. Only the shape's own Transform is watched: a
+<code>CompoundPhysicsShape</code> bakes its children's placement when it is built.</p>
+<p><strong>Layers.</strong> <code>GameObject.layer</code> is not used at runtime. Each body has an object layer: the configuration's default for
+its motion type, or its own with Override Object Layer. The <code>layerMask</code> of the queries (and <code>PhysicsTrace</code>'s
+<code>WithLayerMask</code>, a vehicle's Wheel Collision Mask) is a <code>JoltLayerMask</code>, which selects object layers (bit N = object
+layer N). Build it with <code>JoltLayerMask.GetMask(&quot;Moving&quot;, &quot;Debris&quot;)</code>, or declare a <code>public JoltLayerMask</code> field: the
+inspector shows it as a dropdown of the configuration's object layers, like a <code>LayerMask</code> field. An <code>int</code> still works
+(<code>1 &lt;&lt; layer</code>, <code>~0</code>). A Unity layer maps to the object layer with the same name (Add Object Layers From Unity Physics
+Layers and the converter create those), and Unity's Default layer maps to the Default Static and Default Moving layers;
+a Unity layer with no object layer of its name selects nothing. <strong>A Unity <code>LayerMask</code> does not compile as a
+<code>JoltLayerMask</code>: its bits are Unity layer numbers, not object layers.</strong> Convert it:
+<code>JoltPhysics.Raycast(ray, out hit, 100f, JoltLayerMask.FromLayerMask(mask))</code>. Everything (~0) stays every layer. Build
+masks once (in <code>Awake</code>), not per query. There is no Ignore Raycast layer: an omitted mask (and <code>default(JoltLayerMask)</code>)
+is every layer, so use <code>JoltLayerMask.Nothing</code> for none. Layer and matrix changes apply the next time the world starts.</p>
+<p><strong>Events.</strong> The messages are named <code>OnJolt...</code> so they do not clash with PhysX. They go to scripts on the body's
+GameObject and on the collider's GameObject, after the step, on the main thread, and also to disabled scripts.
+Stay comes once per touching body pair per step. A body going to sleep does not cause Exit. The <code>JoltCollision</code>
+passed in is reused after the call (<code>JoltContactEvents.ReuseCollisionObjects</code>); call <code>Clone()</code> to keep it. Triggers
+are per body: Is Sensor is a body setting, not a collider setting. With high code stripping, prefer the handler
+interfaces (<code>IJoltCollisionEnterHandler</code>, ...); the package also adds a link.xml for the message methods at build.</p>
+<p><strong>Materials and combine modes.</strong> Jolt has one friction value (no static/dynamic split) and calls bounciness
+restitution. Combine modes work like Unity's, and when the two surfaces use different modes the higher one wins
+(Average &lt; Minimum &lt; Multiply &lt; Maximum). A shape without a material uses its body's Friction (default 0.2, Unity's
+default material is 0.6) and Restitution (0). A body takes friction and restitution from its root shape's material.
+Height field shapes have no material slot.</p>
+<p><strong>Mass.</strong> Mass comes from volume at 1000 kg/m3 unless you set it (see <a href="getting-started.html">Getting started</a>). A 1 m
+cube weighs 1000 kg, not Unity's default of 1 kg, so forces written for PhysX need scaling or an explicit mass.</p>
+<p><strong>Sleeping.</strong> A body sleeps after 0.5 s with every point moving slower than 0.03 m/s (configuration: Time Before
+Sleep, Point Velocity Sleep Threshold). Allow Sleeping is per body. <code>Sleep()</code>, <code>WakeUp()</code> and <code>IsSleeping()</code> work
+like Rigidbody's. Moving or rescaling a static collider wakes the bodies around it.</p>
+<p><strong>Scale changes.</strong> Like Unity, a changed Transform scale applies by itself: bodies and implicit static colliders
+rebuild their shape before the next physics step. For a body you scale every step, turn Rebuild On Scale Change off
+and call <code>RebuildShape()</code> when you want. Spheres and capsules need a uniform scale; Jolt makes the scale valid and
+logs one warning (Unity uses the largest axis, Jolt the average).</p>
+<p><strong>IgnoreShape.</strong> <code>PhysicsTraceBuilder.IgnoreShape(shape)</code> skips that shape and everything under it through Jolt's
+shape filter. On a compound only that child is skipped and the other children can still be hit. Passing the body's
+outermost shape skips the whole body. To skip whole bodies, <code>IgnoreBody</code> / <code>IgnoreGameObject</code> are cheaper (filtered
+natively, no callback). <code>WithShapeFilter(predicate)</code> sees the outermost shape first, then each compound child.</p>
+<p><strong>Overlap results.</strong> <code>JoltPhysics.OverlapSphere/Box/Capsule</code> with <code>PhysicsShape[]</code> return one entry per collider, like
+Unity: a compound body's child colliders are listed separately. The <code>PhysicsBody[]</code> overloads of the NonAlloc methods
+list each body once (bodies without a <code>PhysicsBody</code> component, such as implicit static colliders, are not listed).
+The <code>JoltRaycastHit[]</code> overloads give one hit per collider with point, normal and penetration depth.</p>
+<p><strong>Meshes.</strong> A dynamic body can use a <code>MeshPhysicsShape</code>, but a mesh has no volume, so set the mass yourself
+(Mass And Inertia Provided). Jolt does not collide two mesh shapes with each other. Meshes must be Read/Write enabled.</p>
+<p><strong>Interpolation.</strong> None and Interpolate; there is no Extrapolate.</p>
+<p><strong>CharacterController.</strong> <code>PhysicsCharacterVirtual.Move</code> adds no gravity, like Unity. The first <code>Move</code> call turns off
+the character's own fixed-step update, so drive it from one place.</p>
+<h2 id="name-clashes">Name clashes</h2>
+<p>Three names exist in both <code>UnityEngine</code> and this package. A file with <code>using UnityEngine;</code> and <code>using Jolt.Physics;</code>
+fails to compile (CS0104) when it writes them unqualified:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Unity</th>
+<th>Jolt package</th>
+<th>How to write it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PhysicsMaterial</code></td>
+<td>PhysX material</td>
+<td>Jolt's native material (generated binding)</td>
+<td>Gameplay code uses <code>PhysicsMaterialAsset</code>. For the native one write <code>Jolt.Physics.PhysicsMaterial</code> or add <code>using JoltMaterial = Jolt.Physics.PhysicsMaterial;</code></td>
+</tr>
+<tr>
+<td><code>PhysicsScene</code></td>
+<td>PhysX scene</td>
+<td>Jolt's saved set of bodies and constraints (generated binding)</td>
+<td><code>UnityEngine.PhysicsScene</code> or <code>Jolt.Physics.PhysicsScene</code>, or an alias as above</td>
+</tr>
+</tbody>
+</table>
+<p><code>PhysicsMaterialCombine</code> is not a clash: the Jolt one is called <code>JoltMaterialCombine</code>.</p>
+<p><strong><code>Jolt</code> the class.</strong> The world class is <code>Jolt.Physics.Jolt</code>. In a script outside the <code>Jolt</code> namespaces, <code>Jolt</code> means
+the namespace, so <code>Jolt.IsInitialized</code> does not compile even with <code>using Jolt.Physics;</code>. Use <code>JoltPhysics</code> instead:
+<code>JoltPhysics.IsInitialized</code>, <code>Initialize</code>, <code>Shutdown</code>, <code>Reinitialize</code>, <code>OnInitialized</code>, <code>OnShutdown</code>, <code>gravity</code>,
+<code>Configuration</code>, <code>World</code> and <code>PhysicsSystem</code> forward to the <code>Jolt</code> class. (<code>Jolt.Physics.Jolt.IsInitialized</code> also
+works.) Code inside <code>namespace Jolt.Physics...</code> can write <code>Jolt.IsInitialized</code>.</p>
+<p>Inside <code>namespace Jolt.Physics...</code>, <code>Physics</code> means the <code>Jolt.Physics</code> namespace; write <code>UnityEngine.Physics</code> there.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

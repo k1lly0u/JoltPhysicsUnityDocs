@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class JoltNative | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class JoltNative | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Low-level entry points into the native Jolt library, plus hooks for Jolt&#39;s trace output and assert failures. Most users never call this directly.  installs the handlers for you.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.JoltNative">
+
+
+
+  <h1 id="Jolt_Physics_JoltNative" data-uid="Jolt.Physics.JoltNative" class="text-break">
+    <span dir="auto">Class JoltNative</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Low-level entry points into the native Jolt library, plus hooks for Jolt's trace output and assert failures.
+Most users never call this directly. <a class="xref" href="Jolt.Physics.Jolt.html">Jolt</a> installs the handlers for you.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class JoltNative</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">JoltNative</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_JoltNative_Library" data-uid="Jolt.Physics.JoltNative.Library">
+    <span dir="auto">Library</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Name of the native Jolt library that every P/Invoke in this package loads.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const string Library = &quot;joltc&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_JoltNative_ACos_" data-uid="Jolt.Physics.JoltNative.ACos*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_ACos_System_Single_" data-uid="Jolt.Physics.JoltNative.ACos(System.Single)">
+    <span dir="auto">ACos(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ACos(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_ASin_" data-uid="Jolt.Physics.JoltNative.ASin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_ASin_System_Single_" data-uid="Jolt.Physics.JoltNative.ASin(System.Single)">
+    <span dir="auto">ASin(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ASin(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_ATan_" data-uid="Jolt.Physics.JoltNative.ATan*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_ATan_System_Single_" data-uid="Jolt.Physics.JoltNative.ATan(System.Single)">
+    <span dir="auto">ATan(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ATan(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_ATan_" data-uid="Jolt.Physics.JoltNative.ATan*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_ATan_System_Single_System_Single_" data-uid="Jolt.Physics.JoltNative.ATan(System.Single,System.Single)">
+    <span dir="auto">ATan(float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ATan(float y, float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Cos_" data-uid="Jolt.Physics.JoltNative.Cos*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Cos_System_Single_" data-uid="Jolt.Physics.JoltNative.Cos(System.Single)">
+    <span dir="auto">Cos(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Cos(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_CreateFactory_" data-uid="Jolt.Physics.JoltNative.CreateFactory*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_CreateFactory" data-uid="Jolt.Physics.JoltNative.CreateFactory">
+    <span dir="auto">CreateFactory()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void CreateFactory()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_DegreesToRadians_" data-uid="Jolt.Physics.JoltNative.DegreesToRadians*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_DegreesToRadians_System_Single_" data-uid="Jolt.Physics.JoltNative.DegreesToRadians(System.Single)">
+    <span dir="auto">DegreesToRadians(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float DegreesToRadians(float deg)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deg</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Deindexify_" data-uid="Jolt.Physics.JoltNative.Deindexify*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Deindexify_System_ReadOnlySpan_Unity_Mathematics_float3__System_ReadOnlySpan_Jolt_Physics_IndexedTriangle__System_Span_Jolt_Physics_Triangle__" data-uid="Jolt.Physics.JoltNative.Deindexify(System.ReadOnlySpan{Unity.Mathematics.float3},System.ReadOnlySpan{Jolt.Physics.IndexedTriangle},System.Span{Jolt.Physics.Triangle})">
+    <span dir="auto">Deindexify(ReadOnlySpan&lt;float3&gt;, ReadOnlySpan&lt;IndexedTriangle&gt;, Span&lt;Triangle&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Inverse of Indexify: expand an indexed (vertices + indexed triangles) mesh back into a flat triangle list. Returns the number of triangles produced (truncated by capacity).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint Deindexify(ReadOnlySpan&lt;float3&gt; inVertices, ReadOnlySpan&lt;IndexedTriangle&gt; inIndexedTriangles, Span&lt;Triangle&gt; outTriangles)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inVertices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>inIndexedTriangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="native/Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>outTriangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="native/Jolt.Physics.Triangle.html">Triangle</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_DestroyFactory_" data-uid="Jolt.Physics.JoltNative.DestroyFactory*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_DestroyFactory" data-uid="Jolt.Physics.JoltNative.DestroyFactory">
+    <span dir="auto">DestroyFactory()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void DestroyFactory()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_EstimateCollisionResponse_" data-uid="Jolt.Physics.JoltNative.EstimateCollisionResponse*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_EstimateCollisionResponse_Jolt_Physics_Body_Jolt_Physics_Body_Jolt_Physics_ContactManifold__Jolt_Physics_CollisionEstimationResult__Jolt_Physics_ContactSettings__System_Single_System_UInt32_" data-uid="Jolt.Physics.JoltNative.EstimateCollisionResponse(Jolt.Physics.Body,Jolt.Physics.Body,Jolt.Physics.ContactManifold@,Jolt.Physics.CollisionEstimationResult@,Jolt.Physics.ContactSettings@,System.Single,System.UInt32)">
+    <span dir="auto">EstimateCollisionResponse(Body, Body, in ContactManifold, ref CollisionEstimationResult, in ContactSettings, float, uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>This function estimates the contact impulses and body velocity changes as a result of a collision. It can be used in the ContactListener::OnContactAdded to determine the strength of the collision to e.g. play a sound or trigger a particle system. This function is accurate when two bodies collide but will not be accurate when more than 2 bodies collide at the same time as it does not know about these other collisions. @param inBody1 Colliding body 1 @param inBody2 Colliding body 2 @param inManifold The collision manifold @param outResult A structure that contains the estimated contact and friction impulses and the resulting body velocities @param inContactSettings The contact settings for this contact @param inMinVelocityForRestitution Minimal velocity required for restitution to be applied (see PhysicsSettings::mMinVelocityForRestitution, Jolt default 1) @param inNumIterations Number of iterations to use for the impulse estimation (see PhysicsSettings::mNumVelocitySteps, Jolt default 10). If you set the number of iterations to 1 then no friction will be calculated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void EstimateCollisionResponse(Body body1, Body body2, in ContactManifold manifold, ref CollisionEstimationResult outResult, in ContactSettings contactSettings, float minVelocityForRestitution, uint numIterations)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body1</code> <a class="xref" href="native/Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>body2</code> <a class="xref" href="native/Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>manifold</code> <a class="xref" href="native/Jolt.Physics.ContactManifold.html">ContactManifold</a></dt>
+    <dd></dd>
+    <dt><code>outResult</code> <a class="xref" href="native/Jolt.Physics.CollisionEstimationResult.html">CollisionEstimationResult</a></dt>
+    <dd></dd>
+    <dt><code>contactSettings</code> <a class="xref" href="native/Jolt.Physics.ContactSettings.html">ContactSettings</a></dt>
+    <dd></dd>
+    <dt><code>minVelocityForRestitution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>numIterations</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_FromFloat_" data-uid="Jolt.Physics.JoltNative.FromFloat*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_FromFloat_System_Single_" data-uid="Jolt.Physics.JoltNative.FromFloat(System.Single)">
+    <span dir="auto">FromFloat(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static ushort FromFloat(float v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetBinaryVersion_" data-uid="Jolt.Physics.JoltNative.GetBinaryVersion*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetBinaryVersion" data-uid="Jolt.Physics.JoltNative.GetBinaryVersion">
+    <span dir="auto">GetBinaryVersion()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetBinaryVersion()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutFieldCount_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutFieldCount" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldCount">
+    <span dir="auto">GetLayoutFieldCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of (struct, field) rows in the runtime layout table</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetLayoutFieldCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutFieldName_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldName*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutFieldName_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldName(System.UInt32)">
+    <span dir="auto">GetLayoutFieldName(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>C field name of layout-table field row inIndex, null when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetLayoutFieldName(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutFieldOffset_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldOffset*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutFieldOffset_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldOffset(System.UInt32)">
+    <span dir="auto">GetLayoutFieldOffset(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>offsetof of layout-table field row inIndex as compiled into this library, UINT32_MAX when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetLayoutFieldOffset(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutFieldStruct_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldStruct*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutFieldStruct_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutFieldStruct(System.UInt32)">
+    <span dir="auto">GetLayoutFieldStruct(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>C struct name of layout-table field row inIndex, null when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetLayoutFieldStruct(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutStructAlign_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructAlign*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutStructAlign_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructAlign(System.UInt32)">
+    <span dir="auto">GetLayoutStructAlign(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>alignof of layout-table struct inIndex as compiled into this library, 0 when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetLayoutStructAlign(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutStructCount_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructCount*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutStructCount" data-uid="Jolt.Physics.JoltNative.GetLayoutStructCount">
+    <span dir="auto">GetLayoutStructCount()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of POD structs in the runtime layout table</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetLayoutStructCount()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutStructName_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructName*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutStructName_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructName(System.UInt32)">
+    <span dir="auto">GetLayoutStructName(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>C name of layout-table struct inIndex (e.g. &quot;JPH_ContactSettings&quot;), null when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetLayoutStructName(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_GetLayoutStructSize_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructSize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_GetLayoutStructSize_System_UInt32_" data-uid="Jolt.Physics.JoltNative.GetLayoutStructSize(System.UInt32)">
+    <span dir="auto">GetLayoutStructSize(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>sizeof of layout-table struct inIndex as compiled into this library, 0 when out of range</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint GetLayoutStructSize(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Indexify_" data-uid="Jolt.Physics.JoltNative.Indexify*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Indexify_System_ReadOnlySpan_Jolt_Physics_Triangle__System_Span_Unity_Mathematics_float3__System_Span_Jolt_Physics_IndexedTriangle__System_Single_" data-uid="Jolt.Physics.JoltNative.Indexify(System.ReadOnlySpan{Jolt.Physics.Triangle},System.Span{Unity.Mathematics.float3},System.Span{Jolt.Physics.IndexedTriangle},System.Single)">
+    <span dir="auto">Indexify(ReadOnlySpan&lt;Triangle&gt;, Span&lt;float3&gt;, Span&lt;IndexedTriangle&gt;, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint Indexify(ReadOnlySpan&lt;Triangle&gt; inTriangles, Span&lt;float3&gt; outVertices, Span&lt;IndexedTriangle&gt; outIndexedTriangles, float weldDistance)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>inTriangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="native/Jolt.Physics.Triangle.html">Triangle</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>outVertices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>outIndexedTriangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="native/Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>weldDistance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Initialize_" data-uid="Jolt.Physics.JoltNative.Initialize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Initialize" data-uid="Jolt.Physics.JoltNative.Initialize">
+    <span dir="auto">Initialize()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Initialize()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_IsDoublePrecision_" data-uid="Jolt.Physics.JoltNative.IsDoublePrecision*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_IsDoublePrecision" data-uid="Jolt.Physics.JoltNative.IsDoublePrecision">
+    <span dir="auto">IsDoublePrecision()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsDoublePrecision()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_IsInitialized_" data-uid="Jolt.Physics.JoltNative.IsInitialized*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_IsInitialized" data-uid="Jolt.Physics.JoltNative.IsInitialized">
+    <span dir="auto">IsInitialized()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsInitialized()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RadiansToDegrees_" data-uid="Jolt.Physics.JoltNative.RadiansToDegrees*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RadiansToDegrees_System_Single_" data-uid="Jolt.Physics.JoltNative.RadiansToDegrees(System.Single)">
+    <span dir="auto">RadiansToDegrees(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float RadiansToDegrees(float rad)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rad</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RayAABox_" data-uid="Jolt.Physics.JoltNative.RayAABox*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RayAABox_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single__System_Single__" data-uid="Jolt.Physics.JoltNative.RayAABox(Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single*,System.Single*)">
+    <span dir="auto">RayAABox(in float3, in float3, in float3, in float3, float*, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray vs axis-aligned box. Writes the entry/exit fractions, @return true if the ray intersects the box (outMin &lt;= outMax and outMax &gt;= 0).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool RayAABox(in float3 rayOrigin, in float3 rayDirection, in float3 boundsMin, in float3 boundsMax, float* outMin, float* outMax)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rayOrigin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rayDirection</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>boundsMin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>boundsMax</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outMin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+    <dt><code>outMax</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RayCapsule_" data-uid="Jolt.Physics.JoltNative.RayCapsule*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RayCapsule_Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_System_Single_" data-uid="Jolt.Physics.JoltNative.RayCapsule(Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single,System.Single)">
+    <span dir="auto">RayCapsule(in float3, in float3, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray vs origin-centered Y-axis-aligned capsule. @return hit fraction or FLT_MAX.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float RayCapsule(in float3 rayOrigin, in float3 rayDirection, float capsuleHalfHeight, float capsuleRadius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rayOrigin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rayDirection</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>capsuleHalfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>capsuleRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RayCylinder_" data-uid="Jolt.Physics.JoltNative.RayCylinder*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RayCylinder_Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_System_Single_" data-uid="Jolt.Physics.JoltNative.RayCylinder(Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single,System.Single)">
+    <span dir="auto">RayCylinder(in float3, in float3, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray vs origin-centered Y-axis-aligned cylinder. @return hit fraction or FLT_MAX.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float RayCylinder(in float3 rayOrigin, in float3 rayDirection, float cylinderHalfHeight, float cylinderRadius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rayOrigin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rayDirection</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>cylinderHalfHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>cylinderRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RaySphere_" data-uid="Jolt.Physics.JoltNative.RaySphere*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RaySphere_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_" data-uid="Jolt.Physics.JoltNative.RaySphere(Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single)">
+    <span dir="auto">RaySphere(in float3, in float3, in float3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray vs sphere centered at inSphereCenter. @return hit fraction or FLT_MAX if no hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float RaySphere(in float3 rayOrigin, in float3 rayDirection, in float3 sphereCenter, float sphereRadius)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rayOrigin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rayDirection</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>sphereCenter</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>sphereRadius</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RayTriangle_" data-uid="Jolt.Physics.JoltNative.RayTriangle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RayTriangle_Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.JoltNative.RayTriangle(Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">RayTriangle(in float3, in float3, in float3, in float3, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ray vs triangle (V0,V1,V2). @return hit fraction or FLT_MAX if no hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float RayTriangle(in float3 rayOrigin, in float3 rayDirection, in float3 v0, in float3 v1, in float3 v2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>rayOrigin</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>rayDirection</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>v0</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>v1</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>v2</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RegisterDefaultAllocator_" data-uid="Jolt.Physics.JoltNative.RegisterDefaultAllocator*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RegisterDefaultAllocator" data-uid="Jolt.Physics.JoltNative.RegisterDefaultAllocator">
+    <span dir="auto">RegisterDefaultAllocator()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RegisterDefaultAllocator()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_RegisterTypes_" data-uid="Jolt.Physics.JoltNative.RegisterTypes*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_RegisterTypes" data-uid="Jolt.Physics.JoltNative.RegisterTypes">
+    <span dir="auto">RegisterTypes()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RegisterTypes()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SetAllocators_" data-uid="Jolt.Physics.JoltNative.SetAllocators*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SetAllocators_Jolt_Physics_AllocateFunction_Jolt_Physics_ReallocateFunction_Jolt_Physics_FreeFunction_Jolt_Physics_AlignedAllocateFunction_Jolt_Physics_AlignedFreeFunction_" data-uid="Jolt.Physics.JoltNative.SetAllocators(Jolt.Physics.AllocateFunction,Jolt.Physics.ReallocateFunction,Jolt.Physics.FreeFunction,Jolt.Physics.AlignedAllocateFunction,Jolt.Physics.AlignedFreeFunction)">
+    <span dir="auto">SetAllocators(AllocateFunction, ReallocateFunction, FreeFunction, AlignedAllocateFunction, AlignedFreeFunction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetAllocators(AllocateFunction allocate, ReallocateFunction reallocate, FreeFunction free, AlignedAllocateFunction alignedAllocate, AlignedFreeFunction alignedFree)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>allocate</code> <a class="xref" href="native/Jolt.Physics.AllocateFunction.html">AllocateFunction</a></dt>
+    <dd></dd>
+    <dt><code>reallocate</code> <a class="xref" href="native/Jolt.Physics.ReallocateFunction.html">ReallocateFunction</a></dt>
+    <dd></dd>
+    <dt><code>free</code> <a class="xref" href="native/Jolt.Physics.FreeFunction.html">FreeFunction</a></dt>
+    <dd></dd>
+    <dt><code>alignedAllocate</code> <a class="xref" href="native/Jolt.Physics.AlignedAllocateFunction.html">AlignedAllocateFunction</a></dt>
+    <dd></dd>
+    <dt><code>alignedFree</code> <a class="xref" href="native/Jolt.Physics.AlignedFreeFunction.html">AlignedFreeFunction</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SetAssertFailedProc_" data-uid="Jolt.Physics.JoltNative.SetAssertFailedProc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SetAssertFailedProc_Jolt_Physics_AssertFailedProc_" data-uid="Jolt.Physics.JoltNative.SetAssertFailedProc(Jolt.Physics.AssertFailedProc)">
+    <span dir="auto">SetAssertFailedProc(AssertFailedProc)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetAssertFailedProc(AssertFailedProc proc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>proc</code> <a class="xref" href="native/Jolt.Physics.AssertFailedProc.html">AssertFailedProc</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SetAssertFailureHandler_" data-uid="Jolt.Physics.JoltNative.SetAssertFailureHandler*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SetAssertFailureHandler_System_Func_System_String_System_String_System_String_System_UInt32_System_Boolean__" data-uid="Jolt.Physics.JoltNative.SetAssertFailureHandler(System.Func{System.String,System.String,System.String,System.UInt32,System.Boolean})">
+    <span dir="auto">SetAssertFailureHandler(Func&lt;string, string, string, uint, bool&gt;?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Routes failed Jolt asserts to <code class="paramref">handler</code>. Asserts only exist in the debug library, so
+with the release library this does nothing. The handler gets the expression, the message, the source file
+and the line, and returns true to break into the native debugger. Pass null to remove it, which leaves
+Jolt's own assert behaviour in place.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetAssertFailureHandler(Func&lt;string, string, string, uint, bool&gt;? handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-5">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SetTraceHandler_" data-uid="Jolt.Physics.JoltNative.SetTraceHandler*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SetTraceHandler_System_Action_System_String__" data-uid="Jolt.Physics.JoltNative.SetTraceHandler(System.Action{System.String})">
+    <span dir="auto">SetTraceHandler(Action&lt;string&gt;?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Routes Jolt's trace messages to <code class="paramref">handler</code>, for example Debug.Log. Pass null to stop
+receiving them. Messages longer than 1023 characters are cut off.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetTraceHandler(Action&lt;string&gt;? handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SetTraceProc_" data-uid="Jolt.Physics.JoltNative.SetTraceProc*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SetTraceProc_Jolt_Physics_TraceProc_" data-uid="Jolt.Physics.JoltNative.SetTraceProc(Jolt.Physics.TraceProc)">
+    <span dir="auto">SetTraceProc(TraceProc)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetTraceProc(TraceProc proc)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>proc</code> <a class="xref" href="native/Jolt.Physics.TraceProc.html">TraceProc</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Shutdown_" data-uid="Jolt.Physics.JoltNative.Shutdown*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Shutdown" data-uid="Jolt.Physics.JoltNative.Shutdown">
+    <span dir="auto">Shutdown()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Shutdown()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Sin_" data-uid="Jolt.Physics.JoltNative.Sin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Sin_System_Single_" data-uid="Jolt.Physics.JoltNative.Sin(System.Single)">
+    <span dir="auto">Sin(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Sin(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SizeOfRMat44_" data-uid="Jolt.Physics.JoltNative.SizeOfRMat44*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SizeOfRMat44" data-uid="Jolt.Physics.JoltNative.SizeOfRMat44">
+    <span dir="auto">SizeOfRMat44()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint SizeOfRMat44()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_SizeOfRVec3_" data-uid="Jolt.Physics.JoltNative.SizeOfRVec3*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_SizeOfRVec3" data-uid="Jolt.Physics.JoltNative.SizeOfRVec3">
+    <span dir="auto">SizeOfRVec3()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint SizeOfRVec3()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_Tan_" data-uid="Jolt.Physics.JoltNative.Tan*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_Tan_System_Single_" data-uid="Jolt.Physics.JoltNative.Tan(System.Single)">
+    <span dir="auto">Tan(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Tan(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_ToFloat_" data-uid="Jolt.Physics.JoltNative.ToFloat*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_ToFloat_System_UInt16_" data-uid="Jolt.Physics.JoltNative.ToFloat(System.UInt16)">
+    <span dir="auto">ToFloat(ushort)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float ToFloat(ushort v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_JoltNative_UnregisterTypes_" data-uid="Jolt.Physics.JoltNative.UnregisterTypes*" data-overload></a>
+
+  <h3 id="Jolt_Physics_JoltNative_UnregisterTypes" data-uid="Jolt.Physics.JoltNative.UnregisterTypes">
+    <span dir="auto">UnregisterTypes()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void UnregisterTypes()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

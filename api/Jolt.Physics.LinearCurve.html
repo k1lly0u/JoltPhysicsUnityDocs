@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct LinearCurve | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct LinearCurve | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Borrowed-only, non-copyable layout POD. Mirrors a Jolt class that owns heap containers (JPH::Array&amp;lt;T&amp;gt; == std::vector). Scalar fields are safe to read/write through a borrowed pointer; the embedded JPH_Array members are opaque and reached only through the JPH_LinearCurve_* accessor functions.  Never construct, zero-init, assign, return or pass an instance by value — that would shallow-copy the embedded std::vector pointers (double-free / use-after-free). The only valid pointers come from Jolt-owned parents (e.g. JPH_WheeledVehicleControllerSettings_GetEngine); always project as T* / ref T / in T. Layout asserted in JoltCAPI-Layout.cpp.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.LinearCurve">
+
+
+
+  <h1 id="Jolt_Physics_LinearCurve" data-uid="Jolt.Physics.LinearCurve" class="text-break">
+    <span dir="auto">Struct LinearCurve</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p><b>Borrowed-only, non-copyable layout POD.</b> Mirrors a Jolt class that owns
+heap containers (<code>JPH::Array&lt;T&gt;</code> == <code>std::vector</code>). Scalar fields
+are safe to read/write through a borrowed pointer; the embedded
+<code>JPH_Array</code> members are opaque and reached only through the
+<code>JPH_LinearCurve_*</code> accessor functions.</p>
+<p>
+<b>Never</b> construct, zero-init, assign, return or pass an instance by value —
+that would shallow-copy the embedded <code>std::vector</code> pointers (double-free /
+use-after-free). The only valid pointers come from Jolt-owned parents (e.g.
+<code>JPH_WheeledVehicleControllerSettings_GetEngine</code>); always project as
+<code>T*</code> / <code>ref T</code> / <code>in T</code>. Layout asserted in <code>JoltCAPI-Layout.cpp</code>.
+</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public struct LinearCurve</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_LinearCurve_AddPoint_" data-uid="Jolt.Physics.LinearCurve.AddPoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_AddPoint_System_Single_System_Single_" data-uid="Jolt.Physics.LinearCurve.AddPoint(System.Single,System.Single)">
+    <span dir="auto">AddPoint(float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add a point to the curve. Points must be inserted in ascending X or Sort() needs to be called when all points have been added.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddPoint(float x, float y)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_Clear_" data-uid="Jolt.Physics.LinearCurve.Clear*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_Clear" data-uid="Jolt.Physics.LinearCurve.Clear">
+    <span dir="auto">Clear()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all points</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_FromAnimationCurve_" data-uid="Jolt.Physics.LinearCurve.FromAnimationCurve*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_FromAnimationCurve_UnityEngine_AnimationCurve_System_Int32_System_Nullable_System_Single__System_Nullable_System_Single__" data-uid="Jolt.Physics.LinearCurve.FromAnimationCurve(UnityEngine.AnimationCurve,System.Int32,System.Nullable{System.Single},System.Nullable{System.Single})">
+    <span dir="auto">FromAnimationCurve(AnimationCurve, int, float?, float?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replaces this curve's points with uniformly spaced samples of a Unity
+<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/animationcurve">AnimationCurve</a> from <code class="paramref">minX</code> to <code class="paramref">maxX</code>.
+Jolt's <code>LinearCurve</code> is piecewise linear and cannot represent Unity's cubic
+Hermite segments exactly, so the shape between keyframes is rebuilt from the samples.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void FromAnimationCurve(AnimationCurve curve, int samples = 32, float? minX = null, float? maxX = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>curve</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/animationcurve">AnimationCurve</a></dt>
+    <dd><p>Source curve. Must be non-null and have at least one key.</p>
+</dd>
+    <dt><code>samples</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>Number of samples, at least 2. The default of 32 suits typical vehicle torque and
+friction curves. Raise it toward 64 or more if the source has sharp features such as
+sudden drops or narrow notches. 16 is fine for tame curves.</p>
+</dd>
+    <dt><code>minX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd><p>Inclusive domain start. Defaults to the first key's time.</p>
+</dd>
+    <dt><code>maxX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+    <dd><p>Inclusive domain end. Defaults to the last key's time.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="Jolt_Physics_LinearCurve_FromAnimationCurve_UnityEngine_AnimationCurve_System_Int32_System_Nullable_System_Single__System_Nullable_System_Single___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Must be called through a borrowed pointer such as <code>engineSettings.GetNormalizedTorque()</code>.
+See the contract on the generated <code>LinearCurve</code> type. Each <code>AddPoint</code> is one
+P/Invoke, so 32 samples cost 33 transitions with the <code>Clear</code> call. That is a setup cost
+only and not on the simulation hot path.</p>
+</div>
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetMaxX_" data-uid="Jolt.Physics.LinearCurve.GetMaxX*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetMaxX" data-uid="Jolt.Physics.LinearCurve.GetMaxX">
+    <span dir="auto">GetMaxX()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the highest X value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetMaxX()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetMinX_" data-uid="Jolt.Physics.LinearCurve.GetMinX*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetMinX" data-uid="Jolt.Physics.LinearCurve.GetMinX">
+    <span dir="auto">GetMinX()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the lowest X value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetMinX()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetNumPoints_" data-uid="Jolt.Physics.LinearCurve.GetNumPoints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetNumPoints" data-uid="Jolt.Physics.LinearCurve.GetNumPoints">
+    <span dir="auto">GetNumPoints()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of points on the curve</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumPoints()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetPoint_" data-uid="Jolt.Physics.LinearCurve.GetPoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetPoint_System_UInt32_System_Single__System_Single__" data-uid="Jolt.Physics.LinearCurve.GetPoint(System.UInt32,System.Single*,System.Single*)">
+    <span dir="auto">GetPoint(uint, float*, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the X/Y of the point at index (&lt; GetNumPoints). Any out pointer may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void GetPoint(uint index, float* outX, float* outY)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>outX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+    <dt><code>outY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetPointsData_" data-uid="Jolt.Physics.LinearCurve.GetPointsData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetPointsData_System_UInt32__" data-uid="Jolt.Physics.LinearCurve.GetPointsData(System.UInt32*)">
+    <span dir="auto">GetPointsData(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Zero-copy borrowed pointer to the curve's points array (count via outCount, nullable). The pointer is invalidated by any mutation that may reallocate the array (AddPoint / SetPoints / Clear / Reserve / RemovePoint / RestoreBinaryState). Returns null with count == 0 when the curve is empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public LinearCurvePoint* GetPointsData(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.LinearCurvePoint.html">LinearCurvePoint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_GetValue_" data-uid="Jolt.Physics.LinearCurve.GetValue*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_GetValue_System_Single_" data-uid="Jolt.Physics.LinearCurve.GetValue(System.Single)">
+    <span dir="auto">GetValue(float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sample (interpolate) the Y value on the curve at the given X value</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetValue(float x)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_RemovePoint_" data-uid="Jolt.Physics.LinearCurve.RemovePoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_RemovePoint_System_UInt32_" data-uid="Jolt.Physics.LinearCurve.RemovePoint(System.UInt32)">
+    <span dir="auto">RemovePoint(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove the point at index (&lt; GetNumPoints), shifting later points down by one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RemovePoint(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_Reserve_" data-uid="Jolt.Physics.LinearCurve.Reserve*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_Reserve_System_UInt32_" data-uid="Jolt.Physics.LinearCurve.Reserve(System.UInt32)">
+    <span dir="auto">Reserve(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reserve memory for inNumPoints points</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Reserve(uint numPoints)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>numPoints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_RestoreBinaryState_" data-uid="Jolt.Physics.LinearCurve.RestoreBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_RestoreBinaryState_Jolt_Physics_StreamIn_" data-uid="Jolt.Physics.LinearCurve.RestoreBinaryState(Jolt.Physics.StreamIn)">
+    <span dir="auto">RestoreBinaryState(StreamIn)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restore the state of this object from inStream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void RestoreBinaryState(StreamIn stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="native/Jolt.Physics.StreamIn.html">StreamIn</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_SaveBinaryState_" data-uid="Jolt.Physics.LinearCurve.SaveBinaryState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_SaveBinaryState_Jolt_Physics_StreamOut_" data-uid="Jolt.Physics.LinearCurve.SaveBinaryState(Jolt.Physics.StreamOut)">
+    <span dir="auto">SaveBinaryState(StreamOut)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Saves the state of this object in binary form to inStream.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SaveBinaryState(StreamOut stream)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="native/Jolt.Physics.StreamOut.html">StreamOut</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_SetPoint_" data-uid="Jolt.Physics.LinearCurve.SetPoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_SetPoint_System_UInt32_System_Single_System_Single_" data-uid="Jolt.Physics.LinearCurve.SetPoint(System.UInt32,System.Single,System.Single)">
+    <span dir="auto">SetPoint(uint, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Edit the X/Y of an existing point at index (&lt; GetNumPoints). Does not re-sort.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetPoint(uint index, float x, float y)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_SetPoints_" data-uid="Jolt.Physics.LinearCurve.SetPoints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_SetPoints_System_ReadOnlySpan_Jolt_Physics_LinearCurvePoint__" data-uid="Jolt.Physics.LinearCurve.SetPoints(System.ReadOnlySpan{Jolt.Physics.LinearCurvePoint})">
+    <span dir="auto">SetPoints(ReadOnlySpan&lt;LinearCurvePoint&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace ALL points on the curve in one call. points may be null iff count == 0. Does not re-sort (call JPH_LinearCurve_Sort if the input is not ascending X).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetPoints(ReadOnlySpan&lt;LinearCurvePoint&gt; points)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>points</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="native/Jolt.Physics.LinearCurvePoint.html">LinearCurvePoint</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_LinearCurve_Sort_" data-uid="Jolt.Physics.LinearCurve.Sort*" data-overload></a>
+
+  <h3 id="Jolt_Physics_LinearCurve_Sort" data-uid="Jolt.Physics.LinearCurve.Sort">
+    <span dir="auto">Sort()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Sort the points on X ascending</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Sort()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

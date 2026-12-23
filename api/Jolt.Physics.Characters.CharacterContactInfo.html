@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct CharacterContactInfo | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct CharacterContactInfo | Jolt Physics for Unity ">
+      
+      <meta name="description" content="A contact between a virtual character and a body or another virtual character, in Unity types. Wraps Jolt&#39;s CharacterContact, which  returns.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Characters.CharacterContactInfo">
+
+
+
+  <h1 id="Jolt_Physics_Characters_CharacterContactInfo" data-uid="Jolt.Physics.Characters.CharacterContactInfo" class="text-break">
+    <span dir="auto">Struct CharacterContactInfo</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a>.<a class="xref" href="Jolt.Physics.Characters.html">Characters</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A contact between a virtual character and a body or another virtual character, in Unity types. Wraps Jolt's
+<code>CharacterContact</code>, which <a class="xref" href="Jolt.Physics.Characters.CharacterContactInfo.html#Jolt_Physics_Characters_CharacterContactInfo_Raw">Raw</a> returns.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/characters.html">Characters</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly struct CharacterContactInfo</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo__ctor_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo__ctor_Jolt_Physics_CharacterContact__" data-uid="Jolt.Physics.Characters.CharacterContactInfo.#ctor(Jolt.Physics.CharacterContact@)">
+    <span dir="auto">CharacterContactInfo(in CharacterContact)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Wraps a Jolt contact so it can be read with Unity types.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterContactInfo(in CharacterContact raw)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>raw</code> <a class="xref" href="native/Jolt.Physics.CharacterContact.html">CharacterContact</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Body_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Body*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Body" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Body">
+    <span dir="auto">Body</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The other body's component. Null for characters and for bodies created without a component. Main thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsBody Body { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_BodyID_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.BodyID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_BodyID" data-uid="Jolt.Physics.Characters.CharacterContactInfo.BodyID">
+    <span dir="auto">BodyID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The body that was hit. Invalid when <a class="xref" href="Jolt.Physics.Characters.CharacterContactInfo.html#Jolt_Physics_Characters_CharacterContactInfo_IsCharacter">IsCharacter</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID BodyID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_CanPushCharacter_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.CanPushCharacter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_CanPushCharacter" data-uid="Jolt.Physics.Characters.CharacterContactInfo.CanPushCharacter">
+    <span dir="auto">CanPushCharacter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the velocity of the contact point is allowed to push the character, such as a moving platform.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanPushCharacter { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_CharacterID_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.CharacterID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_CharacterID" data-uid="Jolt.Physics.Characters.CharacterContactInfo.CharacterID">
+    <span dir="auto">CharacterID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The virtual character that was hit. Invalid for body contacts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterID CharacterID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CharacterID.html">CharacterID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Distance_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Distance*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Distance" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Distance">
+    <span dir="auto">Distance</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Distance to the contact. 0 or less is touching, more is a predictive contact.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Distance { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Fraction_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Fraction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Fraction" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Fraction">
+    <span dir="auto">Fraction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fraction along the movement where the contact happened.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Fraction { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_HadCollision_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.HadCollision*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_HadCollision" data-uid="Jolt.Physics.Characters.CharacterContactInfo.HadCollision">
+    <span dir="auto">HadCollision</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the character really collided with this contact. A predictive contact that never turned into a real one stays false.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HadCollision { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_IsBackFacing_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsBackFacing*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_IsBackFacing" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsBackFacing">
+    <span dir="auto">IsBackFacing</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the contact came from the back face of a triangle or shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBackFacing { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_IsCharacter_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsCharacter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_IsCharacter" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsCharacter">
+    <span dir="auto">IsCharacter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the contact is with another virtual character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsCharacter { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_IsSensor_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsSensor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_IsSensor" data-uid="Jolt.Physics.Characters.CharacterContactInfo.IsSensor">
+    <span dir="auto">IsSensor</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the other body is a sensor, which is Jolt's trigger.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSensor { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_MotionType_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.MotionType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_MotionType" data-uid="Jolt.Physics.Characters.CharacterContactInfo.MotionType">
+    <span dir="auto">MotionType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Motion type of the other body. Jolt uses it to decide which contact wins when several compete.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotionType MotionType { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.MotionType.html">MotionType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Normal_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Normal*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Normal" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Normal">
+    <span dir="auto">Normal</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Contact normal, pointing from the other object toward the character like ControllerColliderHit.normal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 Normal { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_OtherCharacter_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.OtherCharacter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_OtherCharacter" data-uid="Jolt.Physics.Characters.CharacterContactInfo.OtherCharacter">
+    <span dir="auto">OtherCharacter</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The other character's component when <a class="xref" href="Jolt.Physics.Characters.CharacterContactInfo.html#Jolt_Physics_Characters_CharacterContactInfo_IsCharacter">IsCharacter</a>. Main thread.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsCharacterVirtual OtherCharacter { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Point_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Point*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Point" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Point">
+    <span dir="auto">Point</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World-space contact point.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 Point { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_PointVelocity_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.PointVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_PointVelocity" data-uid="Jolt.Physics.Characters.CharacterContactInfo.PointVelocity">
+    <span dir="auto">PointVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Velocity of the other object at the contact point.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 PointVelocity { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_Raw_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Raw*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_Raw" data-uid="Jolt.Physics.Characters.CharacterContactInfo.Raw">
+    <span dir="auto">Raw</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Jolt contact as passed by the native callback.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterContact Raw { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.CharacterContact.html">CharacterContact</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_SubShapeID_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.SubShapeID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_SubShapeID" data-uid="Jolt.Physics.Characters.CharacterContactInfo.SubShapeID">
+    <span dir="auto">SubShapeID</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The sub shape of the body or character that was hit.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SubShapeID SubShapeID { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_SurfaceNormal_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.SurfaceNormal*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_SurfaceNormal" data-uid="Jolt.Physics.Characters.CharacterContactInfo.SurfaceNormal">
+    <span dir="auto">SurfaceNormal</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Surface normal at the contact, flipped for back faces.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 SurfaceNormal { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_UserData_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.UserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_UserData" data-uid="Jolt.Physics.Characters.CharacterContactInfo.UserData">
+    <span dir="auto">UserData</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>User data of the other body or character.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong UserData { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_CharacterContactInfo_WasDiscarded_" data-uid="Jolt.Physics.Characters.CharacterContactInfo.WasDiscarded*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_CharacterContactInfo_WasDiscarded" data-uid="Jolt.Physics.Characters.CharacterContactInfo.WasDiscarded">
+    <span dir="auto">WasDiscarded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the contact was ignored, either because the validate callback rejected it or because the other body is a sensor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool WasDiscarded { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

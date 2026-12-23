@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct PhysicsTraceBuilder | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct PhysicsTraceBuilder | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Fluent builder for a single trace against the Jolt physics world. Construct it with , , , ,  or the PhysicsTrace.Overlap* methods. Chain filters such as , , , , , , ,  and , then call  for the closest hit or  for every hit. It is meant to be written inline at the call site, for example PhysicsTrace.Sphere(start, end, 0.5f).IgnoreGameObject(go).Run(). The struct is mutable and instance methods return this, so the fluent chain does not allocate per call. The only allocation is the ignore list, which is created when the first ignore method is called.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.PhysicsTraceBuilder">
+
+
+
+  <h1 id="Jolt_Physics_PhysicsTraceBuilder" data-uid="Jolt.Physics.PhysicsTraceBuilder" class="text-break">
+    <span dir="auto">Struct PhysicsTraceBuilder</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Fluent builder for a single trace against the Jolt physics world. Construct it with
+<a class="xref" href="Jolt.Physics.PhysicsTrace.html#Jolt_Physics_PhysicsTrace_Ray_UnityEngine_Vector3_UnityEngine_Vector3_">Ray(Vector3, Vector3)</a>, <a class="xref" href="Jolt.Physics.PhysicsTrace.html#Jolt_Physics_PhysicsTrace_Sphere_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_">Sphere(Vector3, Vector3, float)</a>,
+<a class="xref" href="Jolt.Physics.PhysicsTrace.html#Jolt_Physics_PhysicsTrace_Box_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_">Box(Vector3, Vector3, Vector3, Quaternion)</a>, <a class="xref" href="Jolt.Physics.PhysicsTrace.html#Jolt_Physics_PhysicsTrace_Capsule_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_">Capsule(Vector3, Vector3, float, float, Quaternion)</a>,
+<a class="xref" href="Jolt.Physics.PhysicsTrace.html#Jolt_Physics_PhysicsTrace_Cylinder_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_UnityEngine_Quaternion_">Cylinder(Vector3, Vector3, float, float, Quaternion)</a> or the <code>PhysicsTrace.Overlap*</code> methods. Chain filters such as
+<a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_WithLayers_Jolt_Physics_ObjectLayer___">WithLayers(params ObjectLayer[])</a>, <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_WithLayerMask_Jolt_Physics_JoltLayerMask_">WithLayerMask(JoltLayerMask)</a>, <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObject_UnityEngine_GameObject_">IgnoreGameObject(GameObject)</a>,
+<a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObjectHierarchy_UnityEngine_GameObject_">IgnoreGameObjectHierarchy(GameObject)</a>, <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreBody_Jolt_Physics_PhysicsBody_">IgnoreBody(PhysicsBody)</a>, <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreShape_Jolt_Physics_PhysicsShape_">IgnoreShape(PhysicsShape)</a>,
+<a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_WithShapeFilter_System_Func_Jolt_Physics_PhysicsShape_System_Boolean__">WithShapeFilter(Func&lt;PhysicsShape, bool&gt;)</a>, <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreTriggers">IgnoreTriggers()</a> and <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_WithTriggerInteraction_Jolt_Physics_JoltQueryTriggerInteraction_">WithTriggerInteraction(JoltQueryTriggerInteraction)</a>, then
+call <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_Run">Run()</a> for the closest hit or <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_RunAll_System_Span_Jolt_Physics_TraceResult__">RunAll(Span&lt;TraceResult&gt;)</a> for every hit.</p>
+<p>It is meant to be written inline at the call site, for example
+<code>PhysicsTrace.Sphere(start, end, 0.5f).IgnoreGameObject(go).Run()</code>.
+The struct is mutable and instance methods return <code>this</code>, so the fluent chain does not allocate
+per call. The only allocation is the ignore list, which is created when the first ignore method is called.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/queries-and-layers.html">Queries and layers</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public struct PhysicsTraceBuilder</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_Any_" data-uid="Jolt.Physics.PhysicsTraceBuilder.Any*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_Any" data-uid="Jolt.Physics.PhysicsTraceBuilder.Any">
+    <span dir="auto">Any()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the trace and reports whether anything was hit or overlapping. This is the cheapest option when
+you only need a bool, because overlaps stop at the first contact.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Any()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_IgnoreBody_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_IgnoreBody_Jolt_Physics_PhysicsBody_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreBody(Jolt.Physics.PhysicsBody)">
+    <span dir="auto">IgnoreBody(PhysicsBody)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ignore a specific body. Does nothing when <code class="paramref">body</code> is null or has no native body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder IgnoreBody(PhysicsBody body)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body</code> <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObject_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreGameObject*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObject_UnityEngine_GameObject_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreGameObject(UnityEngine.GameObject)">
+    <span dir="auto">IgnoreGameObject(GameObject)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ignore every <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a> and <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a> directly on
+<code class="paramref">go</code>. A shape with no body on its own GameObject is resolved to its
+owning body by walking up the transform hierarchy, or to its own static body when it
+is an implicit static collider. Does nothing when <code class="paramref">go</code> is null or hosts no bodies or
+shapes. A common use is <code>IgnoreGameObject(gameObject)</code> to exclude the caller from its own trace.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder IgnoreGameObject(GameObject go)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>go</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObjectHierarchy_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreGameObjectHierarchy*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObjectHierarchy_UnityEngine_GameObject_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreGameObjectHierarchy(UnityEngine.GameObject)">
+    <span dir="auto">IgnoreGameObjectHierarchy(GameObject)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ignore every <a class="xref" href="Jolt.Physics.PhysicsBody.html">PhysicsBody</a> and <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a> on
+<code class="paramref">root</code> and all of its active or inactive descendants. For each shape that has no body
+on its own GameObject, the owning body is found by walking up the transform hierarchy and is ignored too.
+Implicit static colliders, which are shapes with no body, under <code class="paramref">root</code> are ignored as
+well. Use it to exclude a whole rig in one call, such as a player with held items, a vehicle with its
+wheels, a ragdoll or compound sub-shapes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder IgnoreGameObjectHierarchy(GameObject root)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>root</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_IgnoreShape_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_IgnoreShape_Jolt_Physics_PhysicsShape_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreShape(Jolt.Physics.PhysicsShape)">
+    <span dir="auto">IgnoreShape(PhysicsShape)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ignore one shape and everything under it, through Jolt's ShapeFilter. On a compound, which is a body with
+child shapes or a <a class="xref" href="Jolt.Physics.CompoundPhysicsShape.html">CompoundPhysicsShape</a>, only that child is skipped and the body's other
+children can still be hit. Passing the body's own outermost shape skips the whole body. To skip whole
+bodies cheaply, prefer <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreBody_Jolt_Physics_PhysicsBody_">IgnoreBody(PhysicsBody)</a> or <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreGameObject_UnityEngine_GameObject_">IgnoreGameObject(GameObject)</a>, which filter natively
+without calling back into C#. Does nothing when <code class="paramref">shape</code> is null or has not built its
+native shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder IgnoreShape(PhysicsShape shape)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>shape</code> <a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_IgnoreTriggers_" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreTriggers*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_IgnoreTriggers" data-uid="Jolt.Physics.PhysicsTraceBuilder.IgnoreTriggers">
+    <span dir="auto">IgnoreTriggers()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Skip sensor or trigger bodies for this trace. By default they are included, as in Jolt's native CastRay,
+CastShape and CollideShape. This matches Unity's <code>QueryTriggerInteraction.Ignore</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder IgnoreTriggers()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_Run_" data-uid="Jolt.Physics.PhysicsTraceBuilder.Run*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_Run" data-uid="Jolt.Physics.PhysicsTraceBuilder.Run">
+    <span dir="auto">Run()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the trace and returns the closest hit. Check <a class="xref" href="Jolt.Physics.TraceResult.html#Jolt_Physics_TraceResult_Hit">Hit</a>.
+Overlap kinds have no closest hit, so they return the deepest overlap with its contact point, normal and
+penetration depth. Use <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_Any">Any()</a> for a bool, or <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_RunAll_System_Span_Jolt_Physics_TraceResult__">RunAll(Span&lt;TraceResult&gt;)</a> to collect every
+overlapping shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TraceResult Run()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.TraceResult.html">TraceResult</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_RunAll_" data-uid="Jolt.Physics.PhysicsTraceBuilder.RunAll*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_RunAll_System_Span_Jolt_Physics_TraceResult__" data-uid="Jolt.Physics.PhysicsTraceBuilder.RunAll(System.Span{Jolt.Physics.TraceResult})">
+    <span dir="auto">RunAll(Span&lt;TraceResult&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Executes the trace and writes every hit into <code class="paramref">results</code>, nearest first,
+returning the count written. Hits past the span's length are dropped. Overlap kinds write one result per
+body and shape with the contact point, normal and penetration depth.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int RunAll(Span&lt;TraceResult&gt; results)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>results</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="Jolt.Physics.TraceResult.html">TraceResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_WithLayerMask_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayerMask*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_WithLayerMask_Jolt_Physics_JoltLayerMask_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayerMask(Jolt.Physics.JoltLayerMask)">
+    <span dir="auto">WithLayerMask(JoltLayerMask)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restrict the trace to a layer mask where bit N selects object layer N. Build one with
+<a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_GetMask_System_String___">GetMask(params string[])</a> or pass an <code>int</code>. Convert a Unity <code>LayerMask</code> with
+<a class="xref" href="Jolt.Physics.JoltLayerMask.html#Jolt_Physics_JoltLayerMask_FromLayerMask_UnityEngine_LayerMask_">FromLayerMask(LayerMask)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder WithLayerMask(JoltLayerMask layerMask)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>layerMask</code> <a class="xref" href="Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_WithLayers_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayers*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_WithLayers_Jolt_Physics_ObjectLayer_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayers(Jolt.Physics.ObjectLayer)">
+    <span dir="auto">WithLayers(ObjectLayer)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restrict the trace to one object layer without allocating a params array.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder WithLayers(ObjectLayer layer)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>layer</code> <a class="xref" href="native/Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_WithLayers_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayers*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_WithLayers_Jolt_Physics_ObjectLayer___" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithLayers(Jolt.Physics.ObjectLayer[])">
+    <span dir="auto">WithLayers(params ObjectLayer[])</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restrict the trace to the given object layers.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder WithLayers(params ObjectLayer[] layers)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>layers</code> <a class="xref" href="native/Jolt.Physics.ObjectLayer.html">ObjectLayer</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_WithShapeFilter_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithShapeFilter*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_WithShapeFilter_System_Func_Jolt_Physics_PhysicsShape_System_Boolean__" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithShapeFilter(System.Func{Jolt.Physics.PhysicsShape,System.Boolean})">
+    <span dir="auto">WithShapeFilter(Func&lt;PhysicsShape, bool&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Only report shapes for which <code class="paramref">predicate</code> returns true. Null removes the predicate, and a
+second call replaces the first. It runs inside Jolt's ShapeFilter, which asks at every level of a body's
+shape tree, so the predicate sees the outermost shape of a body first and then each compound child.
+Returning false skips that shape and everything under it. Shapes not built by a
+<a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a> component, such as bodies created in code, always pass. It runs on the main
+thread during the query, so keep it cheap and do not run another query from inside it. Combines with
+layer, body and <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html#Jolt_Physics_PhysicsTraceBuilder_IgnoreShape_Jolt_Physics_PhysicsShape_">IgnoreShape(PhysicsShape)</a> filters.</p>
+<p>For example <code>PhysicsTrace.Ray(a, b).WithShapeFilter(s =&gt; !s.CompareTag("Glass")).Run()</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder WithShapeFilter(Func&lt;PhysicsShape, bool&gt; predicate)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>predicate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Jolt.Physics.PhysicsShape.html">PhysicsShape</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsTraceBuilder_WithTriggerInteraction_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithTriggerInteraction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsTraceBuilder_WithTriggerInteraction_Jolt_Physics_JoltQueryTriggerInteraction_" data-uid="Jolt.Physics.PhysicsTraceBuilder.WithTriggerInteraction(Jolt.Physics.JoltQueryTriggerInteraction)">
+    <span dir="auto">WithTriggerInteraction(JoltQueryTriggerInteraction)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unity-style trigger choice. <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html#Jolt_Physics_JoltQueryTriggerInteraction_UseGlobal">UseGlobal</a> reads <a class="xref" href="Jolt.Physics.JoltPhysics.html#Jolt_Physics_JoltPhysics_queriesHitTriggers">queriesHitTriggers</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsTraceBuilder WithTriggerInteraction(JoltQueryTriggerInteraction queryTriggerInteraction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>queryTriggerInteraction</code> <a class="xref" href="Jolt.Physics.JoltQueryTriggerInteraction.html">JoltQueryTriggerInteraction</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

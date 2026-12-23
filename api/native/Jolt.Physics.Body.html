@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Struct Body | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Struct Body | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Transient, non-owning view of a body. Only valid inside a BodyLockRead/BodyLockWrite scope (or callback) — the C# ref-struct constraint prevents storing one in a field, boxing it, capturing it in a lambda, or letting it escape the scope it was obtained in.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.Body">
+
+
+
+  <h1 id="Jolt_Physics_Body" data-uid="Jolt.Physics.Body" class="text-break">
+    <span dir="auto">Struct Body</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Transient, non-owning view of a body. Only valid inside a <code>BodyLockRead</code>/<code>BodyLockWrite</code> scope (or callback) — the C# ref-struct constraint prevents storing one in a field, boxing it, capturing it in a lambda, or letting it escape the scope it was obtained in.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public readonly ref struct Body</code></pre>
+  </div>
+
+
+
+
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_Body_AllowSleeping_" data-uid="Jolt.Physics.Body.AllowSleeping*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AllowSleeping" data-uid="Jolt.Physics.Body.AllowSleeping">
+    <span dir="auto">AllowSleeping</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>If this body can go to sleep. Note that disabling sleeping on a sleeping object wakes it up.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllowSleeping { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AngularVelocity_" data-uid="Jolt.Physics.Body.AngularVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AngularVelocity" data-uid="Jolt.Physics.Body.AngularVelocity">
+    <span dir="auto">AngularVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get world space angular velocity of the center of mass (unit: rad/s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 AngularVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ApplyGyroscopicForce_" data-uid="Jolt.Physics.Body.ApplyGyroscopicForce*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ApplyGyroscopicForce" data-uid="Jolt.Physics.Body.ApplyGyroscopicForce">
+    <span dir="auto">ApplyGyroscopicForce</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if the gyroscopic force is being applied for this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ApplyGyroscopicForce { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_CollideKinematicVsNonDynamic_" data-uid="Jolt.Physics.Body.CollideKinematicVsNonDynamic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_CollideKinematicVsNonDynamic" data-uid="Jolt.Physics.Body.CollideKinematicVsNonDynamic">
+    <span dir="auto">CollideKinematicVsNonDynamic</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if kinematic objects can generate contact points against other kinematic or static objects.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CollideKinematicVsNonDynamic { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_CollisionGroup_" data-uid="Jolt.Physics.Body.CollisionGroup*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_CollisionGroup" data-uid="Jolt.Physics.Body.CollisionGroup">
+    <span dir="auto">CollisionGroup</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the collision group of a body (copied out as a POD)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CollisionGroup CollisionGroup { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="../Jolt.Physics.CollisionGroup.html">CollisionGroup</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_EnhancedInternalEdgeRemoval_" data-uid="Jolt.Physics.Body.EnhancedInternalEdgeRemoval*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_EnhancedInternalEdgeRemoval" data-uid="Jolt.Physics.Body.EnhancedInternalEdgeRemoval">
+    <span dir="auto">EnhancedInternalEdgeRemoval</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if enhanced internal edge removal is turned on</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool EnhancedInternalEdgeRemoval { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_Friction_" data-uid="Jolt.Physics.Body.Friction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_Friction" data-uid="Jolt.Physics.Body.Friction">
+    <span dir="auto">Friction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Friction (dimensionless number, usually between 0 and 1, 0 = no friction, 1 = friction force equals force that presses the two bodies together). Note that bodies can have negative friction but the combined friction (see PhysicsSystem::SetCombineFriction) should never go below zero.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Friction { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_Handle_" data-uid="Jolt.Physics.Body.Handle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_Handle" data-uid="Jolt.Physics.Body.Handle">
+    <span dir="auto">Handle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public nint Handle { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_LinearVelocity_" data-uid="Jolt.Physics.Body.LinearVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_LinearVelocity" data-uid="Jolt.Physics.Body.LinearVelocity">
+    <span dir="auto">LinearVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get world space linear velocity of the center of mass (unit: m/s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 LinearVelocity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_MotionType_" data-uid="Jolt.Physics.Body.MotionType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_MotionType" data-uid="Jolt.Physics.Body.MotionType">
+    <span dir="auto">MotionType</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the bodies motion type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotionType MotionType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotionType.html">MotionType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_Restitution_" data-uid="Jolt.Physics.Body.Restitution*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_Restitution" data-uid="Jolt.Physics.Body.Restitution">
+    <span dir="auto">Restitution</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Restitution (dimensionless number, usually between 0 and 1, 0 = completely inelastic collision response, 1 = completely elastic collision response). Note that bodies can have negative restitution but the combined restitution (see PhysicsSystem::SetCombineRestitution) should never go below zero.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float Restitution { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_UseManifoldReduction_" data-uid="Jolt.Physics.Body.UseManifoldReduction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_UseManifoldReduction" data-uid="Jolt.Physics.Body.UseManifoldReduction">
+    <span dir="auto">UseManifoldReduction</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body can use manifold reduction.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool UseManifoldReduction { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_UserData_" data-uid="Jolt.Physics.Body.UserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_UserData" data-uid="Jolt.Physics.Body.UserData">
+    <span dir="auto">UserData</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the user data, can be used for anything by the application</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ulong UserData { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_Body_AddAngularImpulse_" data-uid="Jolt.Physics.Body.AddAngularImpulse*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddAngularImpulse_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.AddAngularImpulse(Unity.Mathematics.float3@)">
+    <span dir="auto">AddAngularImpulse(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add angular impulse in world space (unit: N m s). If you want the body to wake up when it is sleeping, use BodyInterface::AddAngularImpulse instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddAngularImpulse(in float3 angularImpulse)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>angularImpulse</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AddForce_" data-uid="Jolt.Physics.Body.AddForce*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddForce_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.AddForce(Unity.Mathematics.float3@)">
+    <span dir="auto">AddForce(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add force (unit: N) at center of mass for the next time step, will be reset after the next call to PhysicsSystem::Update. If you want the body to wake up when it is sleeping, use BodyInterface::AddForce instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddForce(in float3 force)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>force</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AddForceAtPoint_" data-uid="Jolt.Physics.Body.AddForceAtPoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddForceAtPoint_Unity_Mathematics_float3__Unity_Mathematics_float4__" data-uid="Jolt.Physics.Body.AddForceAtPoint(Unity.Mathematics.float3@,Unity.Mathematics.float4@)">
+    <span dir="auto">AddForceAtPoint(in float3, in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddForceAtPoint(in float3 force, in float4 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>force</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AddImpulse_" data-uid="Jolt.Physics.Body.AddImpulse*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddImpulse_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.AddImpulse(Unity.Mathematics.float3@)">
+    <span dir="auto">AddImpulse(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add impulse to center of mass (unit: kg m/s). If you want the body to wake up when it is sleeping, use BodyInterface::AddImpulse instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddImpulse(in float3 impulse)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>impulse</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AddImpulseAtPoint_" data-uid="Jolt.Physics.Body.AddImpulseAtPoint*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddImpulseAtPoint_Unity_Mathematics_float3__Unity_Mathematics_float4__" data-uid="Jolt.Physics.Body.AddImpulseAtPoint(Unity.Mathematics.float3@,Unity.Mathematics.float4@)">
+    <span dir="auto">AddImpulseAtPoint(in float3, in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddImpulseAtPoint(in float3 impulse, in float4 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>impulse</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_AddTorque_" data-uid="Jolt.Physics.Body.AddTorque*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_AddTorque_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.AddTorque(Unity.Mathematics.float3@)">
+    <span dir="auto">AddTorque(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Add torque (unit: N m) for the next time step, will be reset after the next call to PhysicsSystem::Update. If you want the body to wake up when it is sleeping, use BodyInterface::AddTorque instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddTorque(in float3 torque)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>torque</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ApplyBodyCreationSettings_" data-uid="Jolt.Physics.Body.ApplyBodyCreationSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ApplyBodyCreationSettings_Jolt_Physics_BodyCreationSettings_Jolt_Physics_BroadPhaseLayerInterface_" data-uid="Jolt.Physics.Body.ApplyBodyCreationSettings(Jolt.Physics.BodyCreationSettings,Jolt.Physics.BroadPhaseLayerInterface)">
+    <span dir="auto">ApplyBodyCreationSettings(BodyCreationSettings, BroadPhaseLayerInterface)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Function to overwrite current body state with inBodyCreationSettings. Can only be done when the body is not in the physics system and cannot add MotionProperties if the body was created without one. Note that if you change the shape of the body and this body may have been in contact with other bodies before, you should call BodyInterface::InvalidateContactCache to invalidate any previous contacts. The broad phase layer interface is the one the physics system was created with (JPH_PhysicsSystem_GetBroadPhaseLayerInterface).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyBodyCreationSettings(BodyCreationSettings settings, BroadPhaseLayerInterface bplInterface)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.BodyCreationSettings.html">BodyCreationSettings</a></dt>
+    <dd></dd>
+    <dt><code>bplInterface</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerInterface.html">BroadPhaseLayerInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ApplyBuoyancyImpulse_" data-uid="Jolt.Physics.Body.ApplyBuoyancyImpulse*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ApplyBuoyancyImpulse_System_Single_System_Single_Unity_Mathematics_float3__System_Single_System_Single_System_Single_Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_" data-uid="Jolt.Physics.Body.ApplyBuoyancyImpulse(System.Single,System.Single,Unity.Mathematics.float3@,System.Single,System.Single,System.Single,Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single)">
+    <span dir="auto">ApplyBuoyancyImpulse(float, float, in float3, float, float, float, in float3, in float3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Apply a buoyancy impulse using precomputed submerged volume / center of buoyancy</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ApplyBuoyancyImpulse(float totalVolume, float submergedVolume, in float3 relativeCenterOfBuoyancy, float buoyancy, float linearDrag, float angularDrag, in float3 fluidVelocity, in float3 gravity, float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>totalVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>submergedVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>relativeCenterOfBuoyancy</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>buoyancy</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>linearDrag</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>angularDrag</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>fluidVelocity</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>gravity</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ApplyBuoyancyImpulse_" data-uid="Jolt.Physics.Body.ApplyBuoyancyImpulse*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ApplyBuoyancyImpulse_Unity_Mathematics_float4__Unity_Mathematics_float3__System_Single_System_Single_System_Single_Unity_Mathematics_float3__Unity_Mathematics_float3__System_Single_" data-uid="Jolt.Physics.Body.ApplyBuoyancyImpulse(Unity.Mathematics.float4@,Unity.Mathematics.float3@,System.Single,System.Single,System.Single,Unity.Mathematics.float3@,Unity.Mathematics.float3@,System.Single)">
+    <span dir="auto">ApplyBuoyancyImpulse(in float4, in float3, float, float, float, in float3, in float3, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Apply a buoyancy impulse directly to the (already locked) body. @return true if the body touched the water. Surface defined by inSurfacePosition / inSurfaceNormal.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ApplyBuoyancyImpulse(in float4 surfacePosition, in float3 surfaceNormal, float buoyancy, float linearDrag, float angularDrag, in float3 fluidVelocity, in float3 gravity, float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>surfacePosition</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>surfaceNormal</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>buoyancy</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>linearDrag</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>angularDrag</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>fluidVelocity</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>gravity</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ApplySoftBodyCreationSettings_" data-uid="Jolt.Physics.Body.ApplySoftBodyCreationSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ApplySoftBodyCreationSettings_Jolt_Physics_SoftBodyCreationSettings_Jolt_Physics_BroadPhaseLayerInterface_" data-uid="Jolt.Physics.Body.ApplySoftBodyCreationSettings(Jolt.Physics.SoftBodyCreationSettings,Jolt.Physics.BroadPhaseLayerInterface)">
+    <span dir="auto">ApplySoftBodyCreationSettings(SoftBodyCreationSettings, BroadPhaseLayerInterface)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Function to overwrite current body state with inSoftBodyCreationSettings. Can only be done when the body is not in the physics system and cannot add MotionProperties if the body was created without one. The broad phase layer interface is the one the physics system was created with (JPH_PhysicsSystem_GetBroadPhaseLayerInterface).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplySoftBodyCreationSettings(SoftBodyCreationSettings settings, BroadPhaseLayerInterface bplInterface)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.SoftBodyCreationSettings.html">SoftBodyCreationSettings</a></dt>
+    <dd></dd>
+    <dt><code>bplInterface</code> <a class="xref" href="Jolt.Physics.BroadPhaseLayerInterface.html">BroadPhaseLayerInterface</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_CanBeKinematicOrDynamic_" data-uid="Jolt.Physics.Body.CanBeKinematicOrDynamic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_CanBeKinematicOrDynamic" data-uid="Jolt.Physics.Body.CanBeKinematicOrDynamic">
+    <span dir="auto">CanBeKinematicOrDynamic()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if a body could be made kinematic or dynamic (if it was created dynamic or with mAllowDynamicOrKinematic set to true)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool CanBeKinematicOrDynamic()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetAccumulatedForce_" data-uid="Jolt.Physics.Body.GetAccumulatedForce*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetAccumulatedForce" data-uid="Jolt.Physics.Body.GetAccumulatedForce">
+    <span dir="auto">GetAccumulatedForce()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetAccumulatedForce()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetAccumulatedTorque_" data-uid="Jolt.Physics.Body.GetAccumulatedTorque*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetAccumulatedTorque" data-uid="Jolt.Physics.Body.GetAccumulatedTorque">
+    <span dir="auto">GetAccumulatedTorque()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetAccumulatedTorque()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetBodyCreationSettings_" data-uid="Jolt.Physics.Body.GetBodyCreationSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetBodyCreationSettings" data-uid="Jolt.Physics.Body.GetBodyCreationSettings">
+    <span dir="auto">GetBodyCreationSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Debug function to convert a body back to a body creation settings object to be able to save/recreate the body later (heap-allocated, free with JPH_BodyCreationSettings_Destroy)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyCreationSettings GetBodyCreationSettings()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyCreationSettings.html">BodyCreationSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetBodyType_" data-uid="Jolt.Physics.Body.GetBodyType*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetBodyType" data-uid="Jolt.Physics.Body.GetBodyType">
+    <span dir="auto">GetBodyType()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the type of body (rigid or soft)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyType GetBodyType()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyType.html">BodyType</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetBroadPhaseLayer_" data-uid="Jolt.Physics.Body.GetBroadPhaseLayer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetBroadPhaseLayer" data-uid="Jolt.Physics.Body.GetBroadPhaseLayer">
+    <span dir="auto">GetBroadPhaseLayer()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get broadphase layer, this determines in which broad phase sub-tree the object is placed</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BroadPhaseLayer GetBroadPhaseLayer()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BroadPhaseLayer.html">BroadPhaseLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetCenterOfMassPosition_" data-uid="Jolt.Physics.Body.GetCenterOfMassPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetCenterOfMassPosition" data-uid="Jolt.Physics.Body.GetCenterOfMassPosition">
+    <span dir="auto">GetCenterOfMassPosition()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the world space position of this body's center of mass</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4 GetCenterOfMassPosition()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetCenterOfMassTransform_" data-uid="Jolt.Physics.Body.GetCenterOfMassTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetCenterOfMassTransform" data-uid="Jolt.Physics.Body.GetCenterOfMassTransform">
+    <span dir="auto">GetCenterOfMassTransform()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculates the transform for this body's center of mass</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetCenterOfMassTransform()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetEnhancedInternalEdgeRemovalWithBody_" data-uid="Jolt.Physics.Body.GetEnhancedInternalEdgeRemovalWithBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetEnhancedInternalEdgeRemovalWithBody_Jolt_Physics_Body_" data-uid="Jolt.Physics.Body.GetEnhancedInternalEdgeRemovalWithBody(Jolt.Physics.Body)">
+    <span dir="auto">GetEnhancedInternalEdgeRemovalWithBody(Body)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the combination of this body and inBody2 should use enhanced internal edge removal</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GetEnhancedInternalEdgeRemovalWithBody(Body body2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body2</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetID_" data-uid="Jolt.Physics.Body.GetID*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetID" data-uid="Jolt.Physics.Body.GetID">
+    <span dir="auto">GetID()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the id of this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyID GetID()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyID.html">BodyID</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetInverseCenterOfMassTransform_" data-uid="Jolt.Physics.Body.GetInverseCenterOfMassTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetInverseCenterOfMassTransform" data-uid="Jolt.Physics.Body.GetInverseCenterOfMassTransform">
+    <span dir="auto">GetInverseCenterOfMassTransform()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculates the inverse of the transform for this body's center of mass</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetInverseCenterOfMassTransform()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetInverseInertia_" data-uid="Jolt.Physics.Body.GetInverseInertia*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetInverseInertia" data-uid="Jolt.Physics.Body.GetInverseInertia">
+    <span dir="auto">GetInverseInertia()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get inverse inertia tensor in world space</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetInverseInertia()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetMotionProperties_" data-uid="Jolt.Physics.Body.GetMotionProperties*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetMotionProperties" data-uid="Jolt.Physics.Body.GetMotionProperties">
+    <span dir="auto">GetMotionProperties()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the motion properties</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotionProperties GetMotionProperties()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotionProperties.html">MotionProperties</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetMotionPropertiesUnchecked_" data-uid="Jolt.Physics.Body.GetMotionPropertiesUnchecked*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetMotionPropertiesUnchecked" data-uid="Jolt.Physics.Body.GetMotionPropertiesUnchecked">
+    <span dir="auto">GetMotionPropertiesUnchecked()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Access to the motion properties (version that does not check if the object is kinematic or dynamic)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotionProperties GetMotionPropertiesUnchecked()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotionProperties.html">MotionProperties</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetObjectLayer_" data-uid="Jolt.Physics.Body.GetObjectLayer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetObjectLayer" data-uid="Jolt.Physics.Body.GetObjectLayer">
+    <span dir="auto">GetObjectLayer()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get object layer, this determines which other objects it collides with</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ObjectLayer GetObjectLayer()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ObjectLayer.html">ObjectLayer</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetPointVelocity_" data-uid="Jolt.Physics.Body.GetPointVelocity*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetPointVelocity_Unity_Mathematics_float4__" data-uid="Jolt.Physics.Body.GetPointVelocity(Unity.Mathematics.float4@)">
+    <span dir="auto">GetPointVelocity(in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Velocity of point inPoint (in world space, e.g. on the surface of the body) of the body (unit: m/s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetPointVelocity(in float4 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>point</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetPointVelocityCOM_" data-uid="Jolt.Physics.Body.GetPointVelocityCOM*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetPointVelocityCOM_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.GetPointVelocityCOM(Unity.Mathematics.float3@)">
+    <span dir="auto">GetPointVelocityCOM(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Velocity of point inPoint (in center of mass space, e.g. on the surface of the body) of the body (unit: m/s)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetPointVelocityCOM(in float3 pointRelativeToCOM)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pointRelativeToCOM</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetPosition_" data-uid="Jolt.Physics.Body.GetPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetPosition" data-uid="Jolt.Physics.Body.GetPosition">
+    <span dir="auto">GetPosition()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World space position of the body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4 GetPosition()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetRotation_" data-uid="Jolt.Physics.Body.GetRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetRotation" data-uid="Jolt.Physics.Body.GetRotation">
+    <span dir="auto">GetRotation()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>World space rotation of the body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public quaternion GetRotation()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetShape_" data-uid="Jolt.Physics.Body.GetShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetShape" data-uid="Jolt.Physics.Body.GetShape">
+    <span dir="auto">GetShape()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the shape of this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Shape GetShape()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Shape.html">Shape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetSoftBodyCreationSettings_" data-uid="Jolt.Physics.Body.GetSoftBodyCreationSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetSoftBodyCreationSettings" data-uid="Jolt.Physics.Body.GetSoftBodyCreationSettings">
+    <span dir="auto">GetSoftBodyCreationSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Debug function to convert a soft body back to a soft body creation settings object to be able to save/recreate the body later (heap-allocated, free with JPH_SoftBodyCreationSettings_DestroyHeap)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SoftBodyCreationSettings GetSoftBodyCreationSettings()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SoftBodyCreationSettings.html">SoftBodyCreationSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetSubmergedVolume_" data-uid="Jolt.Physics.Body.GetSubmergedVolume*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetSubmergedVolume_Unity_Mathematics_float4__Unity_Mathematics_float3__System_Single__System_Single__" data-uid="Jolt.Physics.Body.GetSubmergedVolume(Unity.Mathematics.float4@,Unity.Mathematics.float3@,System.Single*,System.Single*)">
+    <span dir="auto">GetSubmergedVolume(in float4, in float3, float*, float*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the properties needed to do buoyancy calculations: total volume, submerged volume and the center of buoyancy relative to the body's center of mass. Any out pointer may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetSubmergedVolume(in float4 surfacePosition, in float3 surfaceNormal, float* outTotalVolume, float* outSubmergedVolume)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>surfacePosition</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>surfaceNormal</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>outTotalVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+    <dt><code>outSubmergedVolume</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetTransformedShape_" data-uid="Jolt.Physics.Body.GetTransformedShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetTransformedShape" data-uid="Jolt.Physics.Body.GetTransformedShape">
+    <span dir="auto">GetTransformedShape()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the transformed shape of this body, which can be used to do collision detection outside of a body lock (heap-allocated, free with JPH_TransformedShape_Destroy)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TransformedShape GetTransformedShape()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.TransformedShape.html">TransformedShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetUseManifoldReductionWithBody_" data-uid="Jolt.Physics.Body.GetUseManifoldReductionWithBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetUseManifoldReductionWithBody_Jolt_Physics_Body_" data-uid="Jolt.Physics.Body.GetUseManifoldReductionWithBody(Jolt.Physics.Body)">
+    <span dir="auto">GetUseManifoldReductionWithBody(Body)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if the combination of this body and inBody2 should use manifold reduction</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool GetUseManifoldReductionWithBody(Body body2)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body2</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetWorldSpaceBounds_" data-uid="Jolt.Physics.Body.GetWorldSpaceBounds*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetWorldSpaceBounds" data-uid="Jolt.Physics.Body.GetWorldSpaceBounds">
+    <span dir="auto">GetWorldSpaceBounds()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get world space bounding box</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MinMaxAABB GetWorldSpaceBounds()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">MinMaxAABB</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetWorldSpaceSurfaceNormal_" data-uid="Jolt.Physics.Body.GetWorldSpaceSurfaceNormal*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetWorldSpaceSurfaceNormal_Jolt_Physics_SubShapeID_Unity_Mathematics_float4__" data-uid="Jolt.Physics.Body.GetWorldSpaceSurfaceNormal(Jolt.Physics.SubShapeID,Unity.Mathematics.float4@)">
+    <span dir="auto">GetWorldSpaceSurfaceNormal(SubShapeID, in float4)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get surface normal of a particular sub shape and its world space surface position on this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetWorldSpaceSurfaceNormal(SubShapeID sub, in float4 point)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>sub</code> <a class="xref" href="Jolt.Physics.SubShapeID.html">SubShapeID</a></dt>
+    <dd></dd>
+    <dt><code>point</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_GetWorldTransform_" data-uid="Jolt.Physics.Body.GetWorldTransform*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_GetWorldTransform" data-uid="Jolt.Physics.Body.GetWorldTransform">
+    <span dir="auto">GetWorldTransform()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calculates the transform of this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float4x4 GetWorldTransform()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float4x4</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsActive_" data-uid="Jolt.Physics.Body.IsActive*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsActive" data-uid="Jolt.Physics.Body.IsActive">
+    <span dir="auto">IsActive()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>If this body is currently actively simulating (true) or sleeping (false)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsActive()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsCollisionCacheInvalid_" data-uid="Jolt.Physics.Body.IsCollisionCacheInvalid*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsCollisionCacheInvalid" data-uid="Jolt.Physics.Body.IsCollisionCacheInvalid">
+    <span dir="auto">IsCollisionCacheInvalid()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body has been changed in such a way that the collision cache should be considered invalid for any body interacting with this body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsCollisionCacheInvalid()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsDynamic_" data-uid="Jolt.Physics.Body.IsDynamic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsDynamic" data-uid="Jolt.Physics.Body.IsDynamic">
+    <span dir="auto">IsDynamic()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is dynamic, which means that it moves and forces can act on it</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsDynamic()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsInBroadPhase_" data-uid="Jolt.Physics.Body.IsInBroadPhase*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsInBroadPhase" data-uid="Jolt.Physics.Body.IsInBroadPhase">
+    <span dir="auto">IsInBroadPhase()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body has been added to the physics system</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsInBroadPhase()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsKinematic_" data-uid="Jolt.Physics.Body.IsKinematic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsKinematic" data-uid="Jolt.Physics.Body.IsKinematic">
+    <span dir="auto">IsKinematic()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is kinematic (keyframed), which means that it will move according to its current velocity, but forces don't affect it</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsKinematic()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsRigidBody_" data-uid="Jolt.Physics.Body.IsRigidBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsRigidBody" data-uid="Jolt.Physics.Body.IsRigidBody">
+    <span dir="auto">IsRigidBody()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is a rigid body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsRigidBody()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsSensor_" data-uid="Jolt.Physics.Body.IsSensor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsSensor" data-uid="Jolt.Physics.Body.IsSensor">
+    <span dir="auto">IsSensor()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is a sensor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSensor()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsSoftBody_" data-uid="Jolt.Physics.Body.IsSoftBody*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsSoftBody" data-uid="Jolt.Physics.Body.IsSoftBody">
+    <span dir="auto">IsSoftBody()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is a soft body</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsSoftBody()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_IsStatic_" data-uid="Jolt.Physics.Body.IsStatic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_IsStatic" data-uid="Jolt.Physics.Body.IsStatic">
+    <span dir="auto">IsStatic()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check if this body is static (not movable)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsStatic()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_MoveKinematic_" data-uid="Jolt.Physics.Body.MoveKinematic*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_MoveKinematic_Unity_Mathematics_float4__Unity_Mathematics_quaternion__System_Single_" data-uid="Jolt.Physics.Body.MoveKinematic(Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,System.Single)">
+    <span dir="auto">MoveKinematic(in float4, in quaternion, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set velocity of body such that it will be positioned at inTargetPosition/Rotation in inDeltaTime seconds. If you want the body to wake up when it is sleeping, use BodyInterface::MoveKinematic instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void MoveKinematic(in float4 targetPosition, in quaternion targetRotation, float deltaTime)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetPosition</code> <span class="xref">float4</span></dt>
+    <dd></dd>
+    <dt><code>targetRotation</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ResetForce_" data-uid="Jolt.Physics.Body.ResetForce*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ResetForce" data-uid="Jolt.Physics.Body.ResetForce">
+    <span dir="auto">ResetForce()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetForce()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ResetMotion_" data-uid="Jolt.Physics.Body.ResetMotion*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ResetMotion" data-uid="Jolt.Physics.Body.ResetMotion">
+    <span dir="auto">ResetMotion()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetMotion()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ResetSleepTimer_" data-uid="Jolt.Physics.Body.ResetSleepTimer*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ResetSleepTimer" data-uid="Jolt.Physics.Body.ResetSleepTimer">
+    <span dir="auto">ResetSleepTimer()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Resets the sleep timer. This does not wake up the body if it is sleeping, but allows resetting the system that detects when a body is sleeping.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetSleepTimer()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_ResetTorque_" data-uid="Jolt.Physics.Body.ResetTorque*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_ResetTorque" data-uid="Jolt.Physics.Body.ResetTorque">
+    <span dir="auto">ResetTorque()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ResetTorque()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_SetAngularVelocityClamped_" data-uid="Jolt.Physics.Body.SetAngularVelocityClamped*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_SetAngularVelocityClamped_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.SetAngularVelocityClamped(Unity.Mathematics.float3@)">
+    <span dir="auto">SetAngularVelocityClamped(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set world space angular velocity of the center of mass, will make sure the value is clamped against the maximum angular velocity. If you want the body to wake up when it is sleeping, use BodyInterface::SetAngularVelocity instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetAngularVelocityClamped(in float3 v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_SetIsSensor_" data-uid="Jolt.Physics.Body.SetIsSensor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_SetIsSensor_System_Boolean_" data-uid="Jolt.Physics.Body.SetIsSensor(System.Boolean)">
+    <span dir="auto">SetIsSensor(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Change the body to a sensor. A sensor will receive collision callbacks, but will not cause any collision responses and can be used as a trigger volume. The cheapest sensor (in terms of CPU usage) is a sensor with motion type Static (they can be moved around using BodyInterface::SetPosition/SetPositionAndRotation). These sensors will only detect collisions with active Dynamic or Kinematic bodies. As soon as a body go to sleep, the contact point with the sensor will be lost. If you make a sensor Dynamic or Kinematic and activate them, the sensor will be able to detect collisions with sleeping bodies too. An active sensor will never go to sleep automatically. When you make a Dynamic or Kinematic sensor, make sure it is in an ObjectLayer that does not collide with Static bodies or other sensors to avoid extra overhead in the broad phase.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetIsSensor(bool v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_SetLinearVelocityClamped_" data-uid="Jolt.Physics.Body.SetLinearVelocityClamped*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_SetLinearVelocityClamped_Unity_Mathematics_float3__" data-uid="Jolt.Physics.Body.SetLinearVelocityClamped(Unity.Mathematics.float3@)">
+    <span dir="auto">SetLinearVelocityClamped(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set world space linear velocity of the center of mass, will make sure the value is clamped against the maximum linear velocity. If you want the body to wake up when it is sleeping, use BodyInterface::SetLinearVelocity instead.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLinearVelocityClamped(in float3 v)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>v</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Body_sFixedToWorld_" data-uid="Jolt.Physics.Body.sFixedToWorld*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_sFixedToWorld" data-uid="Jolt.Physics.Body.sFixedToWorld">
+    <span dir="auto">sFixedToWorld()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Body sFixedToWorld()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_Body_op_Implicit_" data-uid="Jolt.Physics.Body.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Body_op_Implicit_Jolt_Physics_Body__Jolt_Physics_JPH_Body_" data-uid="Jolt.Physics.Body.op_Implicit(Jolt.Physics.Body)~Jolt.Physics.JPH_Body*">
+    <span dir="auto">implicit operator JPH_Body*(Body)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_Body*(Body c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_Body.html">JPH_Body</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CharacterContactListenerEvents | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CharacterContactListenerEvents | Jolt Physics for Unity ">
+      
+      <meta name="description" content="This class receives callbacks when a virtual character hits something. Once created, register it on a CharacterVirtual by using the character&#39;s SetListener method.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.CharacterContactListenerEvents">
+
+
+
+  <h1 id="Jolt_Physics_CharacterContactListenerEvents" data-uid="Jolt.Physics.CharacterContactListenerEvents" class="text-break">
+    <span dir="auto">Class CharacterContactListenerEvents</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>This class receives callbacks when a virtual character hits something.
+Once created, register it on a CharacterVirtual by using the character's SetListener method.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class CharacterContactListenerEvents : NativeListener, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeListener.html">NativeListener</a></div>
+      <div><span class="xref">CharacterContactListenerEvents</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">NativeListener.TryRegister&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_Recover__1_System_IntPtr_">NativeListener.Recover&lt;T&gt;(nint)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_InvokeFilter__1_System_Func___0_System_Boolean____0_">NativeListener.InvokeFilter&lt;T&gt;(Func&lt;T, bool&gt;, T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterContactListenerEvents__ctor_" data-uid="Jolt.Physics.CharacterContactListenerEvents.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents__ctor" data-uid="Jolt.Physics.CharacterContactListenerEvents.#ctor">
+    <span dir="auto">CharacterContactListenerEvents()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public CharacterContactListenerEvents()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterContactListenerEvents_Handle_" data-uid="Jolt.Physics.CharacterContactListenerEvents.Handle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_Handle" data-uid="Jolt.Physics.CharacterContactListenerEvents.Handle">
+    <span dir="auto">Handle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native listener instance bound to this object's GCHandle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public nint Handle { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterContactListenerEvents_Dispose_" data-uid="Jolt.Physics.CharacterContactListenerEvents.Dispose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_Dispose" data-uid="Jolt.Physics.CharacterContactListenerEvents.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases the GCHandle that keeps this listener alive for native callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_CharacterContactListenerEvents_EnsureProcsRegistered_" data-uid="Jolt.Physics.CharacterContactListenerEvents.EnsureProcsRegistered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_EnsureProcsRegistered" data-uid="Jolt.Physics.CharacterContactListenerEvents.EnsureProcsRegistered">
+    <span dir="auto">EnsureProcsRegistered()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers the static native callbacks for this listener type. Called from the constructor of every
+instance, so use <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">TryRegister&lt;T&gt;()</a> to do the real work only once per type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void EnsureProcsRegistered()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnAdjustBodyVelocity" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnAdjustBodyVelocity">
+    <span dir="auto">OnAdjustBodyVelocity</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Callback to adjust the velocity of a body as seen by the character. Can be adjusted to e.g. implement a conveyor belt or an inertial dampener system of a sci-fi space ship.
+Note that inBody2 is locked during the callback so you can read its properties freely.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnAdjustBodyVelocityHandler OnAdjustBodyVelocity</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnAdjustBodyVelocityHandler.html">OnAdjustBodyVelocityHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnCharacterContactAdded" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactAdded">
+    <span dir="auto">OnCharacterContactAdded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as OnContactAdded but when colliding with a CharacterVirtual (other character = contact-&gt;characterB)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnCharacterContactAddedHandler OnCharacterContactAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactAddedHandler.html">OnCharacterContactAddedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnCharacterContactPersisted" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactPersisted">
+    <span dir="auto">OnCharacterContactPersisted</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as OnContactPersisted but when colliding with a CharacterVirtual (other character = contact-&gt;characterB)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnCharacterContactPersistedHandler OnCharacterContactPersisted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactPersistedHandler.html">OnCharacterContactPersistedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnCharacterContactRemoved" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactRemoved">
+    <span dir="auto">OnCharacterContactRemoved</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as OnContactRemoved but when colliding with a CharacterVirtual
+Note that otherCharacterID can be the ID of a character that has been deleted. This happens if the character was in contact with this character during the last update, but has been deleted since.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnCharacterContactRemovedHandler OnCharacterContactRemoved</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactRemovedHandler.html">OnCharacterContactRemovedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnCharacterContactSolve" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactSolve">
+    <span dir="auto">OnCharacterContactSolve</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as OnContactSolve but when colliding with a CharacterVirtual</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnCharacterContactSolveHandler OnCharacterContactSolve</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactSolveHandler.html">OnCharacterContactSolveHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnCharacterContactValidate" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactValidate">
+    <span dir="auto">OnCharacterContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Same as OnContactValidate but when colliding with a CharacterVirtual (other character = contact-&gt;characterB)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnCharacterContactValidateHandler OnCharacterContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnCharacterContactValidateHandler.html">OnCharacterContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnContactAdded" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnContactAdded">
+    <span dir="auto">OnContactAdded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever the character collides with a body for the first time.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnContactAddedHandler OnContactAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnContactAddedHandler.html">OnContactAddedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnContactPersisted" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnContactPersisted">
+    <span dir="auto">OnContactPersisted</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever the character persists colliding with a body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnContactPersistedHandler OnContactPersisted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnContactPersistedHandler.html">OnContactPersistedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnContactRemoved" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnContactRemoved">
+    <span dir="auto">OnContactRemoved</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever the character loses contact with a body.
+Note that there is no guarantee that the body or its sub shape still exists at this point. The body may have been deleted since the last update.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnContactRemovedHandler OnContactRemoved</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnContactRemovedHandler.html">OnContactRemovedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnContactSolve" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnContactSolve">
+    <span dir="auto">OnContactSolve</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a contact is being used by the solver. Allows the listener to override the resulting character velocity (e.g. by preventing sliding along certain surfaces).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnContactSolveHandler OnContactSolve</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnContactSolveHandler.html">OnContactSolveHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_OnContactValidate" data-uid="Jolt.Physics.CharacterContactListenerEvents.OnContactValidate">
+    <span dir="auto">OnContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Checks if a character can collide with specified body. Return true if the contact is valid.
+The contact has position, normals, sensor flag etc. filled in (e.g. for one-way platforms).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event CharacterContactListenerEvents.OnContactValidateHandler OnContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.OnContactValidateHandler.html">OnContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_CharacterContactListenerEvents_op_Implicit_" data-uid="Jolt.Physics.CharacterContactListenerEvents.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_CharacterContactListenerEvents_op_Implicit_Jolt_Physics_CharacterContactListenerEvents__Jolt_Physics_JPH_CharacterContactListener_" data-uid="Jolt.Physics.CharacterContactListenerEvents.op_Implicit(Jolt.Physics.CharacterContactListenerEvents)~Jolt.Physics.JPH_CharacterContactListener*">
+    <span dir="auto">implicit operator JPH_CharacterContactListener*(CharacterContactListenerEvents)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_CharacterContactListener*(CharacterContactListenerEvents e)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>e</code> <a class="xref" href="Jolt.Physics.CharacterContactListenerEvents.html">CharacterContactListenerEvents</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_CharacterContactListener.html">JPH_CharacterContactListener</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

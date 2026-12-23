@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WheeledVehicleControllerSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WheeledVehicleControllerSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.WheeledVehicleControllerSettings">
+
+
+
+  <h1 id="Jolt_Physics_WheeledVehicleControllerSettings" data-uid="Jolt.Physics.WheeledVehicleControllerSettings" class="text-break">
+    <span dir="auto">Class WheeledVehicleControllerSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class WheeledVehicleControllerSettings : VehicleControllerSettings, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_VehicleControllerSettings.html">JPH_VehicleControllerSettings</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.VehicleControllerSettings.html">VehicleControllerSettings</a></div>
+      <div><span class="xref">WheeledVehicleControllerSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Jolt.Physics.MotorcycleControllerSettings.html">MotorcycleControllerSettings</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_DisposeNative">VehicleControllerSettings.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_AddRef">VehicleControllerSettings.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_ConstructController_Jolt_Physics_VehicleConstraint_">VehicleControllerSettings.ConstructController(VehicleConstraint)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_Release">VehicleControllerSettings.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_RestoreBinaryState_Jolt_Physics_StreamIn_">VehicleControllerSettings.RestoreBinaryState(StreamIn)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.VehicleControllerSettings.html#Jolt_Physics_VehicleControllerSettings_SaveBinaryState_Jolt_Physics_StreamOut_">VehicleControllerSettings.SaveBinaryState(StreamOut)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings__ctor_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">WheeledVehicleControllerSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WheeledVehicleControllerSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_DifferentialLimitedSlipRatio_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.DifferentialLimitedSlipRatio*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_DifferentialLimitedSlipRatio" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.DifferentialLimitedSlipRatio">
+    <span dir="auto">DifferentialLimitedSlipRatio</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float DifferentialLimitedSlipRatio { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_AddDifferential_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.AddDifferential*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_AddDifferential_System_Int32_System_Int32_System_Single_System_Single_System_Single_System_Single_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.AddDifferential(System.Int32,System.Int32,System.Single,System.Single,System.Single,System.Single)">
+    <span dir="auto">AddDifferential(int, int, float, float, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append a fully-configured differential to the controller's differential list and return its index. Pass -1 for leftWheel/rightWheel to indicate &quot;no wheel&quot;. Jolt's defaults (matching the VehicleDifferentialSettings constructor) are: differentialRatio=3.42, leftRightSplit=0.5, limitedSlipRatio=1.4 (FLT_MAX for an open differential), engineTorqueRatio=1.0 (make sure the sum of engineTorqueRatio across all differentials is 1).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddDifferential(int leftWheel, int rightWheel, float differentialRatio, float leftRightSplit, float limitedSlipRatio, float engineTorqueRatio)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>leftWheel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>rightWheel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>differentialRatio</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>leftRightSplit</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>limitedSlipRatio</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>engineTorqueRatio</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_ClearDifferentials_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.ClearDifferentials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_ClearDifferentials" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.ClearDifferentials">
+    <span dir="auto">ClearDifferentials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all differentials</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearDifferentials()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_Create_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_Create_System_Boolean_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.Create(System.Boolean)">
+    <span dir="auto">Create(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static WheeledVehicleControllerSettings Create(bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.WheeledVehicleControllerSettings.html">WheeledVehicleControllerSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_GetDifferential_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetDifferential*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_GetDifferential_System_UInt32_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetDifferential(System.UInt32)">
+    <span dir="auto">GetDifferential(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get a borrowed pointer to the differential settings at inIndex (&lt; GetNumDifferentials)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleDifferentialSettings* GetDifferential(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.VehicleDifferentialSettings.html">VehicleDifferentialSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_GetEngine_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetEngine*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_GetEngine" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetEngine">
+    <span dir="auto">GetEngine()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the engine settings — configure via JPH_VehicleEngineSettings_*</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleEngineSettings* GetEngine()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.VehicleEngineSettings.html">VehicleEngineSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_GetNumDifferentials_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetNumDifferentials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_GetNumDifferentials" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetNumDifferentials">
+    <span dir="auto">GetNumDifferentials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of differentials configured on this controller</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumDifferentials()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_GetTransmission_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetTransmission*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_GetTransmission" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.GetTransmission">
+    <span dir="auto">GetTransmission()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the transmission settings — configure via JPH_VehicleTransmissionSettings_*</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public VehicleTransmissionSettings* GetTransmission()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.VehicleTransmissionSettings.html">VehicleTransmissionSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_RemoveDifferential_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.RemoveDifferential*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_RemoveDifferential_System_UInt32_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.RemoveDifferential(System.UInt32)">
+    <span dir="auto">RemoveDifferential(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove the differential at index from the controller's differential list. Returns true if a differential was removed, false if the index was out of range (no-op). Later differentials shift down by one — any cached indices into the list are invalidated.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool RemoveDifferential(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_SetDifferential_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.SetDifferential*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_SetDifferential_System_UInt32_Jolt_Physics_VehicleDifferentialSettings__" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.SetDifferential(System.UInt32,Jolt.Physics.VehicleDifferentialSettings@)">
+    <span dir="auto">SetDifferential(uint, in VehicleDifferentialSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Copy differential settings into slot inIndex (&lt; GetNumDifferentials)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetDifferential(uint index, in VehicleDifferentialSettings differential)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>differential</code> <a class="xref" href="Jolt.Physics.VehicleDifferentialSettings.html">VehicleDifferentialSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_WheeledVehicleControllerSettings_op_Implicit_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_WheeledVehicleControllerSettings_op_Implicit_Jolt_Physics_WheeledVehicleControllerSettings__Jolt_Physics_JPH_WheeledVehicleControllerSettings_" data-uid="Jolt.Physics.WheeledVehicleControllerSettings.op_Implicit(Jolt.Physics.WheeledVehicleControllerSettings)~Jolt.Physics.JPH_WheeledVehicleControllerSettings*">
+    <span dir="auto">implicit operator JPH_WheeledVehicleControllerSettings*(WheeledVehicleControllerSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_WheeledVehicleControllerSettings*(WheeledVehicleControllerSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.WheeledVehicleControllerSettings.html">WheeledVehicleControllerSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_WheeledVehicleControllerSettings.html">JPH_WheeledVehicleControllerSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

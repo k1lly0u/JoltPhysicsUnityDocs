@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class SixDOFConstraint | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class SixDOFConstraint | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.SixDOFConstraint">
+
+
+
+  <h1 id="Jolt_Physics_SixDOFConstraint" data-uid="Jolt.Physics.SixDOFConstraint" class="text-break">
+    <span dir="auto">Class SixDOFConstraint</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SixDOFConstraint : TwoBodyConstraint, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_Constraint.html">JPH_Constraint</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.Constraint.html">Constraint</a></div>
+      <div><a class="xref" href="Jolt.Physics.TwoBodyConstraint.html">TwoBodyConstraint</a></div>
+      <div><span class="xref">SixDOFConstraint</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetBody1ID">TwoBodyConstraint.GetBody1ID()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetBody2ID">TwoBodyConstraint.GetBody2ID()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetConstraintToBody1Matrix">TwoBodyConstraint.GetConstraintToBody1Matrix()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.TwoBodyConstraint.html#Jolt_Physics_TwoBodyConstraint_GetConstraintToBody2Matrix">TwoBodyConstraint.GetConstraintToBody2Matrix()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ConstraintPriority">Constraint.ConstraintPriority</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DrawConstraintSize">Constraint.DrawConstraintSize</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Enabled">Constraint.Enabled</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumPositionStepsOverride">Constraint.NumPositionStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NumVelocityStepsOverride">Constraint.NumVelocityStepsOverride</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_UserData">Constraint.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_DisposeNative">Constraint.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_AddRef">Constraint.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetConstraintSettings">Constraint.GetConstraintSettings()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetSubType">Constraint.GetSubType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_GetType">Constraint.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_IsActive">Constraint.IsActive()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_NotifyShapeChanged_Jolt_Physics_BodyID_Unity_Mathematics_float3__">Constraint.NotifyShapeChanged(BodyID, in float3)</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_Release">Constraint.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Constraint.html#Jolt_Physics_Constraint_ResetWarmStart">Constraint.ResetWarmStart()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFConstraint__ctor_" data-uid="Jolt.Physics.SixDOFConstraint.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.SixDOFConstraint.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">SixDOFConstraint(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SixDOFConstraint(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_TargetAngularVelocityCS_" data-uid="Jolt.Physics.SixDOFConstraint.TargetAngularVelocityCS*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_TargetAngularVelocityCS" data-uid="Jolt.Physics.SixDOFConstraint.TargetAngularVelocityCS">
+    <span dir="auto">TargetAngularVelocityCS</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the target angular velocity in body 2 constraint space (!)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 TargetAngularVelocityCS { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_TargetOrientationCS_" data-uid="Jolt.Physics.SixDOFConstraint.TargetOrientationCS*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_TargetOrientationCS" data-uid="Jolt.Physics.SixDOFConstraint.TargetOrientationCS">
+    <span dir="auto">TargetOrientationCS</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the target orientation in body 1 constraint space</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public quaternion TargetOrientationCS { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_TargetPositionCS_" data-uid="Jolt.Physics.SixDOFConstraint.TargetPositionCS*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_TargetPositionCS" data-uid="Jolt.Physics.SixDOFConstraint.TargetPositionCS">
+    <span dir="auto">TargetPositionCS</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the target position in body 1 constraint space</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 TargetPositionCS { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_TargetVelocityCS_" data-uid="Jolt.Physics.SixDOFConstraint.TargetVelocityCS*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_TargetVelocityCS" data-uid="Jolt.Physics.SixDOFConstraint.TargetVelocityCS">
+    <span dir="auto">TargetVelocityCS</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the target velocity in body 1 constraint space</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 TargetVelocityCS { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_Create_" data-uid="Jolt.Physics.SixDOFConstraint.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_Create_Jolt_Physics_Body_Jolt_Physics_Body_Jolt_Physics_SixDOFConstraintSettings_System_Boolean_" data-uid="Jolt.Physics.SixDOFConstraint.Create(Jolt.Physics.Body,Jolt.Physics.Body,Jolt.Physics.SixDOFConstraintSettings,System.Boolean)">
+    <span dir="auto">Create(Body, Body, SixDOFConstraintSettings, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Construct a SixDOFConstraint connecting body1 and body2 using inSettings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static SixDOFConstraint Create(Body body1, Body body2, SixDOFConstraintSettings settings, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>body1</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>body2</code> <a class="xref" href="Jolt.Physics.Body.html">Body</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.SixDOFConstraintSettings.html">SixDOFConstraintSettings</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SixDOFConstraint.html">SixDOFConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetLimitsMax_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsMax*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetLimitsMax_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsMax(System.UInt32)">
+    <span dir="auto">GetLimitsMax(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the upper limit for a given axis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetLimitsMax(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetLimitsMin_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsMin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetLimitsMin_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsMin(System.UInt32)">
+    <span dir="auto">GetLimitsMin(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the lower limit for a given axis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetLimitsMin(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetLimitsSpringSettings_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsSpringSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetLimitsSpringSettings_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetLimitsSpringSettings(System.UInt32)">
+    <span dir="auto">GetLimitsSpringSettings(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the limits spring settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SpringSettings GetLimitsSpringSettings(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.SpringSettings.html">SpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetMaxFriction_" data-uid="Jolt.Physics.SixDOFConstraint.GetMaxFriction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetMaxFriction_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetMaxFriction(System.UInt32)">
+    <span dir="auto">GetMaxFriction(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the max friction for each axis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetMaxFriction(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetMotorSettings_" data-uid="Jolt.Physics.SixDOFConstraint.GetMotorSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetMotorSettings_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetMotorSettings(System.UInt32)">
+    <span dir="auto">GetMotorSettings(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get the motor settings for a given axis (copied out as a POD)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorSettings GetMotorSettings(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotorSettings.html">MotorSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetMotorState_" data-uid="Jolt.Physics.SixDOFConstraint.GetMotorState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetMotorState_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetMotorState(System.UInt32)">
+    <span dir="auto">GetMotorState(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Motor controls. Translation motors work in constraint space of body 1. Rotation motors work in constraint space of body 2 (!).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MotorState GetMotorState(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MotorState.html">MotorState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetRotationInConstraintSpace_" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationInConstraintSpace*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetRotationInConstraintSpace" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationInConstraintSpace">
+    <span dir="auto">GetRotationInConstraintSpace()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>SixDOFConstraint: rotation of body 2 relative to body 1 in constraint space</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public quaternion GetRotationInConstraintSpace()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetRotationLimitsMax_" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationLimitsMax*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetRotationLimitsMax" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationLimitsMax">
+    <span dir="auto">GetRotationLimitsMax()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetRotationLimitsMax()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetRotationLimitsMin_" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationLimitsMin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetRotationLimitsMin" data-uid="Jolt.Physics.SixDOFConstraint.GetRotationLimitsMin">
+    <span dir="auto">GetRotationLimitsMin()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetRotationLimitsMin()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaMotorRotation_" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaMotorRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaMotorRotation" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaMotorRotation">
+    <span dir="auto">GetTotalLambdaMotorRotation()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>SixDOFConstraint: total rotation-motor Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTotalLambdaMotorRotation()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaMotorTranslation_" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaMotorTranslation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaMotorTranslation" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaMotorTranslation">
+    <span dir="auto">GetTotalLambdaMotorTranslation()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>SixDOFConstraint: total translation-motor Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTotalLambdaMotorTranslation()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaPosition_" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaPosition*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaPosition" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaPosition">
+    <span dir="auto">GetTotalLambdaPosition()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>SixDOFConstraint: total translation Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTotalLambdaPosition()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaRotation_" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaRotation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTotalLambdaRotation" data-uid="Jolt.Physics.SixDOFConstraint.GetTotalLambdaRotation">
+    <span dir="auto">GetTotalLambdaRotation()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>SixDOFConstraint: total rotation Lagrange multiplier from the last physics step</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTotalLambdaRotation()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMax_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMax*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMax_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMax(System.UInt32)">
+    <span dir="auto">GetTranslationLimitsMax(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetTranslationLimitsMax(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMaxVec_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMaxVec*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMaxVec" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMaxVec">
+    <span dir="auto">GetTranslationLimitsMaxVec()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTranslationLimitsMaxVec()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMin_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMin*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMin_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMin(System.UInt32)">
+    <span dir="auto">GetTranslationLimitsMin(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GetTranslationLimitsMin(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMinVec_" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMinVec*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_GetTranslationLimitsMinVec" data-uid="Jolt.Physics.SixDOFConstraint.GetTranslationLimitsMinVec">
+    <span dir="auto">GetTranslationLimitsMinVec()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTranslationLimitsMinVec()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_IsFixedAxis_" data-uid="Jolt.Physics.SixDOFConstraint.IsFixedAxis*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_IsFixedAxis_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.IsFixedAxis(System.UInt32)">
+    <span dir="auto">IsFixedAxis(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Check which axis are fixed/free</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsFixedAxis(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_IsFreeAxis_" data-uid="Jolt.Physics.SixDOFConstraint.IsFreeAxis*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_IsFreeAxis_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.IsFreeAxis(System.UInt32)">
+    <span dir="auto">IsFreeAxis(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsFreeAxis(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_MakeFreeAxis_" data-uid="Jolt.Physics.SixDOFConstraint.MakeFreeAxis*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_MakeFreeAxis_System_UInt32_" data-uid="Jolt.Physics.SixDOFConstraint.MakeFreeAxis(System.UInt32)">
+    <span dir="auto">MakeFreeAxis(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void MakeFreeAxis(uint axis)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetLimitsSpringSettings_" data-uid="Jolt.Physics.SixDOFConstraint.SetLimitsSpringSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetLimitsSpringSettings_System_UInt32_Jolt_Physics_SpringSettings__" data-uid="Jolt.Physics.SixDOFConstraint.SetLimitsSpringSettings(System.UInt32,Jolt.Physics.SpringSettings@)">
+    <span dir="auto">SetLimitsSpringSettings(uint, in SpringSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the limits spring settings</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetLimitsSpringSettings(uint axis, in SpringSettings @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.SpringSettings.html">SpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetMaxFriction_" data-uid="Jolt.Physics.SixDOFConstraint.SetMaxFriction*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetMaxFriction_System_UInt32_System_Single_" data-uid="Jolt.Physics.SixDOFConstraint.SetMaxFriction(System.UInt32,System.Single)">
+    <span dir="auto">SetMaxFriction(uint, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the max friction for each axis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaxFriction(uint axis, float friction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>friction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetMotorSettings_" data-uid="Jolt.Physics.SixDOFConstraint.SetMotorSettings*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetMotorSettings_System_UInt32_Jolt_Physics_MotorSettings__" data-uid="Jolt.Physics.SixDOFConstraint.SetMotorSettings(System.UInt32,Jolt.Physics.MotorSettings@)">
+    <span dir="auto">SetMotorSettings(uint, in MotorSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the motor settings for a given axis</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMotorSettings(uint axis, in MotorSettings @in)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>in</code> <a class="xref" href="Jolt.Physics.MotorSettings.html">MotorSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetMotorState_" data-uid="Jolt.Physics.SixDOFConstraint.SetMotorState*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetMotorState_System_UInt32_Jolt_Physics_MotorState_" data-uid="Jolt.Physics.SixDOFConstraint.SetMotorState(System.UInt32,Jolt.Physics.MotorState)">
+    <span dir="auto">SetMotorState(uint, MotorState)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Motor controls. Translation motors work in constraint space of body 1. Rotation motors work in constraint space of body 2 (!).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMotorState(uint axis, MotorState s)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>axis</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>s</code> <a class="xref" href="Jolt.Physics.MotorState.html">MotorState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetRotationLimits_" data-uid="Jolt.Physics.SixDOFConstraint.SetRotationLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetRotationLimits_Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.SixDOFConstraint.SetRotationLimits(Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">SetRotationLimits(in float3, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the rotational limits for this constraint</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetRotationLimits(in float3 min, in float3 max)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>min</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>max</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetTargetOrientationBS_" data-uid="Jolt.Physics.SixDOFConstraint.SetTargetOrientationBS*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetTargetOrientationBS_Unity_Mathematics_quaternion__" data-uid="Jolt.Physics.SixDOFConstraint.SetTargetOrientationBS(Unity.Mathematics.quaternion@)">
+    <span dir="auto">SetTargetOrientationBS(in quaternion)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Set the target orientation in body space (R2 = R1 * inOrientation, where R1 and R2 are the world space rotations for body 1 and 2). Solve: R2 * ConstraintToBody2 = R1 * ConstraintToBody1 * q (see SwingTwistConstraint::GetSwingTwist) and R2 = R1 * inOrientation for q.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetTargetOrientationBS(in quaternion q)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>q</code> <span class="xref">quaternion</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_SetTranslationLimits_" data-uid="Jolt.Physics.SixDOFConstraint.SetTranslationLimits*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_SetTranslationLimits_Unity_Mathematics_float3__Unity_Mathematics_float3__" data-uid="Jolt.Physics.SixDOFConstraint.SetTranslationLimits(Unity.Mathematics.float3@,Unity.Mathematics.float3@)">
+    <span dir="auto">SetTranslationLimits(in float3, in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Update the translation limits for this constraint</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetTranslationLimits(in float3 min, in float3 max)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>min</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+    <dt><code>max</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_SixDOFConstraint_op_Implicit_" data-uid="Jolt.Physics.SixDOFConstraint.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_SixDOFConstraint_op_Implicit_Jolt_Physics_SixDOFConstraint__Jolt_Physics_JPH_SixDOFConstraint_" data-uid="Jolt.Physics.SixDOFConstraint.op_Implicit(Jolt.Physics.SixDOFConstraint)~Jolt.Physics.JPH_SixDOFConstraint*">
+    <span dir="auto">implicit operator JPH_SixDOFConstraint*(SixDOFConstraint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_SixDOFConstraint*(SixDOFConstraint c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.SixDOFConstraint.html">SixDOFConstraint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_SixDOFConstraint.html">JPH_SixDOFConstraint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

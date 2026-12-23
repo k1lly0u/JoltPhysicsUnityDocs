@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Materials | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Materials | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-materials">
+<h1 id="materials">Materials</h1>
+
+<p>A <a class="xref" href="../api/Jolt.Physics.PhysicsMaterialAsset.html">PhysicsMaterialAsset</a> holds the surface properties of a shape, like Unity's PhysicsMaterial.
+Create one with Assets &gt; Create &gt; Jolt &gt; Physics Material and assign it to a shape's Material slot.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Unity counterpart</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Friction</td>
+<td>Dynamic Friction and Static Friction</td>
+<td>One friction coefficient, 0 or more</td>
+</tr>
+<tr>
+<td>Bounciness</td>
+<td>Bounciness</td>
+<td>Jolt's restitution, from 0 for no bounce to 1 for a full bounce</td>
+</tr>
+<tr>
+<td>Friction Combine</td>
+<td>Friction Combine</td>
+<td>How the friction of two touching surfaces is combined</td>
+</tr>
+<tr>
+<td>Bounce Combine</td>
+<td>Bounce Combine</td>
+<td>How the bounciness of two touching surfaces is combined</td>
+</tr>
+<tr>
+<td>Debug Color</td>
+<td>none</td>
+<td>The color the <a href="debug-renderer.html">debug renderer</a> can draw shapes with this material in</td>
+</tr>
+</tbody>
+</table>
+<p>Jolt has one friction value. There is no split between static and dynamic friction.</p>
+<h2 id="combine-modes">Combine modes</h2>
+<p><a class="xref" href="../api/Jolt.Physics.JoltMaterialCombine.html">JoltMaterialCombine</a> works like Unity's PhysicsMaterialCombine.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average</td>
+<td>(a + b) / 2</td>
+</tr>
+<tr>
+<td>Minimum</td>
+<td>The smaller value</td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td>a times b</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>The larger value</td>
+</tr>
+</tbody>
+</table>
+<p>When the two surfaces use different modes, the higher one in the order Average, Minimum, Multiply, Maximum wins, the
+same rule as Unity.</p>
+<h2 id="which-shapes-have-a-material">Which shapes have a material</h2>
+<p>Convex shapes, planes and meshes carry a material. A <a class="xref" href="../api/Jolt.Physics.MeshPhysicsShape.html">MeshPhysicsShape</a> can also have one material
+per submesh. Height fields have no material slot. Compounds and decorators have none of their own, and the shapes inside
+them keep theirs.</p>
+<p>Each contact uses the material of the sub shape that was hit, so the children of a compound and the submeshes of a mesh
+each keep their own surface. The two materials are combined with the pair's mode.</p>
+<p>A side without a material uses its body's Friction and Restitution with Average. When neither side has a material,
+Jolt's own rule applies, which is the square root of the two frictions multiplied and the larger restitution. The body
+defaults are 0.2 and 0, where Unity's default material has a friction of 0.6, so set a material or the body values
+when you port a scene that relies on Unity's default. A rigid body also copies the friction and restitution of its
+root shape's material into its own values.</p>
+<h2 id="from-scripts">From scripts</h2>
+<p>Friction, Bounciness and the combine modes can be changed at runtime and apply from the next physics step, to every
+shape that uses the asset. To change one contact only, edit its contact settings during the step as shown in
+<a href="events.html">Collision events</a>.</p>
+<p>The combine normally runs inside the native library, so materials cost no managed call per contact.</p>
+<h2 id="examples">Examples</h2>
+<p>The PhysicsMaterials scene in the Queries group puts ice, felt, plastic and rubber boxes on a ramp and drops balls with
+different bounciness. See <a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

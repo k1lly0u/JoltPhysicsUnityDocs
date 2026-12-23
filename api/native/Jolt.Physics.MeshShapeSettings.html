@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MeshShapeSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MeshShapeSettings | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.MeshShapeSettings">
+
+
+
+  <h1 id="Jolt_Physics_MeshShapeSettings" data-uid="Jolt.Physics.MeshShapeSettings" class="text-break">
+    <span dir="auto">Class MeshShapeSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"></div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class MeshShapeSettings : ShapeSettings, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle.html">NativeHandle</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeHandle-1.html">NativeHandle</a>&lt;<a class="xref" href="Jolt.Physics.JPH_ShapeSettings.html">JPH_ShapeSettings</a>&gt;</div>
+      <div><a class="xref" href="Jolt.Physics.ShapeSettings.html">ShapeSettings</a></div>
+      <div><span class="xref">MeshShapeSettings</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="Jolt.Physics.ShapeSettings.html#Jolt_Physics_ShapeSettings_UserData">ShapeSettings.UserData</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.ShapeSettings.html#Jolt_Physics_ShapeSettings_DisposeNative">ShapeSettings.DisposeNative()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.ShapeSettings.html#Jolt_Physics_ShapeSettings_AddRef">ShapeSettings.AddRef()</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.ShapeSettings.html#Jolt_Physics_ShapeSettings_Release">ShapeSettings.Release()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Handle">NativeHandle.Handle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_OwnsHandle">NativeHandle.OwnsHandle</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsNull">NativeHandle.IsNull</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_IsDisposed">NativeHandle.IsDisposed</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_FromFinalizer">NativeHandle.FromFinalizer</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnership">NativeHandle.ReleaseOwnership()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_ReleaseOwnershipAndDispose">NativeHandle.ReleaseOwnershipAndDispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose">NativeHandle.Dispose()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_Dispose_System_Boolean_">NativeHandle.Dispose(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandle.html#Jolt_Physics_NativeHandle_DisposeManaged">NativeHandle.DisposeManaged()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="../Jolt.Physics.NativeHandleExtensions.html#Jolt_Physics_NativeHandleExtensions_As__1_Jolt_Physics_NativeHandle_">NativeHandleExtensions.As&lt;TNative&gt;(NativeHandle)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_MeshShapeSettings__ctor_" data-uid="Jolt.Physics.MeshShapeSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings__ctor_System_IntPtr_System_Boolean_" data-uid="Jolt.Physics.MeshShapeSettings.#ctor(System.IntPtr,System.Boolean)">
+    <span dir="auto">MeshShapeSettings(nint, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MeshShapeSettings(nint handle, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_ActiveEdgeCosThresholdAngle_" data-uid="Jolt.Physics.MeshShapeSettings.ActiveEdgeCosThresholdAngle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_ActiveEdgeCosThresholdAngle" data-uid="Jolt.Physics.MeshShapeSettings.ActiveEdgeCosThresholdAngle">
+    <span dir="auto">ActiveEdgeCosThresholdAngle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Cosine of the threshold angle (if the angle between the two triangles is bigger than this, the edge is active, note that a concave edge is always inactive). Setting this value too small can cause ghost collisions with edges, setting it too big can cause depenetration artifacts (objects not depenetrating quickly). Valid ranges are between cos(0 degrees) and cos(90 degrees). The default value is cos(5 degrees). Negative values will make all edges active and causes EActiveEdgeMode::CollideOnlyWithActive to behave as EActiveEdgeMode::CollideWithAll. This speeds up the build process but will require all bodies that can interact with the mesh to use BodyCreationSettings::mEnhancedInternalEdgeRemoval = true.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ActiveEdgeCosThresholdAngle { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_BuildQuality_" data-uid="Jolt.Physics.MeshShapeSettings.BuildQuality*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_BuildQuality" data-uid="Jolt.Physics.MeshShapeSettings.BuildQuality">
+    <span dir="auto">BuildQuality</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Build quality (FavorRuntimePerformance / FavorBuildSpeed)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MeshShapeBuildQuality BuildQuality { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MeshShapeBuildQuality.html">MeshShapeBuildQuality</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_MaxTrianglesPerLeaf_" data-uid="Jolt.Physics.MeshShapeSettings.MaxTrianglesPerLeaf*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_MaxTrianglesPerLeaf" data-uid="Jolt.Physics.MeshShapeSettings.MaxTrianglesPerLeaf">
+    <span dir="auto">MaxTrianglesPerLeaf</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maximum number of triangles in each leaf of the axis aligned box tree. This is a balance between memory and performance. Can be in the range [1, MeshShape::MaxTrianglesPerLeaf]. Sensible values are between 4 (for better performance) and 8 (for less memory usage).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint MaxTrianglesPerLeaf { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_PerTriangleUserData_" data-uid="Jolt.Physics.MeshShapeSettings.PerTriangleUserData*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_PerTriangleUserData" data-uid="Jolt.Physics.MeshShapeSettings.PerTriangleUserData">
+    <span dir="auto">PerTriangleUserData</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>If true, the triangle's user data can be retrieved per triangle (uses more memory)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool PerTriangleUserData { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_AddIndexedTriangle_" data-uid="Jolt.Physics.MeshShapeSettings.AddIndexedTriangle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_AddIndexedTriangle_Jolt_Physics_IndexedTriangle__" data-uid="Jolt.Physics.MeshShapeSettings.AddIndexedTriangle(Jolt.Physics.IndexedTriangle@)">
+    <span dir="auto">AddIndexedTriangle(in IndexedTriangle)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append one indexed triangle (vertex indices, material index, user data)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddIndexedTriangle(in IndexedTriangle triangle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>triangle</code> <a class="xref" href="Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_AddMaterial_" data-uid="Jolt.Physics.MeshShapeSettings.AddMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_AddMaterial_Jolt_Physics_PhysicsMaterial_" data-uid="Jolt.Physics.MeshShapeSettings.AddMaterial(Jolt.Physics.PhysicsMaterial)">
+    <span dir="auto">AddMaterial(PhysicsMaterial)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append one material (reference counted, may be null), returns its index</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint AddMaterial(PhysicsMaterial material)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>material</code> <a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_AddTriangleVertex_" data-uid="Jolt.Physics.MeshShapeSettings.AddTriangleVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_AddTriangleVertex_Unity_Mathematics_float3__" data-uid="Jolt.Physics.MeshShapeSettings.AddTriangleVertex(Unity.Mathematics.float3@)">
+    <span dir="auto">AddTriangleVertex(in float3)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Append one triangle vertex</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AddTriangleVertex(in float3 vertex)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertex</code> <span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_ClearIndexedTriangles_" data-uid="Jolt.Physics.MeshShapeSettings.ClearIndexedTriangles*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_ClearIndexedTriangles" data-uid="Jolt.Physics.MeshShapeSettings.ClearIndexedTriangles">
+    <span dir="auto">ClearIndexedTriangles()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all indexed triangles</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearIndexedTriangles()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_ClearMaterials_" data-uid="Jolt.Physics.MeshShapeSettings.ClearMaterials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_ClearMaterials" data-uid="Jolt.Physics.MeshShapeSettings.ClearMaterials">
+    <span dir="auto">ClearMaterials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all materials</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearMaterials()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_ClearTriangleVertices_" data-uid="Jolt.Physics.MeshShapeSettings.ClearTriangleVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_ClearTriangleVertices" data-uid="Jolt.Physics.MeshShapeSettings.ClearTriangleVertices">
+    <span dir="auto">ClearTriangleVertices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove all triangle vertices</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ClearTriangleVertices()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_Create_" data-uid="Jolt.Physics.MeshShapeSettings.Create*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_Create_System_ReadOnlySpan_Jolt_Physics_Triangle__System_ReadOnlySpan_Jolt_Physics_PhysicsMaterial__System_Boolean_" data-uid="Jolt.Physics.MeshShapeSettings.Create(System.ReadOnlySpan{Jolt.Physics.Triangle},System.ReadOnlySpan{Jolt.Physics.PhysicsMaterial},System.Boolean)">
+    <span dir="auto">Create(ReadOnlySpan&lt;Triangle&gt;, ReadOnlySpan&lt;PhysicsMaterial&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create mesh shape settings from a triangle list. materialList/numMaterials is the optional material set referenced by JPH_Triangle::materialIndex (pass null/0 for the default single material). Material handles are reference counted, any may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MeshShapeSettings Create(ReadOnlySpan&lt;Triangle&gt; triangles, ReadOnlySpan&lt;PhysicsMaterial&gt; materialList, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>triangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.Triangle.html">Triangle</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>materialList</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MeshShapeSettings.html">MeshShapeSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_CreateIndexed_" data-uid="Jolt.Physics.MeshShapeSettings.CreateIndexed*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_CreateIndexed_System_ReadOnlySpan_Unity_Mathematics_float3__System_ReadOnlySpan_Jolt_Physics_IndexedTriangle__System_ReadOnlySpan_Jolt_Physics_PhysicsMaterial__System_Boolean_" data-uid="Jolt.Physics.MeshShapeSettings.CreateIndexed(System.ReadOnlySpan{Unity.Mathematics.float3},System.ReadOnlySpan{Jolt.Physics.IndexedTriangle},System.ReadOnlySpan{Jolt.Physics.PhysicsMaterial},System.Boolean)">
+    <span dir="auto">CreateIndexed(ReadOnlySpan&lt;float3&gt;, ReadOnlySpan&lt;IndexedTriangle&gt;, ReadOnlySpan&lt;PhysicsMaterial&gt;, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Create mesh shape settings from a vertex list + indexed triangles. materialList/numMaterials is the optional material set referenced by JPH_IndexedTriangle::materialIndex (pass null/0 for the default single material). Material handles are reference counted, any may be null.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MeshShapeSettings CreateIndexed(ReadOnlySpan&lt;float3&gt; vertices, ReadOnlySpan&lt;IndexedTriangle&gt; indexedTris, ReadOnlySpan&lt;PhysicsMaterial&gt; materialList, bool ownsHandle = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+    <dt><code>indexedTris</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>materialList</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a>&gt;</dt>
+    <dd></dd>
+    <dt><code>ownsHandle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MeshShapeSettings.html">MeshShapeSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_CreateShape_" data-uid="Jolt.Physics.MeshShapeSettings.CreateShape*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_CreateShape_System_String__" data-uid="Jolt.Physics.MeshShapeSettings.CreateShape(System.String@)">
+    <span dir="auto">CreateShape(out string)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Build a MeshShape from these settings (typed equivalent of ShapeSettings::Create())</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MeshShape CreateShape(out string outError)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outError</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.MeshShape.html">MeshShape</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetIndexedTriangle_" data-uid="Jolt.Physics.MeshShapeSettings.GetIndexedTriangle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetIndexedTriangle_System_UInt32_" data-uid="Jolt.Physics.MeshShapeSettings.GetIndexedTriangle(System.UInt32)">
+    <span dir="auto">GetIndexedTriangle(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get indexed triangle at inIndex (&lt; GetNumIndexedTriangles)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IndexedTriangle GetIndexedTriangle(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetMaterial_" data-uid="Jolt.Physics.MeshShapeSettings.GetMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetMaterial_System_UInt32_" data-uid="Jolt.Physics.MeshShapeSettings.GetMaterial(System.UInt32)">
+    <span dir="auto">GetMaterial(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get material at inIndex (&lt; GetNumMaterials), borrowed const pointer (may be null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PhysicsMaterial GetMaterial(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetNumIndexedTriangles_" data-uid="Jolt.Physics.MeshShapeSettings.GetNumIndexedTriangles*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetNumIndexedTriangles" data-uid="Jolt.Physics.MeshShapeSettings.GetNumIndexedTriangles">
+    <span dir="auto">GetNumIndexedTriangles()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of indexed triangles</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumIndexedTriangles()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetNumMaterials_" data-uid="Jolt.Physics.MeshShapeSettings.GetNumMaterials*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetNumMaterials" data-uid="Jolt.Physics.MeshShapeSettings.GetNumMaterials">
+    <span dir="auto">GetNumMaterials()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of materials</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumMaterials()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetNumTriangleVertices_" data-uid="Jolt.Physics.MeshShapeSettings.GetNumTriangleVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetNumTriangleVertices" data-uid="Jolt.Physics.MeshShapeSettings.GetNumTriangleVertices">
+    <span dir="auto">GetNumTriangleVertices()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Number of triangle vertices</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public uint GetNumTriangleVertices()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_GetTriangleVertex_" data-uid="Jolt.Physics.MeshShapeSettings.GetTriangleVertex*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_GetTriangleVertex_System_UInt32_" data-uid="Jolt.Physics.MeshShapeSettings.GetTriangleVertex(System.UInt32)">
+    <span dir="auto">GetTriangleVertex(uint)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Get triangle vertex at inIndex (&lt; GetNumTriangleVertices)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float3 GetTriangleVertex(uint index)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">float3</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_Sanitize_" data-uid="Jolt.Physics.MeshShapeSettings.Sanitize*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_Sanitize" data-uid="Jolt.Physics.MeshShapeSettings.Sanitize">
+    <span dir="auto">Sanitize()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Remove degenerate and duplicate triangles before building the mesh</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Sanitize()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_SetIndexedTriangles_" data-uid="Jolt.Physics.MeshShapeSettings.SetIndexedTriangles*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_SetIndexedTriangles_System_ReadOnlySpan_Jolt_Physics_IndexedTriangle__" data-uid="Jolt.Physics.MeshShapeSettings.SetIndexedTriangles(System.ReadOnlySpan{Jolt.Physics.IndexedTriangle})">
+    <span dir="auto">SetIndexedTriangles(ReadOnlySpan&lt;IndexedTriangle&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the full indexed-triangle list</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetIndexedTriangles(ReadOnlySpan&lt;IndexedTriangle&gt; triangles)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>triangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Jolt.Physics.IndexedTriangle.html">IndexedTriangle</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_SetMaterial_" data-uid="Jolt.Physics.MeshShapeSettings.SetMaterial*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_SetMaterial_System_UInt32_Jolt_Physics_PhysicsMaterial_" data-uid="Jolt.Physics.MeshShapeSettings.SetMaterial(System.UInt32,Jolt.Physics.PhysicsMaterial)">
+    <span dir="auto">SetMaterial(uint, PhysicsMaterial)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the material at inIndex (&lt; GetNumMaterials), reference counted (may be null)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetMaterial(uint index, PhysicsMaterial material)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+    <dt><code>material</code> <a class="xref" href="Jolt.Physics.PhysicsMaterial.html">PhysicsMaterial</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_SetTriangleVertices_" data-uid="Jolt.Physics.MeshShapeSettings.SetTriangleVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_SetTriangleVertices_System_ReadOnlySpan_Unity_Mathematics_float3__" data-uid="Jolt.Physics.MeshShapeSettings.SetTriangleVertices(System.ReadOnlySpan{Unity.Mathematics.float3})">
+    <span dir="auto">SetTriangleVertices(ReadOnlySpan&lt;float3&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Replace the full triangle-vertex list</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetTriangleVertices(ReadOnlySpan&lt;float3&gt; vertices)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>vertices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<span class="xref">float3</span>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_MeshShapeSettings_op_Implicit_" data-uid="Jolt.Physics.MeshShapeSettings.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_MeshShapeSettings_op_Implicit_Jolt_Physics_MeshShapeSettings__Jolt_Physics_JPH_MeshShapeSettings_" data-uid="Jolt.Physics.MeshShapeSettings.op_Implicit(Jolt.Physics.MeshShapeSettings)~Jolt.Physics.JPH_MeshShapeSettings*">
+    <span dir="auto">implicit operator JPH_MeshShapeSettings*(MeshShapeSettings)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_MeshShapeSettings*(MeshShapeSettings c)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>c</code> <a class="xref" href="Jolt.Physics.MeshShapeSettings.html">MeshShapeSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_MeshShapeSettings.html">JPH_MeshShapeSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ConstraintSpringSettings | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ConstraintSpringSettings | Jolt Physics for Unity ">
+      
+      <meta name="description" content="Inspector friendly copy of Jolt&#39;s SpringSettings. It describes how soft a constraint limit or a motor&#39;s position target is, either as a frequency and damping ratio or as a stiffness and damping. Like the spring and damper of a Unity JointSpring or JointDrive.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.ConstraintSpringSettings">
+
+
+
+  <h1 id="Jolt_Physics_ConstraintSpringSettings" data-uid="Jolt.Physics.ConstraintSpringSettings" class="text-break">
+    <span dir="auto">Class ConstraintSpringSettings</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>Inspector friendly copy of Jolt's SpringSettings. It describes how soft a constraint limit or a motor's
+position target is, either as a frequency and damping ratio or as a stiffness and damping.
+Like the spring and damper of a Unity JointSpring or JointDrive.</p>
+</div>
+  <div class="markdown conceptual">
+<p>See <a href="../manual/constraints.html">Constraints</a> in the manual.</p>
+</div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Serializable]
+public class ConstraintSpringSettings</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ConstraintSpringSettings</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_ConstraintSpringSettings__ctor_" data-uid="Jolt.Physics.ConstraintSpringSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings__ctor" data-uid="Jolt.Physics.ConstraintSpringSettings.#ctor">
+    <span dir="auto">ConstraintSpringSettings()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a frequency mode spring with a frequency of 0, which makes the constraint hard.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConstraintSpringSettings()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintSpringSettings__ctor_" data-uid="Jolt.Physics.ConstraintSpringSettings.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings__ctor_Jolt_Physics_SpringMode_System_Single_System_Single_" data-uid="Jolt.Physics.ConstraintSpringSettings.#ctor(Jolt.Physics.SpringMode,System.Single,System.Single)">
+    <span dir="auto">ConstraintSpringSettings(SpringMode, float, float)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a spring with the given mode, frequency or stiffness, and damping.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConstraintSpringSettings(SpringMode springMode, float frequencyOrStiffness, float damping)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>springMode</code> <a class="xref" href="native/Jolt.Physics.SpringMode.html">SpringMode</a></dt>
+    <dd></dd>
+    <dt><code>frequencyOrStiffness</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+    <dt><code>damping</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings_damping" data-uid="Jolt.Physics.ConstraintSpringSettings.damping">
+    <span dir="auto">damping</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>In frequency mode, the damping ratio where 0 is no damping and 1 is critical damping. In stiffness mode,
+the damping c in N s/m for a linear spring or N s m/rad for an angular one. In mass normalized mode, the
+damping is multiplied by the constraint's effective mass. Even 0 loses some energy each step, so the
+spring never oscillates forever. Negative values are clamped to 0 when sent to Jolt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;When springMode = SpringMode.FrequencyAndDamping this is the damping ratio (0 = no damping, 1 = critical damping).When springMode = SpringMode.StiffnessAndDamping this is the damping (c) in the spring equation F = -k * x - c * v for a linear or T = -k * theta - c * w for an angular spring.Units are N s / m for a linear spring and N s m / rad for an angular spring.When springMode = SpringMode.MassNormalizedStiffnessAndDamping this is the damping (c) in the spring equation F = m_eff * (-k * x - c * v) for a linear or T = i_eff * (-k * theta - c * w) for an angular spring.m_eff / i_eff is the effective mass / inertia of the constraint.Units are 1 / s for a linear spring and 1 / rad s for an angular spring.Note that if you set this to 0, you will not get an infinite oscillation. Because we integrate physics using an explicit Euler scheme, there is always energy loss.This is done to keep the simulation from exploding, because with a damping of 0 and even the slightest rounding error, the oscillation could become bigger and bigger until the simulation explodes.&quot;)]
+public float damping</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings_frequencyOrStiffness" data-uid="Jolt.Physics.ConstraintSpringSettings.frequencyOrStiffness">
+    <span dir="auto">frequencyOrStiffness</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>In frequency mode, the oscillation frequency in Hz. A value of 0 or less makes the constraint hard and
+ignores <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html#Jolt_Physics_ConstraintSpringSettings_damping">damping</a>. In stiffness mode, the spring stiffness k in N/m for a linear spring or
+N m/rad for an angular one. In mass normalized mode, the stiffness is multiplied by the constraint's
+effective mass, in 1/s² for a linear spring, so much smaller values work regardless of mass.
+Negative values are clamped to 0 when sent to Jolt.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;When springMode = SpringMode.FrequencyAndDamping.If &gt; 0 the constraint will be soft and this specifies the oscillation frequency in Hz.If &lt;= 0, mDamping is ignored and the constraint will have hard limits (as hard as the time step / the number of velocity / position solver steps allows).When springMode = SpringMode.StiffnessAndDamping:Specifies the stiffness (k) in the spring equation F = -k * x - c * v for a linear or T = -k * theta - c * w for an angular spring.Units are N / m for a linear spring and N m / rad for an angular spring.Note that stiffness values are large numbers. To calculate a ballpark value for the needed stiffness you can use:force = stiffness * delta_spring_length = mass * gravity &lt;=&gt; stiffness = mass * gravity / delta_spring_length.So if your object weighs 1500 kg and the spring compresses by 2 meters, you need a stiffness in the order of 1500 * 9.81 / 2 ~ 7500 N/m.When springMode = SpringMode.MassNormalizedStiffnessAndDamping:specifies the stiffness (k) in the spring equation F = m_eff * (-k * x - c * v) for a linear or T = i_eff * (-k * theta - c * w) for an angular spring.m_eff / i_eff is the effective mass / inertia of the constraint.Units are 1 / s^2 for a linear spring and 1 / rad s^2 for an angular spring.Since the stiffness is multiplied by the effective mass / inertia of the constraint, you can use much smaller stiffness values and they will be mass independent.&quot;)]
+public float frequencyOrStiffness</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings_springMode" data-uid="Jolt.Physics.ConstraintSpringSettings.springMode">
+    <span dir="auto">springMode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html#Jolt_Physics_ConstraintSpringSettings_frequencyOrStiffness">frequencyOrStiffness</a> and <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html#Jolt_Physics_ConstraintSpringSettings_damping">damping</a> are read. Defaults to
+<a class="xref" href="native/Jolt.Physics.SpringMode.html#Jolt_Physics_SpringMode_FrequencyAndDamping">FrequencyAndDamping</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Selects the way in which the spring is defined. See the descriptions of the frequencyOrStiffness and damping properties.&quot;)]
+public SpringMode springMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SpringMode.html">SpringMode</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_ConstraintSpringSettings_ApplyTo_" data-uid="Jolt.Physics.ConstraintSpringSettings.ApplyTo*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings_ApplyTo_Jolt_Physics_SpringSettings__" data-uid="Jolt.Physics.ConstraintSpringSettings.ApplyTo(Jolt.Physics.SpringSettings*)">
+    <span dir="auto">ApplyTo(SpringSettings*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Writes these settings into a native Jolt spring settings struct, the same way as <a class="xref" href="Jolt.Physics.ConstraintSpringSettings.html#Jolt_Physics_ConstraintSpringSettings_ToNative">ToNative()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void ApplyTo(SpringSettings* settings)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>settings</code> <a class="xref" href="native/Jolt.Physics.SpringSettings.html">SpringSettings</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ConstraintSpringSettings_ToNative_" data-uid="Jolt.Physics.ConstraintSpringSettings.ToNative*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ConstraintSpringSettings_ToNative" data-uid="Jolt.Physics.ConstraintSpringSettings.ToNative">
+    <span dir="auto">ToNative()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the settings as Jolt's SpringSettings struct. Negative frequency, stiffness or damping is
+clamped to 0 because Jolt asserts on negative values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SpringSettings ToNative()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="native/Jolt.Physics.SpringSettings.html">SpringSettings</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

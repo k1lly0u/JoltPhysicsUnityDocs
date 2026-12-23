@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Project settings and the world | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Project settings and the world | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-project-settings">
+<h1 id="project-settings-and-the-world">Project settings and the world</h1>
+
+<h2 id="the-configuration-asset">The configuration asset</h2>
+<p>Project-wide settings live in a <a class="xref" href="../api/Jolt.Physics.Configuration.JoltConfiguration.html">JoltConfiguration</a> asset, the counterpart of Unity's
+Physics project settings. Opening Project Settings &gt; Jolt Physics creates <code>Assets/Resources/JoltConfiguration.asset</code>
+if there is none. It has to stay in a Resources folder with that name, because players load it from there.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World</td>
+<td>Auto Create World, Gravity, Default Static Layer, Default Moving Layer</td>
+</tr>
+<tr>
+<td>Layers and Collision Matrix</td>
+<td>Object layers, which pairs collide and the broad phase layer of each. See <a href="queries-and-layers.html">Queries and layers</a>.</td>
+</tr>
+<tr>
+<td>Simulation and Limits</td>
+<td>Max bodies, body pairs and contact constraints, solver iterations, sleep thresholds, collision steps, temp allocator size</td>
+</tr>
+<tr>
+<td>Native Library</td>
+<td>Use Debug Jolt Library, and whether double precision is on</td>
+</tr>
+</tbody>
+</table>
+<p>Changes apply the next time a world starts.</p>
+<p>Raise Collision Steps when fast or tall stacks of bodies jitter. The limits are fixed for the life of a world. When
+Jolt runs out of body pairs or contact constraints it drops them and bodies start to pass through each other, so raise
+the limits for large scenes. Raise Temp Allocator Size if Jolt reports that it ran out of temporary memory.</p>
+<p>Use Debug Jolt Library sets the <code>JOLT_NATIVE_DEBUG</code> define and loads the debug build of Jolt, which logs Jolt's
+asserts. It is much slower, so use it only to track down a problem.</p>
+<h2 id="starting-the-world">Starting the world</h2>
+<p>There is one Jolt world at a time. It starts in one of three ways.</p>
+<ul>
+<li><strong>Automatically.</strong> When the first scene has no <a class="xref" href="../api/Jolt.Physics.Jolt.html">Jolt</a> component, the world starts before any
+<code>Awake</code> from the project configuration. Turn this off with Auto Create World.</li>
+<li><strong>From a Jolt component.</strong> GameObject &gt; Jolt &gt; Jolt World adds one. It can point at a different configuration asset,
+and it runs before every other script.</li>
+<li><strong>From code.</strong> <code>JoltPhysics.Initialize(config)</code>, <code>JoltPhysics.Shutdown()</code> and <code>JoltPhysics.Reinitialize(config)</code>.</li>
+</ul>
+<p>The world steps once per <code>FixedUpdate</code> with <code>Time.fixedDeltaTime</code>. Change the step rate in Project Settings &gt; Time.
+There is no manual <code>Simulate</code>. The world shuts down when play mode ends or the player quits.</p>
+<p>When scenes change, the first Jolt component to wake owns the world. Other Jolt components are ignored while it lives,
+for example in additive scenes. When the owner's scene unloads the world keeps running until the unloading bodies have
+left, and the next Jolt component then replaces it with its own configuration.</p>
+<h2 id="from-scripts">From scripts</h2>
+<p>Use the <a class="xref" href="../api/Jolt.Physics.JoltPhysics.html">JoltPhysics</a> class, the counterpart of Unity's Physics class.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsInitialized</code></td>
+<td>Whether a world is running</td>
+</tr>
+<tr>
+<td><code>Initialize</code>, <code>Shutdown</code>, <code>Reinitialize</code></td>
+<td>Start, stop or restart the world</td>
+</tr>
+<tr>
+<td><code>OnInitialized</code>, <code>OnShutdown</code></td>
+<td>Raised after a world starts and before it is destroyed</td>
+</tr>
+<tr>
+<td><code>gravity</code></td>
+<td>Like <code>Physics.gravity</code>. Setting it changes the running world.</td>
+</tr>
+<tr>
+<td><code>Configuration</code>, <code>World</code>, <code>PhysicsSystem</code></td>
+<td>The configuration, the running <a class="xref" href="../api/Jolt.Physics.PhysicsWorld.html">PhysicsWorld</a> and Jolt's native <a class="xref" href="../api/Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></td>
+</tr>
+</tbody>
+</table>
+<p>The same members exist on the <a class="xref" href="../api/Jolt.Physics.Jolt.html">Jolt</a> component class. In a script outside the <code>Jolt</code> namespaces
+<code>Jolt.</code> means the namespace, so write <code>JoltPhysics.</code> there. See
+<a href="physx-to-jolt.html#name-clashes">name clashes</a>.</p>
+<h2 id="double-precision">Double precision</h2>
+<p>Add <code>JOLT_DOUBLE_PRECISION</code> to Player Settings &gt; Scripting Define Symbols to use doubles for world positions, for very
+large worlds. The package then loads the double precision build of Jolt. Only Windows x64 has those libraries for now.</p>
+<h2 id="editor-scripting">Editor scripting</h2>
+<p><a class="xref" href="../api/Jolt.Physics.Editor.JoltProjectSettings.html">JoltProjectSettings</a> finds or creates the project configuration and sets scripting defines.
+<a class="xref" href="../api/Jolt.Physics.Editor.JoltLayerMapping.html">JoltLayerMapping</a> adds object layers for Unity layers with their collisions, the same as the
+button in the settings page.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

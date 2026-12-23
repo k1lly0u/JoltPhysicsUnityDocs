@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Bodies | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Bodies | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-bodies">
+<h1 id="bodies">Bodies</h1>
+
+<p>A body is what Jolt simulates. In this package a body is a component on a GameObject, and its collision volume comes
+from <a href="shapes.html">shape</a> components on the same GameObject or its children.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Unity counterpart</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.RigidPhysicsBody.html">RigidPhysicsBody</a></td>
+<td>Rigidbody</td>
+<td>A rigid body that is static, kinematic or dynamic</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a></td>
+<td>Cloth</td>
+<td>A deformable body built from a mesh. See <a href="soft-bodies.html">Soft bodies</a>.</td>
+</tr>
+<tr>
+<td>A shape with no body</td>
+<td>Collider without a Rigidbody</td>
+<td>An implicit static body, created for you</td>
+</tr>
+</tbody>
+</table>
+<p>Both body components derive from <a class="xref" href="../api/Jolt.Physics.PhysicsBody.html">PhysicsBody</a>, which holds the settings every Jolt body has.</p>
+<h2 id="adding-a-body">Adding a body</h2>
+<p>Add a shape such as <a class="xref" href="../api/Jolt.Physics.BoxPhysicsShape.html">BoxPhysicsShape</a> to a GameObject, then add a
+<a class="xref" href="../api/Jolt.Physics.RigidPhysicsBody.html">RigidPhysicsBody</a>. GameObject &gt; Jolt has ready made objects too (Static Floor, Dynamic Box,
+Kinematic Platform, Trigger Volume).</p>
+<p>The body is created in <code>Awake</code> when the world is running and added to the world in <code>OnEnable</code>. Disabling the
+component or its GameObject takes the body out of the world and keeps it, so enabling it again is cheap. Destroying
+the component destroys the body.</p>
+<h2 id="which-shapes-a-body-uses">Which shapes a body uses</h2>
+<p>Leave Physics Shape empty and the body gathers the enabled shapes on its own GameObject and on child GameObjects. It
+stops at a child that has its own body. One shape is used as it is. Several shapes become one compound shape, with
+each child placed by its Transform relative to the body. Assign Physics Shape to pick one shape yourself, for example a
+compound or a decorator.</p>
+<p>The Transform rotation and scale are applied to the shape. When the scale of the body or of a gathered child changes,
+the shape is rebuilt before the next physics step. For a body you scale every frame, turn off Rebuild On Scale Change
+and call <code>RebuildShape()</code> when you want the new size. <code>RebuildShape()</code> is also how you apply a child you moved by
+hand.</p>
+<h2 id="motion-types">Motion types</h2>
+<table>
+<thead>
+<tr>
+<th>Motion type</th>
+<th>Moves by</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static</td>
+<td>Never moves on its own. Moving its Transform teleports it.</td>
+<td>A collider without a Rigidbody</td>
+</tr>
+<tr>
+<td>Kinematic</td>
+<td>Your script, with <code>MovePosition</code> and <code>MoveRotation</code>, or by following its Transform</td>
+<td><code>Rigidbody.isKinematic = true</code></td>
+</tr>
+<tr>
+<td>Dynamic</td>
+<td>Forces, gravity and contacts</td>
+<td>A normal Rigidbody</td>
+</tr>
+</tbody>
+</table>
+<p>Change it at runtime with <code>MotionType</code> or <code>isKinematic</code>. Jolt gives a static body no motion properties, so switching a
+static body to kinematic or dynamic rebuilds it. Turn on Allow Dynamic Or Kinematic on a static body that you plan to
+switch, and the change is made in place. A body needs a mass above zero to become dynamic.</p>
+<p>A kinematic body with Follow Transform on follows its Transform every physics step, so an animated platform pushes
+the bodies on it the right way.</p>
+<h2 id="mass">Mass</h2>
+<p>Jolt computes the mass from the shapes' volume at a density of 1000 kg per cubic metre, so a 1 m cube weighs 1000 kg.
+Unity's default of 1 kg does not apply. To set the mass yourself, set Override Mass Properties to Calculate Inertia
+and fill in Explicit Mass, or set <code>mass</code> from a script. <code>centerOfMass</code> overrides the computed center of mass and
+<code>ResetCenterOfMass()</code> goes back to it.</p>
+<p>A body that only has a <a class="xref" href="../api/Jolt.Physics.MeshPhysicsShape.html">MeshPhysicsShape</a> has no volume. Give it a mass and inertia with Mass And
+Inertia Provided.</p>
+<h2 id="moving-bodies-from-scripts">Moving bodies from scripts</h2>
+<p>The Rigidbody style API is on <a class="xref" href="../api/Jolt.Physics.RigidPhysicsBody.html">RigidPhysicsBody</a> and works with Unity types.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Launcher : MonoBehaviour
+{
+    public RigidPhysicsBody body;
+
+    void FixedUpdate()
+    {
+        if (Input.GetKey(KeyCode.Space))
+            body.AddForce(Vector3.up * 20000f);
+
+        body.AddTorque(Vector3.up * 50f, ForceMode.Acceleration);
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddForce</code>, <code>AddRelativeForce</code>, <code>AddForceAtPosition</code>, <code>AddTorque</code>, <code>AddRelativeTorque</code>, <code>AddExplosionForce</code></td>
+<td>Forces with a <code>ForceMode</code>, like Rigidbody</td>
+</tr>
+<tr>
+<td><code>linearVelocity</code>, <code>angularVelocity</code>, <code>GetPointVelocity</code></td>
+<td>Velocities in world space. Angular velocity is in radians per second.</td>
+</tr>
+<tr>
+<td><code>MovePosition</code>, <code>MoveRotation</code></td>
+<td>Moves a kinematic body over the next step, or teleports any other body</td>
+</tr>
+<tr>
+<td><code>position</code>, <code>rotation</code>, <code>Teleport</code></td>
+<td>Places the body at once, without interpolation</td>
+</tr>
+<tr>
+<td><code>useGravity</code>, <code>GravityFactor</code></td>
+<td>Gravity on or off, or scaled for this body</td>
+</tr>
+<tr>
+<td><code>linearDamping</code>, <code>angularDamping</code>, <code>maxLinearVelocity</code>, <code>maxAngularVelocity</code></td>
+<td>Damping and speed limits</td>
+</tr>
+<tr>
+<td><code>constraints</code>, <code>AllowedDOFs</code></td>
+<td>Frozen axes. <code>constraints</code> uses Unity's <code>RigidbodyConstraints</code>.</td>
+</tr>
+<tr>
+<td><code>Sleep</code>, <code>WakeUp</code>, <code>IsSleeping</code></td>
+<td>Sleep control, like Rigidbody</td>
+</tr>
+<tr>
+<td><code>ApplyBuoyancyImpulse</code></td>
+<td>Buoyancy and drag from a flat water surface. See the WaterBuoyancy example.</td>
+</tr>
+</tbody>
+</table>
+<p>Forces added between two physics steps act during the next step. Use them from <code>FixedUpdate</code>, as with PhysX.</p>
+<h2 id="interpolation">Interpolation</h2>
+<p>The world steps in <code>FixedUpdate</code>. With Interpolation set to Interpolate the Transform is blended between the last two
+steps once per frame, so the body moves smoothly at any frame rate. None writes the Transform after every step. There
+is no Extrapolate. See <a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a>.</p>
+<h2 id="layers-sleeping-and-sensors">Layers, sleeping and sensors</h2>
+<ul>
+<li><strong>Object layer.</strong> Each body is on one object layer. By default it is the configuration's Default Static Layer or
+Default Moving Layer, picked from the motion type. Turn on Override Object Layer to choose one. See
+<a href="queries-and-layers.html">Queries and layers</a>.</li>
+<li><strong>Sleeping.</strong> A body sleeps after 0.5 s with every point moving slower than 0.03 m/s. Allow Sleeping turns it off
+for one body. Activation Mode decides whether the body starts awake.</li>
+<li><strong>Sensors.</strong> Is Sensor makes the body a trigger. Sensors detect overlaps and send trigger messages, and nothing
+bounces off them. In Jolt this is a body setting, not a shape setting. See <a href="events.html">Collision events</a>.</li>
+<li><strong>Friction and restitution.</strong> The body's Friction (default 0.2) and Restitution (default 0) apply when its shapes
+have no <a href="materials.html">material</a>.</li>
+</ul>
+<h2 id="implicit-static-colliders">Implicit static colliders</h2>
+<p>A shape with no body on itself or a parent, and that no character, ragdoll or compound uses, gets a static body of
+its own at <code>Start</code>, on the Default Static Layer. Moving its Transform moves it, changing its scale rebuilds it and
+disabling it removes it. To give it another layer or make it a trigger, add a <a class="xref" href="../api/Jolt.Physics.RigidPhysicsBody.html">RigidPhysicsBody</a>
+with Motion Type Static.</p>
+<h2 id="going-lower">Going lower</h2>
+<p><code>BodyID</code> is the body's id in the Jolt world. <code>PhysicsBody.FromBodyID</code> turns an id from a query or a contact back into
+the component. The methods inherited from <a class="xref" href="../api/Jolt.Physics.PhysicsBody.html">PhysicsBody</a> such as <code>GetLinearVelocity</code>,
+<code>SetLinearVelocity</code>, <code>AddImpulse</code> and <code>MoveKinematic</code> call Jolt's BodyInterface directly with Unity.Mathematics types.
+The <a href="../api/native/index.html">native bindings</a> cover the rest of Jolt.</p>
+<h2 id="examples">Examples</h2>
+<p>The Basics group shows bodies in use. HelloWorld and Stacking are the simplest. MassAndCenterOfMass, AllowedDOFs,
+MotionQuality, DampingAndGravity, KinematicAndRuntimeChanges and SaveRestoreState each cover one topic. See
+<a href="examples.html">Examples</a>.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

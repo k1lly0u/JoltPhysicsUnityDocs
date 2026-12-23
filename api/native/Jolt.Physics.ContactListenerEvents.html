@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ContactListenerEvents | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ContactListenerEvents | Jolt Physics for Unity ">
+      
+      <meta name="description" content="A listener class that receives collision contact events. It can be registered through PhysicsSystem::SetContactListener. Only a single contact listener can be registered. A common pattern is to create a contact listener that casts Body::GetUserData to a game object and then forwards the call to a handler specific for that game object. Typically this is done on both objects involved in a collision event. Note that contact listener callbacks are called from multiple threads at the same time when all bodies are locked, this means you cannot use PhysicsSystem::GetBodyInterface / PhysicsSystem::GetBodyLockInterface but must use PhysicsSystem::GetBodyInterfaceNoLock / PhysicsSystem::GetBodyLockInterfaceNoLock instead. If you use a locking interface, the simulation will deadlock. You&#39;re only allowed to read from the bodies and you can&#39;t change physics state. During OnContactRemoved you cannot access the bodies at all, see the comments at that function. While a callback can come from multiple threads, all callbacks relating to a single body pair are serialized. For EMotionQuality::Discrete bodies, during every &#39;collision step&#39; in a PhysicsSystem::Update, you will receive at most one OnContactAdded/Persisted/Removed call per body/sub shape pair. For EMotionQuality::LinearCast bodies, you may get an OnContactAdded followed by an OnContactPersisted for the same body/sub shape pair. This happens when a body collides both in the discrete and the continuous collision detection stage.">
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Jolt.Physics.ContactListenerEvents">
+
+
+
+  <h1 id="Jolt_Physics_ContactListenerEvents" data-uid="Jolt.Physics.ContactListenerEvents" class="text-break">
+    <span dir="auto">Class ContactListenerEvents</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Jolt</span>.<a class="xref" href="../Jolt.Physics.html">Physics</a></dd></dl>
+  
+  </div>
+
+  <div class="markdown summary"><p>A listener class that receives collision contact events. It can be registered through PhysicsSystem::SetContactListener.
+Only a single contact listener can be registered. A common pattern is to create a contact listener that casts Body::GetUserData
+to a game object and then forwards the call to a handler specific for that game object.
+Typically this is done on both objects involved in a collision event.
+Note that contact listener callbacks are called from multiple threads at the same time when all bodies are locked, this means you cannot
+use PhysicsSystem::GetBodyInterface / PhysicsSystem::GetBodyLockInterface but must use PhysicsSystem::GetBodyInterfaceNoLock / PhysicsSystem::GetBodyLockInterfaceNoLock instead.
+If you use a locking interface, the simulation will deadlock. You're only allowed to read from the bodies and you can't change physics state.
+During OnContactRemoved you cannot access the bodies at all, see the comments at that function.
+While a callback can come from multiple threads, all callbacks relating to a single body pair are serialized.
+For EMotionQuality::Discrete bodies, during every 'collision step' in a PhysicsSystem::Update, you will receive at most one OnContactAdded/Persisted/Removed call per body/sub shape pair.
+For EMotionQuality::LinearCast bodies, you may get an OnContactAdded followed by an OnContactPersisted for the same body/sub shape pair.
+This happens when a body collides both in the discrete and the continuous collision detection stage.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class ContactListenerEvents : NativeListener, IDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><a class="xref" href="../Jolt.Physics.NativeListener.html">NativeListener</a></div>
+      <div><span class="xref">ContactListenerEvents</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">NativeListener.TryRegister&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_Recover__1_System_IntPtr_">NativeListener.Recover&lt;T&gt;(nint)</a>
+    </div>
+    <div>
+      <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_InvokeFilter__1_System_Func___0_System_Boolean____0_">NativeListener.InvokeFilter&lt;T&gt;(Func&lt;T, bool&gt;, T)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Jolt_Physics_ContactListenerEvents__ctor_" data-uid="Jolt.Physics.ContactListenerEvents.#ctor*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ContactListenerEvents__ctor" data-uid="Jolt.Physics.ContactListenerEvents.#ctor">
+    <span dir="auto">ContactListenerEvents()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ContactListenerEvents()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Jolt_Physics_ContactListenerEvents_Handle_" data-uid="Jolt.Physics.ContactListenerEvents.Handle*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_Handle" data-uid="Jolt.Physics.ContactListenerEvents.Handle">
+    <span dir="auto">Handle</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The native listener instance bound to this object's GCHandle.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public nint Handle { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Jolt_Physics_ContactListenerEvents_Dispose_" data-uid="Jolt.Physics.ContactListenerEvents.Dispose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_Dispose" data-uid="Jolt.Physics.ContactListenerEvents.Dispose">
+    <span dir="auto">Dispose()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Releases the GCHandle that keeps this listener alive for native callbacks.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Dispose()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_ContactListenerEvents_EnsureProcsRegistered_" data-uid="Jolt.Physics.ContactListenerEvents.EnsureProcsRegistered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_EnsureProcsRegistered" data-uid="Jolt.Physics.ContactListenerEvents.EnsureProcsRegistered">
+    <span dir="auto">EnsureProcsRegistered()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers the static native callbacks for this listener type. Called from the constructor of every
+instance, so use <a class="xref" href="../Jolt.Physics.NativeListener.html#Jolt_Physics_NativeListener_TryRegister__1">TryRegister&lt;T&gt;()</a> to do the real work only once per type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void EnsureProcsRegistered()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_OnContactAdded" data-uid="Jolt.Physics.ContactListenerEvents.OnContactAdded">
+    <span dir="auto">OnContactAdded</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a new contact point is detected.
+Note that this callback is called when all bodies are locked, so don't use any locking functions! See detailed class description of ContactListener.
+Body 1 and 2 will be sorted such that body 1 ID &lt; body 2 ID, so body 1 may not be dynamic.
+Note that only active bodies will report contacts, as soon as a body goes to sleep the contacts between that body and all other
+bodies will receive an OnContactRemoved callback, if this is the case then Body::IsActive() will return false during the callback.
+When contacts are added, the constraint solver has not run yet, so the collision impulse is unknown at that point.
+The velocities of inBody1 and inBody2 are the velocities before the contact has been resolved, so you can use this to
+estimate the collision impulse to e.g. determine the volume of the impact sound to play (see: EstimateCollisionResponse).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactListenerEvents.OnContactAddedHandler OnContactAdded</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactListenerEvents.html">ContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.ContactListenerEvents.OnContactAddedHandler.html">OnContactAddedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_OnContactPersisted" data-uid="Jolt.Physics.ContactListenerEvents.OnContactPersisted">
+    <span dir="auto">OnContactPersisted</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a contact is detected that was also detected last update.
+Note that this callback is called when all bodies are locked, so don't use any locking functions! See detailed class description of ContactListener.
+Body 1 and 2 will be sorted such that body 1 ID &lt; body 2 ID, so body 1 may not be dynamic.
+If the structure of the shape of a body changes between simulation steps (e.g. by adding/removing a child shape of a compound shape),
+it is possible that the same sub shape ID used to identify the removed child shape is now reused for a different child shape. The physics
+system cannot detect this, so may send a 'contact persisted' callback even though the contact is now on a different child shape. You can
+detect this by keeping the old shape (before adding/removing a part) around until the next PhysicsSystem::Update (when the OnContactPersisted
+callbacks are triggered) and resolving the sub shape ID against both the old and new shape to see if they still refer to the same child shape.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactListenerEvents.OnContactPersistedHandler OnContactPersisted</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactListenerEvents.html">ContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.ContactListenerEvents.OnContactPersistedHandler.html">OnContactPersistedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_OnContactRemoved" data-uid="Jolt.Physics.ContactListenerEvents.OnContactRemoved">
+    <span dir="auto">OnContactRemoved</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called whenever a contact was detected last update but is not detected anymore.
+You cannot access the bodies at the time of this callback because:</p>
+<ul>
+<li>All bodies are locked at the time of this callback.</li>
+<li>Some properties of the bodies are being modified from another thread at the same time.</li>
+<li>The body may have been removed and destroyed (you'll receive an OnContactRemoved callback in the PhysicsSystem::Update after the body has been removed).
+Cache what you need in the OnContactAdded and OnContactPersisted callbacks and store it in a separate structure to use during this callback.
+Alternatively, you could just record that the contact was removed and process it after PhysicsSystem::Update.
+Body 1 and 2 will be sorted such that body 1 ID &lt; body 2 ID, so body 1 may not be dynamic.
+The sub shape IDs were created in the previous simulation step, so if the structure of a shape changes (e.g. by adding/removing a child shape of a compound shape),
+the sub shape ID may not be valid / may not point to the same sub shape anymore.
+If you want to know if this is the last contact between the two bodies, use PhysicsSystem::WereBodiesInContact.</li>
+</ul>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactListenerEvents.OnContactRemovedHandler OnContactRemoved</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactListenerEvents.html">ContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.ContactListenerEvents.OnContactRemovedHandler.html">OnContactRemovedHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_OnContactValidate" data-uid="Jolt.Physics.ContactListenerEvents.OnContactValidate">
+    <span dir="auto">OnContactValidate</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called after detecting a collision between a body pair, but before calling OnContactAdded and before adding the contact constraint.
+If the function rejects the contact, the contact will not be processed by the simulation.
+This is a rather expensive time to reject a contact point since a lot of the collision detection has happened already, make sure you
+filter out the majority of undesired body pairs through the ObjectLayerPairFilter that is registered on the PhysicsSystem.
+This function may not be called again the next update if a contact persists and no new contact pairs between sub shapes are found.
+Note that this callback is called when all bodies are locked, so don't use any locking functions! See detailed class description of ContactListener.
+Body 1 will have a motion type that is larger or equal than body 2's motion type (order from large to small: dynamic -&gt; kinematic -&gt; static). When motion types are equal, they are ordered by BodyID.
+The collision result (inCollisionResult) is reported relative to inBaseOffset.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event ContactListenerEvents.OnContactValidateHandler OnContactValidate</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.ContactListenerEvents.html">ContactListenerEvents</a>.<a class="xref" href="Jolt.Physics.ContactListenerEvents.OnContactValidateHandler.html">OnContactValidateHandler</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h2 class="section" id="operators">Operators
+</h2>
+
+
+  <a id="Jolt_Physics_ContactListenerEvents_op_Implicit_" data-uid="Jolt.Physics.ContactListenerEvents.op_Implicit*" data-overload></a>
+
+  <h3 id="Jolt_Physics_ContactListenerEvents_op_Implicit_Jolt_Physics_ContactListenerEvents__Jolt_Physics_JPH_ContactListener_" data-uid="Jolt.Physics.ContactListenerEvents.op_Implicit(Jolt.Physics.ContactListenerEvents)~Jolt.Physics.JPH_ContactListener*">
+    <span dir="auto">implicit operator JPH_ContactListener*(ContactListenerEvents)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static implicit operator JPH_ContactListener*(ContactListenerEvents e)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>e</code> <a class="xref" href="Jolt.Physics.ContactListenerEvents.html">ContactListenerEvents</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.JPH_ContactListener.html">JPH_ContactListener</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
