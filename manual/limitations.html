@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Known limitations | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Known limitations | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-limitations">
+<h1 id="known-limitations">Known limitations</h1>
+
+<p>What the package or Jolt 5.7 cannot do, in one place, with the closest alternative where there is one.</p>
+<h2 id="simulation">Simulation</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soft bodies do not collide with other soft bodies. Jolt 5.7 has no soft body against soft body collision.</td>
+<td>Keep them apart with rigid geometry or with object layers.</td>
+</tr>
+<tr>
+<td>Two Mesh Physics Shape bodies do not collide with each other.</td>
+<td>Give moving bodies a Convex Hull Physics Shape or a compound of convex shapes.</td>
+</tr>
+<tr>
+<td>Hair collides only with Convex Hull Physics Shape shapes. Jolt marks hair as work in progress, with no level of detail and no wind. Scalp skinning is not wrapped by this package.</td>
+<td>Give heads and shoulders a convex hull. See <a href="hair.html">Hair</a>.</td>
+</tr>
+<tr>
+<td>There is one friction value per material, with no split between static and dynamic friction.</td>
+<td>Pick a value between Unity's two.</td>
+</tr>
+<tr>
+<td>There is one physics world at a time. Unity's local physics scenes have no counterpart.</td>
+<td>Use object layers to keep groups of bodies apart.</td>
+</tr>
+<tr>
+<td>The world steps itself at the end of every fixed update. There is no <code>Physics.Simulate</code> and no simulation mode setting.</td>
+<td>Pause with <code>Time.timeScale = 0</code>, and run code around the step with the <a href="physics-step.html">physics step events</a>.</td>
+</tr>
+<tr>
+<td>Interpolation has None and Interpolate. There is no Extrapolate.</td>
+<td>Interpolate.</td>
+</tr>
+<tr>
+<td>Jolt is deterministic for the same library on the same kind of machine, but the libraries are not built with Jolt's cross platform determinism option.</td>
+<td>Do not rely on replays matching across platforms.</td>
+</tr>
+<tr>
+<td>Saved physics states hold bodies and constraints only. Virtual characters and hair are not saved, and a state only restores into a world with the same bodies.</td>
+<td>See <a href="native-jolt.html#example-saving-and-restoring-the-world">Saving and restoring</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="collision-filtering-and-events">Collision filtering and events</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>There is no <code>Physics.IgnoreCollision</code> for two colliders. Jolt filters whole bodies.</td>
+<td><code>JointCollisionFilter.Ignore(a, b)</code> for a pair of bodies, collision groups for sets of bodies, the layer matrix for layers. See <a href="queries-and-layers.html#ignoring-collisions-between-bodies">Ignoring collisions</a>.</td>
+</tr>
+<tr>
+<td>A body with its own collision group, such as a ragdoll part, cannot also be in the pair filter that constraints and <code>JointCollisionFilter</code> use. The constraint logs a warning and its bodies keep colliding.</td>
+<td>Disable those pairs in the body's own group filter.</td>
+</tr>
+<tr>
+<td>Is Sensor is a body setting. A single collider cannot be a trigger next to solid colliders on the same body.</td>
+<td>Put the trigger shape on a child GameObject with its own Rigid Physics Body. The PhysX converter does this.</td>
+</tr>
+<tr>
+<td>Contacts are only found when one body is dynamic, or a kinematic body meets a sensor. Static sensors never report static colliders.</td>
+<td>Turn on Collide Kinematic Vs Non Dynamic on a kinematic body or a kinematic sensor.</td>
+</tr>
+<tr>
+<td>There are at most 32 object layers. <code>GameObject.layer</code> is not used at runtime.</td>
+<td>Map Unity layers with Add Object Layers From Unity Physics Layers.</td>
+</tr>
+<tr>
+<td>Layer, matrix and configuration changes apply when the next world starts. Only gravity changes while the world runs.</td>
+<td>Restart play mode, or call <code>JoltPhysics.Reinitialize</code> when no bodies exist.</td>
+</tr>
+<tr>
+<td>Stay messages come once per touching body pair per step, and a body that falls asleep sends no Exit, as in Unity.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="shapes-and-bodies">Shapes and bodies</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spheres and capsules need a uniform scale. Jolt averages a non uniform scale, where Unity uses the largest axis.</td>
+<td>Use a box, a convex hull or a scaled child for stretched shapes.</td>
+</tr>
+<tr>
+<td>The size fields of shapes are read only from scripts.</td>
+<td>Change the Transform scale, which rebuilds the shape.</td>
+</tr>
+<tr>
+<td>Height Field Physics Shape has no material slot.</td>
+<td>Set the body's Friction and Restitution.</td>
+</tr>
+<tr>
+<td>A compound bakes the placement of its parts when it is built.</td>
+<td>Call <code>RebuildShape()</code> on the body after moving a part from a script, or use a Mutable Compound Physics Shape.</td>
+</tr>
+<tr>
+<td>Motion Quality and some other body settings are only read when the body is created.</td>
+<td>Change them with the native body interface. See <a href="native-jolt.html">Reaching native Jolt</a>.</td>
+</tr>
+<tr>
+<td>Meshes for mesh shapes, convex hulls, soft bodies and hair must be Read/Write enabled.</td>
+<td>Turn on Read/Write in the model's import settings.</td>
+</tr>
+<tr>
+<td>Max Bodies, Max Body Pairs, Max Contact Constraints and Temp Allocator Size are fixed for the life of a world. Steps that need more temp allocator memory fall back to slower heap memory.</td>
+<td>Size them for your largest scene. See <a href="performance.html">Performance</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unity-features-without-a-jolt-version">Unity features without a Jolt version</h2>
+<p>The PhysX converter lists these and leaves them alone.</p>
+<ul>
+<li>WheelCollider. Rebuild vehicles with the <a href="vehicles.html">vehicle components</a>.</li>
+<li>ArticulationBody.</li>
+<li>ConstantForce. Add the force from <code>FixedUpdate</code>.</li>
+<li>Cloth. Use a <a href="soft-bodies.html">soft body</a>.</li>
+<li>A custom center of mass or inertia tensor on a Rigidbody. Set <code>centerOfMass</code> or Override Mass Properties on the Rigid
+Physics Body by hand.</li>
+<li>Unity's Physics Debugger window and the physics modules of the Profiler show PhysX only. Use the
+<a href="debug-renderer.html">Debug renderer</a> to see Jolt's bodies.</li>
+</ul>
+<h2 id="platforms-and-builds">Platforms and builds</h2>
+<ul>
+<li>Libraries exist for Windows x64 and ARM64, macOS, Linux x64 and ARM64, Android ARM64 and x86-64, and iOS ARM64.
+There is no library for WebGL, consoles, tvOS, visionOS or 32-bit CPUs, so Android builds must leave out ARMv7.</li>
+<li>Double precision and the debug library exist for Windows only.</li>
+<li>The worker thread count is not a setting. Jolt starts one worker thread fewer than the CPU has hardware threads.</li>
+</ul>
+<p>See <a href="platforms.html">Platforms and builds</a> for what was tested on each platform.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

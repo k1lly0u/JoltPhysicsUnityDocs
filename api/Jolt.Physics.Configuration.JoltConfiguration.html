@@ -799,8 +799,8 @@ fall through each other. Default 65536.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Size in bytes of the scratch memory used while stepping and querying. Default 16 MB. Raise it if Jolt
-warns that the TempAllocator ran out of memory.</p>
+  <div class="markdown level1 summary"><p>Size in bytes of the scratch memory used while stepping and querying. Default 16 MB. A step that needs
+more uses slower heap memory for the rest, so raise it for very large scenes.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

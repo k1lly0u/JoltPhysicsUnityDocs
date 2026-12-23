@@ -185,16 +185,26 @@ using UnityEngine;
 public class Launcher : MonoBehaviour
 {
     public RigidPhysicsBody body;
+    public float interval = 2f;
+
+    float nextLaunch;
 
     void FixedUpdate()
     {
-        if (Input.GetKey(KeyCode.Space))
-            body.AddForce(Vector3.up * 20000f);
-
+        // A steady spin, applied every step.
         body.AddTorque(Vector3.up * 50f, ForceMode.Acceleration);
+
+        // A kick upwards every few seconds.
+        if (Time.time &gt;= nextLaunch)
+        {
+            body.AddForce(Vector3.up * 5f, ForceMode.VelocityChange);
+            nextLaunch = Time.time + interval;
+        }
     }
 }
 </code></pre>
+<p>The sample reads no input. To launch on a key press with either input backend, see
+<a href="first-scene.html#pushing-with-a-key">Pushing with a key</a>.</p>
 <table>
 <thead>
 <tr>
@@ -237,27 +247,125 @@ public class Launcher : MonoBehaviour
 </tr>
 <tr>
 <td><code>ApplyBuoyancyImpulse</code></td>
-<td>Buoyancy and drag from a flat water surface. See the WaterBuoyancy example.</td>
+<td>Buoyancy and drag from a flat water surface. See <a href="#buoyancy">Buoyancy</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>Forces added between two physics steps act during the next step. Use them from <code>FixedUpdate</code>, as with PhysX.</p>
+<p>Forces added between two physics steps act during the next step. Jolt steps at the end of the <code>FixedUpdate</code> phase, so
+forces added in <code>FixedUpdate</code> act in the step that follows it, as with PhysX.</p>
 <h2 id="interpolation">Interpolation</h2>
-<p>The world steps in <code>FixedUpdate</code>. With Interpolation set to Interpolate the Transform is blended between the last two
-steps once per frame, so the body moves smoothly at any frame rate. None writes the Transform after every step. There
-is no Extrapolate. See <a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a>.</p>
-<h2 id="layers-sleeping-and-sensors">Layers, sleeping and sensors</h2>
+<p>The world steps in <code>FixedUpdate</code>. With Interpolation Mode set to Interpolate the Transform is blended between the last
+two steps once per frame, so the body moves smoothly at any frame rate. None writes the Transform after every step.
+There is no Extrapolate. See <a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a>.</p>
+<h2 id="motion-quality-and-fast-bodies">Motion quality and fast bodies</h2>
+<p>Motion Quality decides how a body moves within one step. It is Unity's Collision Detection setting under another name.</p>
+<table>
+<thead>
+<tr>
+<th>Motion Quality</th>
+<th>Like</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discrete</td>
+<td>Discrete</td>
+<td>The body jumps from its old pose to its new one. It is the cheapest, and the default.</td>
+</tr>
+<tr>
+<td>LinearCast</td>
+<td>Continuous</td>
+<td>The body's shape is cast from its old position to its new one with its starting rotation, so it stops at the first thing in its way.</td>
+</tr>
+</tbody>
+</table>
+<p>Discrete bodies already get speculative contacts. Jolt adds a contact before two bodies touch when they are closer than
+Speculative Contact Distance (0.02 m) plus the distance they move in the step, so a body that falls fast onto a thick
+floor still lands. A body that moves further than its own size in one step can still pass through a thin wall, and that
+is what LinearCast is for. Bullets, small fast debris and objects the player throws are the usual candidates.</p>
+<p>LinearCast only casts when the body moves more than Linear Cast Threshold, 0.75 of its inner radius, in one step, so a
+slow LinearCast body costs the same as a Discrete one. The cast keeps the starting rotation, so a long thin body that
+spins fast can still tunnel. A body stopped by the cast loses the rest of its motion for that step, so it can look as
+if it slows down on impact. The PhysX converter turns Unity's continuous modes into LinearCast.</p>
+<p>Motion Quality is read when the body is created. To change it on a running body, call Jolt's BodyInterface directly, as
+shown in <a href="native-jolt.html#example-switching-a-body-to-linearcast-at-runtime">Reaching native Jolt</a>.</p>
+<h2 id="sleeping">Sleeping</h2>
+<p>A body whose every point moves slower than Point Velocity Sleep Threshold (0.03 m/s) for Time Before Sleep (0.5 s) goes
+to sleep. Both values are in the configuration, under Simulation and Limits. A sleeping body costs almost nothing until
+something wakes it. Jolt puts a group of touching bodies to sleep together, so one body that keeps moving keeps its
+whole stack awake.</p>
+<table>
+<thead>
+<tr>
+<th>Setting or member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow Sleeping</td>
+<td>Off keeps this body awake all the time. The configuration has its own Allow Sleeping for the whole world.</td>
+</tr>
+<tr>
+<td>Activation Mode</td>
+<td>Activate adds the body to the world awake. DontActivate adds it asleep, which suits a large pile that should stay still until something hits it.</td>
+</tr>
+<tr>
+<td><code>Sleep()</code>, <code>WakeUp()</code>, <code>IsSleeping()</code></td>
+<td>Like Rigidbody. <code>IsSleeping()</code> is also true for a body that is not in the world.</td>
+</tr>
+</tbody>
+</table>
+<p>Bodies wake up when something moving touches them, when you add a force, an impulse or a velocity, when you change
+their object layer and when a script moves their Transform. Removing, disabling, moving or rescaling a static collider
+wakes the bodies around it. Changing <code>JoltPhysics.gravity</code> or editing a material wakes nothing, so call <code>WakeUp()</code> on
+the bodies that should react. The debug renderer's sleep color scheme shows which bodies sleep.</p>
+<p>To learn when bodies fall asleep or wake up, subscribe to <code>JoltPhysics.PhysicsSystem.OnBodyActivated</code> and
+<code>OnBodyDeactivated</code>. They run on a worker thread during the step, so only note the body ids there and act on them later
+on the main thread. See <a href="events.html#contact-events-during-the-step">Collision events</a>.</p>
+<h2 id="sensors">Sensors</h2>
+<p>Is Sensor makes the body a trigger. Sensors detect overlaps and send trigger messages, and nothing bounces off them. In
+Jolt this is a body setting, not a shape setting. See <a href="events.html">Collision events</a>.</p>
+<p>A sensor reports dynamic and kinematic bodies whose object layer collides with its own. It does not report static
+bodies or shapes without a body. To detect those too, make the sensor kinematic and turn on Collide Kinematic Vs Non
+Dynamic. The default Sensor object layer collides with the Moving layer only.</p>
+<h2 id="friction-restitution-and-layers">Friction, restitution and layers</h2>
 <ul>
-<li><strong>Object layer.</strong> Each body is on one object layer. By default it is the configuration's Default Static Layer or
-Default Moving Layer, picked from the motion type. Turn on Override Object Layer to choose one. See
-<a href="queries-and-layers.html">Queries and layers</a>.</li>
-<li><strong>Sleeping.</strong> A body sleeps after 0.5 s with every point moving slower than 0.03 m/s. Allow Sleeping turns it off
-for one body. Activation Mode decides whether the body starts awake.</li>
-<li><strong>Sensors.</strong> Is Sensor makes the body a trigger. Sensors detect overlaps and send trigger messages, and nothing
-bounces off them. In Jolt this is a body setting, not a shape setting. See <a href="events.html">Collision events</a>.</li>
 <li><strong>Friction and restitution.</strong> The body's Friction (default 0.2) and Restitution (default 0) apply when its shapes
 have no <a href="materials.html">material</a>.</li>
+<li><strong>Object layer.</strong> Each body is on one object layer. By default it is the configuration's Default Static Layer or
+Default Moving Layer, picked from the motion type. Turn on Override Object Layer to choose one. See
+<a href="queries-and-layers.html#setting-up-layers-step-by-step">Queries and layers</a>.</li>
 </ul>
+<h2 id="buoyancy">Buoyancy</h2>
+<p><code>ApplyBuoyancyImpulse</code> applies Jolt's buoyancy and drag for one step from a flat water surface. Call it every physics
+step for each body in the water. Jolt works out how much of the body's shape is under the surface. It returns false
+when the body is not in the water at all.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class SimpleWater : MonoBehaviour
+{
+    public RigidPhysicsBody[] floaters;
+
+    // 1 floats level with the surface, above 1 floats higher and below 1 sinks.
+    public float buoyancy = 1.5f;
+    public float linearDrag = 0.5f;
+    public float angularDrag = 0.05f;
+
+    void FixedUpdate()
+    {
+        // The water surface is at this object's position and faces up.
+        foreach (RigidPhysicsBody body in floaters)
+            body.ApplyBuoyancyImpulse(transform.position, Vector3.up, buoyancy, linearDrag, angularDrag);
+    }
+}
+</code></pre>
+<p>The optional last parameter, <code>fluidVelocity</code>, makes the water flow, and the drag pulls floating bodies along with it.
+Buoyancy is the water's density relative to the body's density, not a force, so a value works the same for light and
+heavy bodies. The WaterBuoyancy example finds the bodies in a box of water with
+<code>JoltPhysics.OverlapBoxNonAlloc</code> every step instead of using a fixed list.</p>
 <h2 id="implicit-static-colliders">Implicit static colliders</h2>
 <p>A shape with no body on itself or a parent, and that no character, ragdoll or compound uses, gets a static body of
 its own at <code>Start</code>, on the Default Static Layer. Moving its Transform moves it, changing its scale rebuilds it and
@@ -267,7 +375,8 @@ with Motion Type Static.</p>
 <p><code>BodyID</code> is the body's id in the Jolt world. <code>PhysicsBody.FromBodyID</code> turns an id from a query or a contact back into
 the component. The methods inherited from <a class="xref" href="../api/Jolt.Physics.PhysicsBody.html">PhysicsBody</a> such as <code>GetLinearVelocity</code>,
 <code>SetLinearVelocity</code>, <code>AddImpulse</code> and <code>MoveKinematic</code> call Jolt's BodyInterface directly with Unity.Mathematics types.
-The <a href="../api/native/index.html">native bindings</a> cover the rest of Jolt.</p>
+The <a href="../api/native/index.html">native bindings</a> cover the rest of Jolt. See <a href="native-jolt.html">Reaching native Jolt</a> for a
+worked example, and for saving and restoring the state of the whole world.</p>
 <h2 id="examples">Examples</h2>
 <p>The Basics group shows bodies in use. HelloWorld and Stacking are the simplest. MassAndCenterOfMass, AllowedDOFs,
 MotionQuality, DampingAndGravity, KinematicAndRuntimeChanges and SaveRestoreState each cover one topic. See

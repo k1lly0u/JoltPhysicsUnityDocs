@@ -140,6 +140,9 @@ strangely.</p>
 <h2 id="driving">Driving</h2>
 <pre><code class="lang-csharp">using Jolt.Physics;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class CarInput : MonoBehaviour
 {
@@ -147,13 +150,25 @@ public class CarInput : MonoBehaviour
 
     void Update()
     {
-        float forward = Input.GetAxis(&quot;Vertical&quot;);
-        float right = Input.GetAxis(&quot;Horizontal&quot;);
-        float handBrake = Input.GetKey(KeyCode.Space) ? 1f : 0f;
+        float forward = 0f, right = 0f, handBrake = 0f;
+#if ENABLE_INPUT_SYSTEM
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            forward = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
+            right = (keyboard.dKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed ? 1f : 0f);
+            handBrake = keyboard.spaceKey.isPressed ? 1f : 0f;
+        }
+#else
+        forward = Input.GetAxis(&quot;Vertical&quot;);
+        right = Input.GetAxis(&quot;Horizontal&quot;);
+        handBrake = Input.GetKey(KeyCode.Space) ? 1f : 0f;
+#endif
         car.SetDriverInput(forward, right, 0f, handBrake);
     }
 }
 </code></pre>
+<p>The sample works with the Input System and with the old Input Manager, whichever Active Input Handling selects.</p>
 <p><code>SetDriverInput(forward, right, brake, handBrake)</code> follows Unity's axes. A positive right input steers toward +X of the
 chassis, and <code>VehicleWheel.SteerAngle</code> is positive to the right. With an automatic transmission forward runs from -1 to
 1 and a negative value reverses. A manual transmission takes 0 to 1 and <code>SetGear</code> picks the gear. Any input wakes the

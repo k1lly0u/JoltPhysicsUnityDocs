@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>The physics step | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="The physics step | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-physics-step">
+<h1 id="the-physics-step">The physics step</h1>
+
+<p>This page explains when the Jolt world steps during a frame and how a script can run code at fixed points of each step.</p>
+<h2 id="when-the-world-steps">When the world steps</h2>
+<p>The world steps once per fixed update, with <code>Time.fixedDeltaTime</code>, like Unity's physics. The step is added to the end
+of Unity's FixedUpdate phase, so every script's <code>FixedUpdate</code> has run before it. A frame can hold no step or several,
+depending on the frame rate and Project Settings &gt; Time. Each step has three parts.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What happens</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the step</td>
+<td>Shapes that were enabled, disabled or rescaled are rebuilt. Transforms moved by scripts or Animators are copied to their bodies, and kinematic bodies are sent toward their Transform or their <code>MovePosition</code> target. Then the tick components described below get their pre call, and the event runs. Virtual characters, soft bodies, ragdolls and constraints do their own work from the event.</td>
+<td><code>PhysicsWorld.OnPrePhysicsTick</code></td>
+</tr>
+<tr>
+<td>The step</td>
+<td>Jolt's <code>PhysicsSystem.Update</code> runs with Collision Steps sub steps on Jolt's worker threads. The contact and activation events of <a href="events.html#contact-events-during-the-step">Collision events</a> run during it. Then the event runs, and hair simulates from it, followed by the tick components.</td>
+<td><code>PhysicsWorld.OnPhysicsTick</code></td>
+</tr>
+<tr>
+<td>After the step</td>
+<td>The new poses are written to the Transforms of bodies without interpolation. Then the event runs. The collision and trigger messages of this step are sent from it first, before any handler you added. The tick components come last.</td>
+<td><code>PhysicsWorld.OnPostPhysicsTick</code></td>
+</tr>
+</tbody>
+</table>
+<p>Later in the frame, before <code>Update</code>, bodies with interpolation get their blended pose. So <code>Update</code> and <code>LateUpdate</code>
+always see smooth Transforms, and <code>FixedUpdate</code> sees the state of the last step.</p>
+<h2 id="running-your-own-code-in-the-step">Running your own code in the step</h2>
+<p>For most scripts <code>FixedUpdate</code> is enough, since it runs right before the step. When code must run after the package
+has moved bodies to their Transforms, right after the step itself, or after the collision messages, there are two ways
+in.</p>
+<ul>
+<li><strong>In a component</strong>, inherit from <a class="xref" href="../api/Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a> and override <code>OnPrePhysicsTick</code>,
+<code>OnPhysicsTick</code> or <code>OnPostPhysicsTick</code>. It is called while it is enabled, in the order of <code>[DefaultExecutionOrder]</code>,
+and keeps working when the world is replaced. A class with another base class implements
+<a class="xref" href="../api/Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> and registers itself. See
+<a href="project-settings.html#running-code-every-physics-step">Running code every physics step</a>.</li>
+<li><strong>Outside a component</strong>, subscribe to the static events of <a class="xref" href="../api/Jolt.Physics.PhysicsWorld.html">PhysicsWorld</a>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Runs</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnPrePhysicsTick</code></td>
+<td>After the Transforms were copied to the bodies, right before the step</td>
+<td>Apply forces that must see this step's teleports and kinematic moves</td>
+</tr>
+<tr>
+<td><code>OnPhysicsTick</code></td>
+<td>Right after the step, before the Transforms are written</td>
+<td>Read the new positions and velocities from Jolt, for example to record them</td>
+</tr>
+<tr>
+<td><code>OnPostPhysicsTick</code></td>
+<td>After the Transforms were written and the messages were sent</td>
+<td>React to the finished step</td>
+</tr>
+</tbody>
+</table>
+<p>Each event passes the length of the step in seconds and runs on the main thread.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+// Records the height of one body after every step, without being a component on it.
+public class HeightRecorder
+{
+    readonly RigidPhysicsBody body;
+
+    public HeightRecorder(RigidPhysicsBody body)
+    {
+        this.body = body;
+        PhysicsWorld.OnPhysicsTick += Record;
+    }
+
+    public void Stop() =&gt; PhysicsWorld.OnPhysicsTick -= Record;
+
+    void Record(float deltaTime)
+    {
+        Debug.Log($&quot;{body.name} is at {body.position.y:F2} m&quot;);
+    }
+}
+</code></pre>
+<p>A world removes every handler of these events when it shuts down. Code that must outlive a world, for example across
+<code>JoltPhysics.Reinitialize</code>, subscribes again from <code>JoltPhysics.OnInitialized</code>. Tick components do not have this
+problem.</p>
+<h2 id="things-to-keep-in-mind">Things to keep in mind</h2>
+<ul>
+<li><code>Time.fixedDeltaTime</code> sets the step. A smaller step is more accurate and costs more, because the step runs more
+often. Collision Steps in the configuration splits each step into sub steps for collision detection only.</li>
+<li>There is no manual <code>Simulate</code> and no setting to stop the automatic step. To pause the world, set <code>Time.timeScale</code> to
+0, which stops fixed updates.</li>
+<li>When a frame takes long, Unity runs several fixed updates in a row, up to Maximum Allowed Timestep in Project
+Settings &gt; Time. Each one runs a full Jolt step.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Reaching native Jolt | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Reaching native Jolt | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-native-jolt">
+<h1 id="reaching-native-jolt">Reaching native Jolt</h1>
+
+<p>The components cover what most games need. Everything else in Jolt is reachable from C# through the generated
+<a href="../api/native/index.html">native bindings</a>, which mirror Jolt's C++ classes with the same names. This page shows how to
+get from a component to Jolt, with two worked examples.</p>
+<h2 id="where-to-start">Where to start</h2>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>You get</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing</td>
+<td>Jolt's <code>PhysicsSystem</code></td>
+<td><code>JoltPhysics.PhysicsSystem</code>. It throws when no world is running, so check <code>JoltPhysics.IsInitialized</code> first.</td>
+</tr>
+<tr>
+<td>The physics system</td>
+<td>The body interface</td>
+<td><code>PhysicsSystem.BodyInterface</code>, which locks the body for each call. <code>BodyInterfaceNoLock</code> skips the lock and is only safe on the main thread outside the step.</td>
+</tr>
+<tr>
+<td>A body component</td>
+<td>Its Jolt id</td>
+<td><code>body.BodyID</code>. It is invalid until the body is in the world.</td>
+</tr>
+<tr>
+<td>A Jolt body id</td>
+<td>The component</td>
+<td><code>PhysicsBody.FromBodyID(id)</code>, null for bodies no component owns</td>
+</tr>
+<tr>
+<td>A shape component</td>
+<td>Its Jolt shape</td>
+<td><code>shape.GetOrCreateShape()</code> returns the native <code>Shape</code> the component built</td>
+</tr>
+<tr>
+<td>A native shape</td>
+<td>The component</td>
+<td><code>PhysicsShape.FromShapeHandle(nativeShape.Handle)</code></td>
+</tr>
+<tr>
+<td>A Jolt call that needs a temp allocator</td>
+<td>The world's allocator</td>
+<td><code>JoltPhysics.World.TempAllocator</code></td>
+</tr>
+</tbody>
+</table>
+<p>The bindings use Unity.Mathematics types. Vectors are <code>float3</code>, rotations are <code>quaternion</code>, and world positions are
+Jolt's <code>RVec3</code>, which is a <code>float4</code> in this package or a <code>double4</code> with double precision. <code>JoltMath.ToRVec3</code> and
+<code>JoltMath.ToVector3</code> convert between them and Unity's <code>Vector3</code>.</p>
+<p>Keep these rules in mind.</p>
+<ul>
+<li>Call the bindings from the main thread, outside the step, unless a page says otherwise. The contact and activation
+events run on worker threads while the bodies are locked, so they must not call the locking body interface.</li>
+<li>A binding object made with <code>Create</code> owns its native object. Dispose it when you are done, and only while the world is
+running, because the native library shuts down with the world.</li>
+<li>A body that a component owns belongs to that component. Change its properties through the body interface if you need
+to, but never remove or destroy it yourself. Disable or destroy the component instead.</li>
+</ul>
+<h2 id="example-switching-a-body-to-linearcast-at-runtime">Example: switching a body to LinearCast at runtime</h2>
+<p><a href="bodies.html#motion-quality-and-fast-bodies">Motion Quality</a> is read when a body is created, and the component has no
+property to change it later. Jolt's <code>BodyInterface.SetMotionQuality</code> changes it on a body that is already running.
+This script gives a projectile continuous collision only while it is fast.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+[RequireComponent(typeof(RigidPhysicsBody))]
+public class FastWhenFlying : MonoBehaviour
+{
+    // Above this speed in metres per second the body uses LinearCast.
+    public float fastSpeed = 20f;
+
+    RigidPhysicsBody body;
+    bool isLinearCast;
+
+    void Awake()
+    {
+        body = GetComponent&lt;RigidPhysicsBody&gt;();
+    }
+
+    void FixedUpdate()
+    {
+        if (!JoltPhysics.IsInitialized || !body.IsValid)
+            return;
+
+        bool wantLinearCast = body.linearVelocity.magnitude &gt; fastSpeed;
+        if (wantLinearCast == isLinearCast)
+            return;
+
+        MotionQuality quality = wantLinearCast ? MotionQuality.LinearCast : MotionQuality.Discrete;
+        JoltPhysics.PhysicsSystem.BodyInterface.SetMotionQuality(body.BodyID, quality);
+        isLinearCast = wantLinearCast;
+    }
+}
+</code></pre>
+<p>The same pattern reaches the body settings that the component only reads at creation, such as
+<code>SetUseManifoldReduction</code>, and everything else on the body interface. Look up the method on the
+<a class="xref" href="../api/native/Jolt.Physics.BodyInterface.html">BodyInterface</a> page, and Jolt's own documentation of <code>BodyInterface</code> for what it does. A change made this way is lost when the package creates the body
+again, for example when a static body without Allow Dynamic Or Kinematic is switched to dynamic.</p>
+<h2 id="example-saving-and-restoring-the-world">Example: saving and restoring the world</h2>
+<p>Jolt can save the state of the whole simulation into a buffer and put it back later. Use it for checkpoints, rewind,
+replays or to try a few steps ahead and go back. The SaveRestoreState example in the Basics group does this and checks
+that the replay ends exactly where the first run ended.</p>
+<p><code>PhysicsSystem.SaveState</code> writes into a <a class="xref" href="../api/native/Jolt.Physics.StateRecorderImpl.html">StateRecorderImpl</a>, Jolt's in-memory recorder.
+<code>PhysicsSystem.RestoreState</code> reads it back.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Checkpoint : MonoBehaviour
+{
+    StateRecorderImpl recorder;
+    bool saveRequested, restoreRequested;
+
+    // Call these from a button, a trigger or your own input code.
+    public void Save() =&gt; saveRequested = true;
+    public void Restore() =&gt; restoreRequested = true;
+
+    // Saving and restoring happen in FixedUpdate, between two steps.
+    void FixedUpdate()
+    {
+        if (!JoltPhysics.IsInitialized)
+            return;
+
+        if (saveRequested)
+        {
+            recorder ??= StateRecorderImpl.Create();
+            recorder.Clear();
+            JoltPhysics.PhysicsSystem.SaveState(recorder, StateRecorderState.All);
+            Debug.Log($&quot;Saved {recorder.GetDataSize()} bytes&quot;);
+        }
+
+        if (restoreRequested &amp;&amp; recorder != null)
+        {
+            // The recorder is a stream, so read it from the start.
+            recorder.Rewind();
+            if (!JoltPhysics.PhysicsSystem.RestoreState(recorder))
+                Debug.LogWarning(&quot;The world no longer matches the saved state.&quot;);
+        }
+
+        saveRequested = restoreRequested = false;
+    }
+
+    void OnDestroy()
+    {
+        // The recorder's memory comes from Jolt, so free it only while Jolt is running.
+        if (JoltPhysics.IsInitialized)
+            recorder?.Dispose();
+
+        recorder = null;
+    }
+}
+</code></pre>
+<p><code>StateRecorderState</code> picks what is saved. <code>Global</code> holds the gravity and the last step's time, <code>Bodies</code> the positions,
+velocities and sleep state of every body, <code>Contacts</code> the contact cache that keeps stacks stable, and <code>Constraints</code> the
+state of every constraint. <code>All</code> saves everything. The Transforms follow the restored
+bodies when the next step writes them back.</p>
+<p>A saved state holds the state of bodies, not the bodies themselves. It can only be restored into a world that has the
+same bodies and constraints, created in the same order, and <code>RestoreState</code> returns false when it does not match. It
+does not create or destroy anything, and it saves nothing from your scripts. Virtual characters and hair are not part
+of Jolt's physics system, so they are not saved either.</p>
+<p>To keep a state after the recorder is gone, for example in a file, copy its bytes out with <code>CopyData</code> and load them
+into a new recorder with <code>SetData</code>, which also rewinds it. <code>CopyData</code> takes a pointer, so the script needs Allow
+'unsafe' Code, in Player Settings for scripts in Assembly-CSharp or in the assembly definition otherwise.</p>
+<pre><code class="lang-csharp">static unsafe byte[] ToBytes(StateRecorderImpl recorder)
+{
+    byte[] data = new byte[(int)recorder.GetDataSize()];
+    fixed (byte* p = data)
+        recorder.CopyData(p, (nuint)data.Length);
+
+    return data;
+}
+
+static void FromBytes(StateRecorderImpl recorder, byte[] data) =&gt; recorder.SetData(data);
+</code></pre>
+<p>Jolt is deterministic, so running the same steps again from a restored state gives the same result, as long as your
+scripts apply the same forces in the same steps. This holds for the same build of the native library on the same kind
+of machine. The libraries are built without Jolt's cross platform determinism option, so a replay recorded on one
+platform can drift on another.</p>
+<p><code>SaveStateWithFilter</code> and <code>RestoreStateWithFilter</code> save or restore only some bodies. <code>StateRecorder.SetValidating(true)</code>
+makes <code>RestoreState</code> compare the world with the saved state instead of overwriting it, which helps to find where a
+replay starts to differ.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -93,12 +93,15 @@
         <article data-uid="manual-debug-renderer">
 <h1 id="debug-renderer">Debug renderer</h1>
 
-<p><a class="xref" href="../api/Jolt.Physics.JoltDebugRenderer.html">JoltDebugRenderer</a> shows what Jolt simulates. It runs Jolt's own debug drawing after each physics
-step and draws the result in the game view and the scene view. Use it to see the real collision shapes, the contacts
-and the constraint limits while the game runs.</p>
+<p><a class="xref" href="../api/Jolt.Physics.JoltDebugRenderer.html">JoltDebugRenderer</a> shows what Jolt simulates. It runs Jolt's own debug drawing and shows the result
+in the game view and the scene view. Use it to see the real collision shapes, which bodies sleep, the contacts and the
+constraint limits while the game runs. It works in play mode and in player builds.</p>
 <h2 id="adding-it">Adding it</h2>
-<p>Add the component with Add Component &gt; Jolt &gt; Debug &gt; Debug Renderer. It works in play mode only and needs a running
-world. The example scenes have one and toggle it with F1.</p>
+<p>Add the component to any GameObject with Add Component &gt; Jolt &gt; Debug &gt; Debug Renderer. It needs a running world, so it
+only does something in play mode, and it turns itself off with a warning when it is enabled while no world runs. The
+example scenes have one and toggle it with F1. To toggle it from your own script, set its <code>enabled</code> property.</p>
+<p>With the defaults it draws every body as a wireframe colored by motion type, and every constraint with its anchors and
+axes.</p>
 <h2 id="what-it-draws">What it draws</h2>
 <table>
 <thead>
@@ -110,19 +113,23 @@ world. The example scenes have one and toggle it with F1.</p>
 <tbody>
 <tr>
 <td>Draw Bodies</td>
-<td>The body shapes, with Body Settings deciding the rest</td>
+<td>The bodies, with Body Settings deciding what is drawn for each</td>
 </tr>
 <tr>
-<td>Body Settings</td>
-<td>Shapes solid or as wireframe, the color scheme, bounding boxes, centers of mass, velocities, mass and inertia, sleep information and the soft body constraints</td>
+<td>Follow Interpolation</td>
+<td>Moves each interpolated body's drawing to its interpolated pose every frame, so it lines up with the mesh</td>
 </tr>
 <tr>
 <td>Draw Constraints</td>
 <td>Every constraint with its anchors and axes</td>
 </tr>
 <tr>
-<td>Draw Constraint Limits, Draw Constraint Reference Frame</td>
-<td>The limit cones and arcs, and the axes of each constraint</td>
+<td>Draw Constraint Limits</td>
+<td>The limit cones, arcs and swing and twist ranges</td>
+</tr>
+<tr>
+<td>Draw Constraint Reference Frame</td>
+<td>The axes of each constraint</td>
 </tr>
 <tr>
 <td>Draw Text</td>
@@ -130,19 +137,115 @@ world. The example scenes have one and toggle it with F1.</p>
 </tr>
 </tbody>
 </table>
-<p>The shape color scheme can show the motion type, sleep state, simulation island or <a href="materials.html">material</a> of each
-body. Materials draw in their Debug Color.</p>
-<p>Jolt draws the state of the last physics step. With Follow Interpolation on, each body's drawing moves to its
-interpolated pose every frame, so it lines up with the body's mesh.</p>
+<p>Body Settings mirrors Jolt's <code>BodyDrawSettings</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Body setting</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw Shape, Draw Shape Wireframe</td>
+<td>The shapes, solid or as wireframe</td>
+</tr>
+<tr>
+<td>Draw Shape Color</td>
+<td>The color scheme, see below</td>
+</tr>
+<tr>
+<td>Draw Bounding Box</td>
+<td>Each body's bounding box</td>
+</tr>
+<tr>
+<td>Draw Center Of Mass Transform, Draw World Transform</td>
+<td>The center of mass and the body's own transform, which differ when the center of mass is offset</td>
+</tr>
+<tr>
+<td>Draw Velocity</td>
+<td>Linear and angular velocity</td>
+</tr>
+<tr>
+<td>Draw Mass And Inertia</td>
+<td>The mass and inertia as an equivalent box</td>
+</tr>
+<tr>
+<td>Draw Sleep Stats</td>
+<td>The data Jolt uses to decide when a body sleeps</td>
+</tr>
+<tr>
+<td>Draw Soft Body Vertices, Vertex Velocities and the constraint toggles</td>
+<td>The particles and the edge, bend, volume, skin and long range attachment constraints of soft bodies</td>
+</tr>
+<tr>
+<td>Draw Get Support Function, Support Direction, Supporting Face</td>
+<td>Internals of Jolt's convex collision detection, for tracking down a collision problem</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Draw Shape Color</th>
+<th>Each body is colored by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instance Color</td>
+<td>A color of its own</td>
+</tr>
+<tr>
+<td>Shape Type Color</td>
+<td>Its shape type</td>
+</tr>
+<tr>
+<td>Motion Type Color</td>
+<td>Static, kinematic or dynamic. The default.</td>
+</tr>
+<tr>
+<td>Sleep Color</td>
+<td>Whether it is awake or asleep. Use it to see whether bodies go to sleep.</td>
+</tr>
+<tr>
+<td>Island Color</td>
+<td>The simulation island it belongs to. Bodies that touch each other share an island.</td>
+</tr>
+<tr>
+<td>Material Color</td>
+<td>The Debug Color of its <a href="materials.html">material</a></td>
+</tr>
+</tbody>
+</table>
+<p>To go back to the defaults after experimenting, use Reset Body Settings to Overlay Defaults from the component's context
+menu. Reset on the Body Settings field itself clears every toggle.</p>
+<p>Hair and virtual characters are not Jolt bodies, so they are not drawn. A virtual character with Create Inner Body on
+shows its inner body.</p>
+<h2 id="when-it-draws">When it draws</h2>
+<p>Jolt draws the state of the last physics step. The renderer asks Jolt to draw once per rendered frame, and only when a
+step ran since the last drawing. When the frame rate is higher than the physics rate, the frames in between reuse the
+last drawing, moved to the interpolated poses when Follow Interpolation is on. Constraints and text labels always
+show the simulated state.</p>
+<p>Jolt picks the detail of spheres and capsules from the distance to the camera. The renderer uses the focused scene
+view's camera in the Editor, and the main camera otherwise.</p>
 <h2 id="rendering">Rendering</h2>
-<p>The lines and triangles are drawn by child MeshRenderers on the chosen layer, so any camera whose culling mask has that
-layer shows them. Leave Material empty to use the built-in material. A missing or wrong material there is the most
-common reason the overlay shows no colors. Initial Vertex Capacity sets the starting buffer size, which grows as needed.</p>
-<p>The renderer does not allocate managed memory while drawing. A few hundred bodies with wireframes cost about 0.5 ms
-per step.</p>
+<p>The lines and triangles are drawn by two hidden child MeshRenderers on the chosen Layer, so any camera whose culling
+mask has that layer shows them, and they appear in the Frame Debugger as normal draw calls. Put them on a layer of
+their own to show them in one camera only.</p>
+<p>Leave Material empty to use the built-in material made from Unity's Hidden/Internal-Colored shader. A missing or wrong
+material there is the most common reason the overlay shows no colors, so clear the field first when anything looks
+wrong. Initial Vertex Capacity sets the starting buffer size, which grows as needed. Raise it for scenes with thousands
+of bodies to skip the first resizes.</p>
+<p>Text labels are drawn with <code>Handles.Label</code> in the scene view and with <code>GUI.Label</code> through the main camera in the game
+view, which also works in builds.</p>
+<h2 id="cost">Cost</h2>
+<p>The renderer makes no managed allocations while drawing. A scene with a few hundred bodies in wireframe produces about
+5000 lines and costs about 0.5 ms per drawing. With Draw Bodies off, bodies cost nothing. Turn the component off when
+you measure performance, and leave it out of release builds or disable it there.</p>
 <h2 id="in-the-editor-without-play-mode">In the editor without play mode</h2>
 <p>The scene view draws the shapes, bodies and constraints of the selected objects in edit mode as the runtime builds
-them. That drawing comes from the inspectors and needs no debug renderer.</p>
+them, with rotation and scale. That drawing comes from the inspectors and needs no debug renderer.</p>
 
 </article>
 

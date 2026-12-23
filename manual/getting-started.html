@@ -93,6 +93,8 @@
         <article data-uid="">
 <h1 id="getting-started">Getting started</h1>
 
+<p>This page is a short tour of how the package works. To build a scene step by step instead, follow
+<a href="first-scene.html">Your first scene</a>. To install the package, see <a href="installation.html">Installation</a>.</p>
 <h2 id="the-physics-world">The physics world</h2>
 <p>There is one Jolt world at a time. It starts in one of three ways:</p>
 <ul>
@@ -174,18 +176,20 @@ layers: their <code>layerMask</code> is a <code>JoltLayerMask</code>. Build it w
 <li><strong>Shapes</strong> are components: <code>BoxPhysicsShape</code>, <code>SpherePhysicsShape</code>, <code>CapsulePhysicsShape</code>, <code>CylinderPhysicsShape</code>,
 <code>TaperedCapsulePhysicsShape</code>, <code>TaperedCylinderPhysicsShape</code>, <code>TrianglePhysicsShape</code>, <code>ConvexHullPhysicsShape</code>,
 <code>MeshPhysicsShape</code>, <code>HeightFieldPhysicsShape</code>, <code>PlanePhysicsShape</code>, <code>EmptyPhysicsShape</code>, the compounds
-(<code>CompoundPhysicsShape</code>, <code>StaticCompoundPhysicsShape</code>, <code>MutableCompoundPhysicsShape</code>) and the decorators
-(<code>RotatedTranslatedPhysicsShape</code>, <code>ScaledPhysicsShape</code>, <code>OffsetCenterOfMassPhysicsShape</code>). The Transform scale
-is applied to the shape.</li>
+<code>StaticCompoundPhysicsShape</code> and <code>MutableCompoundPhysicsShape</code>, and the decorators <code>RotatedTranslatedPhysicsShape</code>,
+<code>ScaledPhysicsShape</code> and <code>OffsetCenterOfMassPhysicsShape</code>. <code>PhysicsShape</code>, <code>ConvexPhysicsShape</code> and
+<code>CompoundPhysicsShape</code> are abstract base classes that you do not add yourself. The Transform scale is applied to the
+shape.</li>
 <li><strong>A shape with no body is a static collider</strong> (an implicit static body on the Default Static Layer). Moving its
 Transform moves it; changing its scale rebuilds it before the next step; disabling it removes it.</li>
 <li><strong><code>RigidPhysicsBody</code></strong> makes a body: Static, Kinematic or Dynamic. It uses the shapes on its GameObject and on
 child GameObjects (stopping at children with their own body), building a compound when there is more than one.
 A changed Transform scale rebuilds the shape before the next step (Rebuild On Scale Change, on by default).</li>
 <li><strong>Mass.</strong> By default the mass comes from the shapes' volume at Jolt's density of 1000 kg/m3 (a 1 m box weighs
-1000 kg). To set the mass yourself, set Override Mass Properties to Calculate Inertia and fill in Explicit Mass (or set <code>mass</code> from script).</li>
-<li><strong>Materials.</strong> Create a Jolt &gt; Physics Material asset (friction, bounciness, combine modes) and assign it to a
-shape's Material slot. Without one, the body's Friction and Restitution are used.</li>
+1000 kg). To set the mass yourself, set Override Mass Properties to Calculate Inertia and fill in Explicit Mass, or
+set <code>mass</code> from a script.</li>
+<li><strong>Materials.</strong> Create a physics material with Assets &gt; Create &gt; Jolt &gt; Physics Material (friction, bounciness,
+combine modes) and assign it to a shape's Material slot. Without one, the body's Friction and Restitution are used.</li>
 </ul>
 <p>The Rigidbody-style API is on <code>RigidPhysicsBody</code>: <code>AddForce(force, ForceMode)</code>, <code>AddTorque</code>, <code>AddForceAtPosition</code>,
 <code>AddExplosionForce</code>, <code>MovePosition</code>, <code>MoveRotation</code>, <code>linearVelocity</code>, <code>angularVelocity</code>, <code>mass</code>, <code>useGravity</code>,
@@ -201,6 +205,25 @@ void OnJoltTriggerExit(JoltCollision other) { }
 </code></pre>
 <p>Or implement <code>IJoltCollisionEnterHandler</code> and the other handler interfaces, or subscribe with
 <code>JoltContactEvents.For(gameObject).CollisionEnter += ...</code>. A trigger is a body with Is Sensor on.</p>
+<h2 id="running-code-every-physics-step">Running code every physics step</h2>
+<p><code>FixedUpdate</code> runs before the Jolt step. To run code at fixed points of the step, inherit from <code>PhysicsTickBehaviour</code>
+and override what you need. It is called while the component is enabled, in <code>[DefaultExecutionOrder]</code> order.</p>
+<pre><code class="lang-csharp">public class Thruster : PhysicsTickBehaviour
+{
+    [SerializeField] RigidPhysicsBody body;
+
+    // Before the step. Forces set here are used by this step.
+    protected override void OnPrePhysicsTick(float deltaTime) =&gt; body.AddForce(transform.forward * 500f);
+
+    // Right after Jolt steps, before the Transforms are written.
+    protected override void OnPhysicsTick(float deltaTime) { }
+
+    // At the end of the step, after the Transforms and the collision messages.
+    protected override void OnPostPhysicsTick(float deltaTime) { }
+}
+</code></pre>
+<p>Other classes implement <code>IPhysicsTick</code> and call <code>PhysicsWorld.RegisterTick(this)</code> in <code>OnEnable</code> and
+<code>PhysicsWorld.UnregisterTick(this)</code> in <code>OnDisable</code>. Registrations survive <code>JoltPhysics.Reinitialize</code>.</p>
 <h2 id="converting-a-physx-scene">Converting a PhysX scene</h2>
 <p>Tools &gt; Jolt has Convert Scene, Convert Selected GameObjects and Convert Selected Prefabs (PhysX to Jolt). The window
 lists every component and what it becomes (supported, partial with notes, unsupported) before anything changes.

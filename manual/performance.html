@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Performance | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Performance | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-performance">
+<h1 id="performance">Performance</h1>
+
+<p>Jolt is fast with its defaults. This page lists what costs time, from the settings that matter most to the details,
+and what each setting in the configuration really does.</p>
+<h2 id="measuring">Measuring</h2>
+<p>In the Unity Profiler the Jolt step shows up inside FixedUpdate as the player loop entries JoltPrePhysicsTick,
+JoltPhysicsTick and JoltPostPhysicsTick, and the interpolation as JoltInterpolation in PreUpdate. Jolt's worker threads
+are not Unity threads, so the Profiler shows the step as one block on the main thread while the workers run. Turn the
+debug renderer off when you measure, and use the release library, never Use Debug Jolt Library.</p>
+<h2 id="layers-and-the-broad-phase">Layers and the broad phase</h2>
+<p>The broad phase is Jolt's first, coarse test of which bodies could touch. Each broad phase layer has its own bounding
+volume tree.</p>
+<ul>
+<li>Keep static geometry on a broad phase layer of its own (NonMoving) and moving bodies on another (Moving), as the
+default layers do. The static tree is rarely rebuilt, and static bodies are never tested against each other.</li>
+<li>Clear every pair in the Layer Collision Matrix that never needs to collide. A pair the matrix skips costs nothing
+after the broad phase. The default Debris layer does not collide with itself or with sensors for this reason.</li>
+<li>Use a few broad phase layers. Each one adds a tree to query, so one per object layer is slower than grouping layers
+that behave alike.</li>
+</ul>
+<h2 id="sleeping">Sleeping</h2>
+<p>A sleeping body costs almost nothing. Keep Allow Sleeping on wherever you can, both in the configuration and on each
+body. A pile of bodies that should stay still until something hits it can start asleep with Activation Mode set to
+DontActivate. A body that is pushed a little every step, for example by a script that adds a small force, never sleeps.
+See <a href="bodies.html#sleeping">Sleeping</a>.</p>
+<h2 id="shapes">Shapes</h2>
+<ul>
+<li><strong>Convex shapes are the cheapest.</strong> Spheres and capsules are the cheapest of all, then boxes and cylinders, then convex
+hulls. Keep convex hulls small, a few dozen points is plenty.</li>
+<li><strong>Meshes for static geometry.</strong> A Mesh Physics Shape is fine for level geometry. On a moving body it is far more
+expensive than a convex hull or a compound of convex shapes, and two meshes do not collide at all.</li>
+<li><strong>Compounds.</strong> A body with several shapes builds a static compound, which is cheap. A Mutable Compound Physics Shape
+is slower to query, so use it only when parts really change at runtime.</li>
+<li><strong>Height fields</strong> use much less memory than a mesh of the same terrain.</li>
+<li><strong>Convex radius.</strong> The default convex radius of 0.05 m keeps collisions of boxes, cylinders and convex hulls fast.
+Setting it to 0 makes them slower and less stable.</li>
+<li><strong>Scale changes</strong> rebuild a shape before the next step. For bodies scaled every step, turn off Rebuild On Scale
+Change and call <code>RebuildShape()</code> only when needed.</li>
+</ul>
+<h2 id="motion-quality">Motion quality</h2>
+<p>Discrete is the cheapest. LinearCast only costs extra when a body moves more than Linear Cast Threshold (0.75 of its
+inner radius) in one step, so it is cheap for slow bodies and worth it for fast small ones. Use it for the bodies that
+need it, not for everything.</p>
+<h2 id="steps-and-solver-iterations">Steps and solver iterations</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed Timestep in Project Settings &gt; Time</td>
+<td>0.02 s</td>
+<td>Every step costs the same, so 0.01 s costs twice as much as 0.02 s.</td>
+</tr>
+<tr>
+<td>Collision Steps</td>
+<td>1</td>
+<td>Splits each step into this many collision sub steps. 2 roughly doubles the collision work. Raise it for fast stacks that jitter, not by default.</td>
+</tr>
+<tr>
+<td>Num Velocity Steps</td>
+<td>10</td>
+<td>Solver velocity iterations for every contact and constraint</td>
+</tr>
+<tr>
+<td>Num Position Steps</td>
+<td>2</td>
+<td>Solver position iterations</td>
+</tr>
+<tr>
+<td>Num Velocity Steps Override, Num Position Steps Override on a body</td>
+<td>0</td>
+<td>Raise the iterations for one body, such as the links of a long chain, instead of for the whole world</td>
+</tr>
+<tr>
+<td>Use Large Island Splitter</td>
+<td>On</td>
+<td>Splits large piles into parallel work. Leave it on.</td>
+</tr>
+<tr>
+<td>Use Body Pair Contact Cache</td>
+<td>On</td>
+<td>Reuses last step's collision results for pairs that hardly moved. Leave it on.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="threads-and-the-job-settings">Threads and the job settings</h2>
+<p>Jolt runs the step on its own thread pool, the <code>JobSystemThreadPool</code>, separate from Unity's job system. Here is what
+the package does with the settings in the Job System Thread Pool Settings section of the configuration.</p>
+<ul>
+<li><strong>Thread count.</strong> It is not a setting. The pool is created with Jolt's automatic count, which is the number of
+hardware threads of the CPU minus one. The main thread works on the step too while it waits. These threads share
+the CPU with Unity's own job workers.</li>
+<li><strong>Max Jobs</strong> (2048) is the most jobs Jolt can have at once. When they run out, Jolt waits for a job to finish before
+it creates the next one, which stalls the step, and the debug library logs an assert. The default is plenty for most
+scenes. Raise it for very large scenes.</li>
+<li><strong>Max Barriers</strong> (8) is the most job barriers at once. One step uses one barrier, so the default is enough.</li>
+<li><strong>Step Listeners Batch Size</strong> and <strong>Step Listener Batches Per Job</strong> decide how Jolt spreads its step listeners, such
+as vehicle constraints, over jobs.</li>
+<li><strong>Num Body Mutexes</strong> (0) is the number of locks that guard body access. 0 lets Jolt pick.</li>
+</ul>
+<h2 id="memory-and-limits">Memory and limits</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max Bodies</td>
+<td>10240</td>
+<td>The most bodies in the world. Creating more logs that the world &quot;is out of bodies&quot;.</td>
+</tr>
+<tr>
+<td>Max Body Pairs</td>
+<td>65536</td>
+<td>The most pairs the broad phase can report in one step. Pairs beyond it are dropped and those bodies fall through each other.</td>
+</tr>
+<tr>
+<td>Max Contact Constraints</td>
+<td>10240</td>
+<td>The most contacts the solver handles in one step. Contacts beyond it are dropped.</td>
+</tr>
+<tr>
+<td>Temp Allocator Size</td>
+<td>16 MB</td>
+<td>Scratch memory for each step and for queries that need it, reserved when the world starts. When a step needs more, the rest comes from normal heap memory, which is slower, so raise it to 32 or 64 MB for large scenes.</td>
+</tr>
+</tbody>
+</table>
+<p>These are fixed while a world runs. Size them for the largest scene of the game, because raising them only costs
+memory.</p>
+<h2 id="soft-bodies-and-hair">Soft bodies and hair</h2>
+<ul>
+<li>A soft body costs time per particle and per constraint. Use the lowest mesh detail that looks right, and keep
+Iterations as low as the stiffness allows.</li>
+<li>Hair runs on Jolt's CPU compute backend on the main thread, right after each step. Fewer Vertices Per Strand and a
+Simulated Strands Fraction below 1, which simulates only part of the strands and lets the rest follow, make it
+cheaper. See <a href="hair.html">Hair</a>.</li>
+</ul>
+<h2 id="events-and-scripts">Events and scripts</h2>
+<ul>
+<li>Collision messages cost a little per touching pair per step, plus the call into your scripts. When nothing in the
+game uses them, set <code>JoltContactEvents.Enabled = false</code>.</li>
+<li><code>JoltContactEvents.EstimateImpulseOnStay</code> runs Jolt's impulse estimate for every persisting contact with Stay
+callbacks. Leave it off unless you need impulses on Stay.</li>
+<li><code>JoltContactEvents.ReuseCollisionObjects</code>, on by default, reuses the <code>JoltCollision</code> objects so messages make no
+garbage.</li>
+<li>Physics materials combine in the native library and cost no managed call per contact. A handler on
+<code>OnContactAdded</code> or <code>OnContactPersisted</code> runs for every contact of the world on Jolt's worker threads, so keep it
+short.</li>
+<li>Queries with <code>PhysicsTrace</code> or <code>JoltPhysics.RaycastNonAlloc</code> and the other NonAlloc forms avoid garbage. Build layer
+masks once, in <code>Awake</code>.</li>
+</ul>
+<h2 id="transforms-and-interpolation">Transforms and interpolation</h2>
+<p>After each step the package writes the new poses to the Transforms with a parallel transform job. Unity runs one job
+per hierarchy root, so many moving bodies under one parent are written one after another. Keep large numbers of moving
+bodies at the root of the scene or under several parents. Interpolation adds a small cost per interpolated body per
+frame, so leave it off for bodies the camera never looks at closely.</p>
+<h2 id="the-debug-renderer">The debug renderer</h2>
+<p>The <a href="debug-renderer.html">debug renderer</a> draws once per rendered frame after a step. With a few hundred bodies in
+wireframe it costs about 0.5 ms and makes no garbage. With Draw Bodies off it costs nothing for bodies. Remove it or
+turn it off in release builds.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

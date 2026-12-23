@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Troubleshooting | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Troubleshooting | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-troubleshooting">
+<h1 id="troubleshooting">Troubleshooting</h1>
+
+<p>Answers to the problems people run into most. Each answer names the setting or the log message to look for. The
+<a href="debug-renderer.html">Debug renderer</a> is the fastest way to check what Jolt really simulates, so add one first when
+something looks wrong. For what the package cannot do at all, see <a href="limitations.html">Known limitations</a>.</p>
+<h2 id="nothing-moves-when-i-press-play">Nothing moves when I press Play</h2>
+<ul>
+<li><strong>No world.</strong> With Auto Create World off in Project Settings &gt; Jolt Physics, a scene needs a Jolt World object
+(GameObject &gt; Jolt &gt; Jolt World). With it on, the world starts by itself.</li>
+<li><strong>No shape.</strong> A Rigid Physics Body needs at least one enabled shape on its GameObject or a child. The Console says
+&quot;has no enabled PhysicsShape&quot; when it has none.</li>
+<li><strong>No mass.</strong> A body whose shapes have no volume, such as a lone Mesh Physics Shape, cannot be dynamic. The Console
+says it &quot;cannot become Dynamic&quot;. Set Override Mass Properties to Mass And Inertia Provided and give it a mass.</li>
+<li><strong>Unity colliders.</strong> Jolt ignores Collider and Rigidbody components, and <code>Physics.Raycast</code> does not see Jolt bodies.
+Use the Jolt shapes and <code>JoltPhysics.Raycast</code>, or convert the scene with Tools &gt; Jolt &gt; Convert Scene (PhysX to Jolt).</li>
+<li><strong>A world from an earlier scene.</strong> &quot;Cannot start a new world&quot; means components from the previous world still exist.
+Destroy them or unload their scene before calling <code>JoltPhysics.Initialize</code> again.</li>
+</ul>
+<h2 id="bodies-pass-through-each-other">Bodies pass through each other</h2>
+<p>Check these in order.</p>
+<ol>
+<li><strong>Layers.</strong> Two bodies only collide when the Layer Collision Matrix ticks the pair of their object layers. A body on
+a layer that collides with nothing logs &quot;collides with no layer&quot;. See
+<a href="queries-and-layers.html#setting-up-layers-step-by-step">Queries and layers</a>.</li>
+<li><strong>Sensors.</strong> A body with Is Sensor on detects overlaps and lets everything through.</li>
+<li><strong>Filters.</strong> Two bodies joined by a constraint with Enable Collision off skip each other, and so do bodies that a
+collision group or <code>JointCollisionFilter.Ignore</code> keeps apart.</li>
+<li><strong>Speed.</strong> A body that moves further than its own thickness in one step can tunnel through thin geometry. Set its
+Motion Quality to LinearCast, see <a href="bodies.html#motion-quality-and-fast-bodies">Motion quality</a>. Thicker walls and
+floors, or a smaller <code>Time.fixedDeltaTime</code>, help too.</li>
+<li><strong>Two mesh shapes.</strong> Jolt does not collide a Mesh Physics Shape with another Mesh Physics Shape. Give the moving
+body a convex hull or a compound of convex shapes.</li>
+<li><strong>Two soft bodies.</strong> Soft bodies collide with rigid bodies only. See <a href="soft-bodies.html#collision">Soft bodies</a>.</li>
+<li><strong>Limits.</strong> In very large scenes, Jolt drops body pairs beyond Max Body Pairs and contacts beyond Max Contact
+Constraints, and the dropped bodies fall through. Raise them under Simulation and Limits.</li>
+</ol>
+<h2 id="collision-messages-are-not-called">Collision messages are not called</h2>
+<ul>
+<li><strong>The name.</strong> The methods are <code>OnJoltCollisionEnter</code>, <code>OnJoltTriggerEnter</code> and so on. Unity's <code>OnCollisionEnter</code>
+is only called by PhysX. A method with the right name but the wrong parameters logs &quot;has the wrong signature and will
+not be called&quot;. Collision messages take a <code>JoltCollision</code> or nothing. Trigger messages also accept a <code>PhysicsShape</code>.</li>
+<li><strong>The GameObject.</strong> Messages go to scripts on the body's GameObject and on the GameObject of the shape that was hit.
+A script on a parent or on a child without a shape receives nothing. Subscribe with
+<code>JoltContactEvents.For(gameObject)</code> to listen from anywhere.</li>
+<li><strong>Collision or trigger.</strong> When either body is a sensor, only the trigger messages are sent.</li>
+<li><strong>Static and kinematic pairs.</strong> Jolt only finds contacts where at least one body is dynamic, or a kinematic body
+meets a sensor. Two kinematic bodies, or a kinematic and a static body, need Collide Kinematic Vs Non Dynamic on the
+kinematic one. A static sensor never reports static colliders.</li>
+<li><strong>Layers.</strong> A pair that the collision matrix skips never touches, so it sends nothing. The default Sensor layer only
+collides with Moving.</li>
+<li><strong>Turned off.</strong> <code>JoltContactEvents.Enabled = false</code> stops every message.</li>
+<li><strong>Script added later.</strong> Receivers are looked up when a contact begins. After adding a script to an object that is
+already touching something, call <code>JoltContactEvents.RefreshReceivers(gameObject)</code>.</li>
+<li><strong>Characters.</strong> A virtual character reports what it walks into through <code>OnJoltControllerColliderHit</code>, not the
+collision messages. See <a href="characters.html">Characters</a>.</li>
+</ul>
+<h2 id="name-clash-errors-when-compiling">Name clash errors when compiling</h2>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS0234, <code>IsInitialized</code> does not exist in the namespace <code>Jolt</code></td>
+<td>Outside the <code>Jolt</code> namespaces, <code>Jolt</code> means the namespace, not the <code>Jolt</code> class</td>
+<td>Write <code>JoltPhysics.IsInitialized</code>. <code>JoltPhysics</code> has the same static members as the <code>Jolt</code> class.</td>
+</tr>
+<tr>
+<td>CS0104, <code>PhysicsMaterial</code> is ambiguous</td>
+<td><code>UnityEngine.PhysicsMaterial</code> and Jolt's native <code>Jolt.Physics.PhysicsMaterial</code> share a name</td>
+<td>Use <code>PhysicsMaterialAsset</code> for Jolt materials. For the native one write <code>Jolt.Physics.PhysicsMaterial</code> or add <code>using JoltMaterial = Jolt.Physics.PhysicsMaterial;</code></td>
+</tr>
+<tr>
+<td>CS0104, <code>PhysicsScene</code> is ambiguous</td>
+<td><code>UnityEngine.PhysicsScene</code> and Jolt's <code>Jolt.Physics.PhysicsScene</code> share a name</td>
+<td>Write the full name, or add an alias as above</td>
+</tr>
+<tr>
+<td><code>Physics.Raycast</code> or <code>Physics.gravity</code> not found inside <code>namespace Jolt.Physics...</code></td>
+<td>There <code>Physics</code> means the <code>Jolt.Physics</code> namespace</td>
+<td>Write <code>UnityEngine.Physics</code>, or use <code>JoltPhysics</code></td>
+</tr>
+<tr>
+<td>A <code>LayerMask</code> cannot be converted to <code>JoltLayerMask</code></td>
+<td>Unity layer bits are not object layer bits</td>
+<td>Use <code>JoltLayerMask.FromLayerMask(mask)</code>, or make the field a <code>JoltLayerMask</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="physx-to-jolt.html#name-clashes">Name clashes</a>.</p>
+<h2 id="big-physics-steps-are-slow">Big physics steps are slow</h2>
+<p>Jolt keeps a fixed block of scratch memory for each step, Temp Allocator Size in the configuration (16 MB by default).
+When a step needs more, the rest comes from normal heap memory, which is slower. In a scene with many bodies,
+contacts, soft bodies or a large pile, raise Temp Allocator Size to 32 or 64 MB under Simulation and Limits and
+restart play mode.</p>
+<h2 id="the-game-crashes-inside-jolt">The game crashes inside Jolt</h2>
+<p>To find native crashes, turn on Use Debug Jolt Library in Project Settings &gt; Jolt Physics. The debug library
+checks Jolt's internal state with asserts and logs them as <code>[Jolt Assert]</code> errors. It runs much slower, so turn it off
+again when you are done. It exists for Windows only.</p>
+<h2 id="a-mesh-or-soft-body-fails-to-build">A mesh or soft body fails to build</h2>
+<p>Mesh Physics Shape, Convex Hull Physics Shape, Soft Physics Body and hair grown from a mesh read the mesh's vertices
+from script. Unity only allows that for meshes with Read/Write turned on. Select the model, open the Model tab of its
+import settings, tick Read/Write and press Apply. A soft body without it logs &quot;is not readable&quot;, and the shapes fail
+with an error such as &quot;source mesh has no vertices&quot;. The PhysX converter warns about such meshes before it converts.</p>
+<h2 id="soft-bodies-pass-through-other-soft-bodies">Soft bodies pass through other soft bodies</h2>
+<p>Jolt 5.7 has no collision between two soft bodies, so this cannot be turned on. Keep them apart with rigid geometry,
+or put the soft bodies on object layers that do not meet. See <a href="limitations.html">Known limitations</a>.</p>
+<h2 id="hair-ignores-my-collider">Hair ignores my collider</h2>
+<p>Jolt 5.7 hair collides only with Convex Hull Physics Shape shapes. Give the head and shoulders a convex hull built from
+a low detail mesh, on a body whose object layer collides with the hair's layer. Every other shape type, including
+spheres and capsules, is ignored. See <a href="hair.html#collision">Hair</a>.</p>
+<h2 id="scaling-a-body-does-not-do-what-i-expect">Scaling a body does not do what I expect</h2>
+<ul>
+<li>A changed Transform scale rebuilds the shape before the next step, for bodies and for shapes without a body. For a
+body that you scale every step, turn off Rebuild On Scale Change and call <code>RebuildShape()</code> when the size should
+change, because each rebuild costs time.</li>
+<li>Spheres and capsules need a uniform scale. With a non uniform scale Jolt averages the axes and logs one warning that
+the scale &quot;is not valid for its shape&quot;. Unity takes the largest axis instead.</li>
+<li>A compound bakes the placement of its parts when it is built. After moving a child shape from a script, call
+<code>RebuildShape()</code> on the body.</li>
+<li>The size fields of shapes are read only from scripts. Change the Transform scale to resize a shape at runtime.</li>
+</ul>
+<h2 id="sleeping-bodies-do-not-wake-up">Sleeping bodies do not wake up</h2>
+<p>Bodies wake when something moving touches them, when you add a force or velocity, when a script moves their Transform
+and when a static collider near them is moved, rescaled, disabled or removed. Some changes wake nothing.</p>
+<ul>
+<li>Changing <code>JoltPhysics.gravity</code>.</li>
+<li>Editing a Physics Material Asset at runtime.</li>
+<li>Moving a body through the native body interface with <code>Activation.DontActivate</code>.</li>
+</ul>
+<p>Call <code>WakeUp()</code> on the bodies that should react, or turn off Allow Sleeping on a body that must never sleep. See
+<a href="bodies.html#sleeping">Sleeping</a>.</p>
+<h2 id="my-objects-are-much-heavier-than-in-physx">My objects are much heavier than in PhysX</h2>
+<p>Jolt computes mass from volume at 1000 kg per cubic metre, so a 1 m cube weighs 1000 kg instead of Unity's default of
+1 kg. Forces tuned for PhysX are then far too weak. Set Override Mass Properties to Calculate Inertia and fill in
+Explicit Mass, or scale the forces. See <a href="bodies.html#mass">Mass</a>.</p>
+<h2 id="things-slide-too-easily">Things slide too easily</h2>
+<p>A shape without a material uses its body's Friction, 0.2 by default, where Unity's default material has 0.6. Give the
+shapes a <a href="materials.html">Physics Material Asset</a> or raise Friction on the body.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

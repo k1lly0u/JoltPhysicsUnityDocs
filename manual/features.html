@@ -143,8 +143,8 @@ With a Skin Source (an animated SkinnedMeshRenderer) each vertex stays within Sk
 <ul>
 <li><code>PhysicsHair</code> simulates strands (Jolt Hair, Cosserat rods) from a grid patch, a mesh's vertices or hand-authored
 guide curves. The roots follow Attach To (this Transform by default; a body when it has one).</li>
-<li>It runs on Jolt's CPU compute backend after the rigid bodies each step. The native library must be built with
-CPU compute (<code>JPH_USE_CPU_COMPUTE</code>); otherwise the hair logs an error once and does not simulate.</li>
+<li>It runs on Jolt's CPU compute backend after the rigid bodies each step, with no GPU. The libraries in the package
+are built with CPU compute on every platform.</li>
 <li>Jolt 5.7 hair collides <strong>only with <code>ConvexHullPhysicsShape</code></strong> shapes of bodies whose object layer collides with
 the hair's layer. Every other shape type is ignored, so give heads and shoulders a convex hull.</li>
 <li>Jolt marks Hair as work in progress: no level of detail, no wind. Scalp skinning is not wrapped by this package.</li>
@@ -152,8 +152,8 @@ the hair's layer. Every other shape type is ignored, so give heads and shoulders
 </ul>
 <h2 id="double-precision">Double precision</h2>
 <p>Add <code>JOLT_DOUBLE_PRECISION</code> to Player Settings &gt; Scripting Define Symbols. Jolt then uses doubles for world positions
-(<code>RVec3</code>) and the package loads <code>joltc_double</code> (<code>joltc_doubled</code> with <code>JOLT_NATIVE_DEBUG</code>). Only Windows x64 has the
-double precision libraries for now.</p>
+(<code>RVec3</code>) and the package loads <code>joltc_double</code> (<code>joltc_doubled</code> with <code>JOLT_NATIVE_DEBUG</code>). Only Windows x64 and Windows
+ARM64 have the double precision libraries.</p>
 <h2 id="platforms">Platforms</h2>
 <table>
 <thead>
@@ -168,29 +168,32 @@ double precision libraries for now.</p>
 <td><code>win-x64</code>: <code>joltc</code>, debug <code>joltcd</code>, double <code>joltc_double</code> / <code>joltc_doubled</code></td>
 </tr>
 <tr>
-<td>Linux x64, arm64</td>
+<td>Windows ARM64</td>
+<td><code>win-arm64</code>: <code>joltc</code>, debug <code>joltcd</code>, double <code>joltc_double</code> / <code>joltc_doubled</code></td>
+</tr>
+<tr>
+<td>macOS (Apple silicon and Intel)</td>
+<td><code>osx</code>: one universal <code>libjoltc.dylib</code></td>
+</tr>
+<tr>
+<td>Linux x64, ARM64</td>
 <td><code>linux-x64</code>, <code>linux-arm64</code></td>
 </tr>
 <tr>
-<td>Android arm64, x86_64</td>
+<td>Android ARM64, x86_64</td>
 <td><code>android-arm64</code>, <code>android-x64</code> (32-bit ARM is not supported)</td>
 </tr>
 <tr>
-<td>macOS</td>
-<td><code>osx</code>, built by the native CI workflow; not in this folder yet</td>
-</tr>
-<tr>
 <td>iOS</td>
-<td><code>ios-arm64</code>, linked statically, built by the native CI workflow; not in this folder yet</td>
+<td><code>ios-arm64</code>, linked statically</td>
 </tr>
 </tbody>
 </table>
-<p>The import settings of each library are set from its folder name when it is imported.</p>
+<p>The debug and double precision libraries exist for Windows only. The import settings of each library are set from its
+folder name when it is imported. See <a href="platforms.html">Platforms and builds</a> for what each build gets and what was tested.</p>
 <h2 id="il2cpp">IL2CPP</h2>
-<p>Verified on Windows x64 with IL2CPP (development and release with High stripping) and Mono by the player smoke test
-(<code>Tests/Player</code>, <code>PlayerSmokeBuild.BuildFromCommandLine</code>). Not yet tested: IL2CPP on Android, Linux and macOS, iOS,
-and double precision players. Native callbacks carry <code>[MonoPInvokeCallback]</code>, and a link.xml generated at build keeps
-the <code>OnJolt...</code> message methods. The handler interfaces need no link.xml.</p>
+<p>The package works with Mono and IL2CPP. Native callbacks carry <code>[MonoPInvokeCallback]</code>, and a link.xml generated at
+build keeps the <code>OnJolt...</code> message methods through code stripping. The handler interfaces need no link.xml.</p>
 
 </article>
 

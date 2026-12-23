@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Working on the package | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Working on the package | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-contributing">
+<h1 id="working-on-the-package">Working on the package</h1>
+
+<p>This page is for people who change the package itself, in its source repository. Users of the package never need any
+of it.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Runtime</code></td>
+<td>The runtime code. <code>Runtime/Generated</code> is written by the binding generator and is never edited by hand.</td>
+</tr>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Editor</code></td>
+<td>Inspectors, menus, Project Settings, the PhysX converter and the build hooks</td>
+</tr>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Native</code></td>
+<td>The native <code>joltc</code> libraries, one folder per platform</td>
+</tr>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Examples</code></td>
+<td>The example scenes, their scripts and the builders that make them</td>
+</tr>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Tests</code></td>
+<td>The EditMode, PlayMode and player tests, and the test bench</td>
+</tr>
+<tr>
+<td><code>Assets/Plugins/JoltPhysics/Documentation~</code></td>
+<td>The guide pages that ship with the package</td>
+</tr>
+<tr>
+<td><code>Docs~</code></td>
+<td>This documentation site. See <code>Docs~/README.md</code> for how to build and publish it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-example-scenes">The example scenes</h2>
+<p>The scenes are generated by builder scripts in <code>Examples/&lt;Group&gt;/Editor/</code>, one <code>[JoltExample]</code> class per scene. Each
+builder runs twice and makes two scenes from the same code.</p>
+<table>
+<thead>
+<tr>
+<th>Scene</th>
+<th>Where</th>
+<th>What is in it</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Showcase</td>
+<td><code>Examples/&lt;Group&gt;/Scenes/&lt;Name&gt;.unity</code></td>
+<td>The example: bodies, joints, user scripts, the HUD with title, description, controls and the Menu button</td>
+<td>Users, the example menu, the samples</td>
+</tr>
+<tr>
+<td>Test bench</td>
+<td><code>Tests/TestBench/Scenes/&lt;Group&gt;/&lt;Name&gt;.unity</code></td>
+<td>The same example plus an <code>ExampleTestBench</code> component, the checks under <code>Example/Checks</code> and any probes the checks read</td>
+<td><code>ExampleSceneTests</code></td>
+</tr>
+</tbody>
+</table>
+<p>Jolt &gt; Examples &gt; Build All rebuilds both scenes of every example, the menu scene
+(<code>Examples/_Framework/Editor/ExampleMenuScene.cs</code>) and the registry. Build Showcase Scenes Only and Build Test Bench
+Only build one side. Each group has its own Build menu items, which build both. The builders are not part of the
+samples, and they only compile when the package's tests are included in the project.</p>
+<p>In this repository the menu scene is <code>Examples/_Framework/Scenes/ExampleMenu.unity</code>. Its list comes from
+<code>Resources/JoltExampleRegistry.asset</code>, an <code>ExampleRegistry</code>, which the build menus write. It lists the showcase scenes
+only, never the test bench copies.</p>
+<h2 id="the-test-bench">The test bench</h2>
+<p><code>Tests/TestBench/Scripts</code> holds the test bench assembly: the <code>ExampleTestBench</code> component, the <code>ExampleCheck</code> base class
+with the shared checks, and the checks and probes of each group. The showcase scenes never reference these scripts.</p>
+<p><code>ExampleTestBench</code> counts the physics steps and, after the scene's test step count, decides every check plus the
+built-in ones: positions and velocities are finite, nothing fell below the kill plane, and no error or Jolt assert was
+logged. The HUD then shows a step counter and the PASS or FAIL list. While it is in a scene
+<code>ExampleScene.IsAutomatedRun</code> is true, so cars and characters drive themselves. You can open a test bench scene by hand
+and press Play to watch its checks.</p>
+<p><code>Tests/PlayMode/ExampleSceneTests</code> runs every scene under <code>Tests/TestBench/Scenes/&lt;Group&gt;/</code> as a PlayMode test, in a
+fresh Jolt world, for the scene's test step count, four physics steps per frame. A test fails when a check fails, an
+error or Jolt assert is logged, a position or velocity is not finite, a body falls below the kill plane, or bodies are
+left in the world after the scene unloads. Run one group from the Test Runner, or with a name filter such as
+<code>Queries/</code>. <code>Tests/PlayMode/ExampleMenuTests</code> checks that the registry lists exactly the showcase scenes, that no
+showcase scene uses a test bench script, and opens two scenes from the menu and goes back, with no errors and no
+bodies left over. The tests read the scenes from this repository, not from imported samples. To run the package's tests
+in another project, add the package to <code>testables</code> in <code>Packages/manifest.json</code>.</p>
+<p><code>Tests/Editor/StructLayoutTests</code> checks that every generated C# struct matches the layout of its C counterpart. Run it
+after every change to the native wrapper.</p>
+<h2 id="exporting-the-samples">Exporting the samples</h2>
+<p>Jolt &gt; Examples &gt; Export to Samples~ copies the showcase scenes and their scripts into <code>Samples~/</code> for packing. The
+menu scene, the registry and the menu's editor script go into the Common sample. Nothing from <code>Tests/TestBench</code> is
+exported.</p>
+<h2 id="the-player-smoke-test">The player smoke test</h2>
+<p><code>Tests/Player</code> builds a small Windows x64 player that runs a fixed list of checks and writes one
+<code>[JoltSmoke] PASS</code> or <code>FAIL</code> line per check to the player log. Build it in batch mode with</p>
+<pre><code>-executeMethod Jolt.Physics.Tests.Player.PlayerSmokeBuild.BuildFromCommandLine
+    -smokeOutput Build/Smoke/JoltSmoke.exe -smokeBackend IL2CPP|Mono -smokeDevelopment true|false
+    -smokeStripping Disabled|Minimal|Low|Medium|High [-smokeRecreateScene]
+</code></pre>
+<p>and run the player with <code>-batchmode -nographics -logFile smoke.log</code>. It exits with 0 when every check passes, 1 when
+one fails and 2 on a timeout. The scripting backend and stripping level are restored after the build.</p>
+<h2 id="the-native-libraries">The native libraries</h2>
+<p>The <code>joltc</code> libraries are built from the C wrapper around Jolt 5.7.0 by the scripts in <code>JoltCAPI/scripts</code> of the native
+repository, <code>build_windows.py</code> and <code>build_linux.sh</code>, <code>build_osx.sh</code>, <code>build_android.sh</code> and <code>build_ios.sh</code>. Its
+<code>joltc-native</code> CI workflow builds every platform, checks the Windows exports, load tests the Windows x64 and macOS
+libraries, links the iOS library into a test executable and assembles the <code>Native/&lt;platform&gt;</code> folders. Every library is
+built with Jolt's CPU compute backend on and the GPU backends off.</p>
+<h2 id="writing-documentation">Writing documentation</h2>
+<p>Code comments, tooltips and these pages follow the same rules. Write plain sentences, keep every fact that matters, and
+check each fact against the code. <code>Docs~/README.md</code> explains how the site is built from the guide pages, the C# source
+and the component pages.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

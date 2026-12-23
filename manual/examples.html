@@ -93,11 +93,37 @@
         <article data-uid="">
 <h1 id="examples">Examples</h1>
 
-<p>Each example is a scene that shows one part of Jolt, with a short description and its controls on screen. Open them
-from the example menu, play with them and read the builder or the scripts next to the scene to see how they are set up.</p>
-<p>Every example also has a test bench copy for the package's own tests. It is the same scene with checks added (for
-example &quot;the box on top was lifted to 2.9 m&quot;) and lives in <code>Tests/TestBench</code>. Users never need it, and it is not part
-of the samples. See <a href="#the-test-bench">The test bench</a> below.</p>
+<p>The package comes with 70 example scenes, each showing one part of Jolt with a short description and its controls on
+screen. Play with them and read the scripts next to the scenes to see how they are set up.</p>
+<h2 id="opening-them">Opening them</h2>
+<ol>
+<li>Open Window &gt; Package Manager, select Jolt Physics for Unity and open its Samples tab.</li>
+<li>Import <strong>Common</strong> first. It has the camera, the on-screen info and the example menu, and every other sample needs
+it.</li>
+<li>Import the groups you want, such as Basics or Vehicles.</li>
+<li>Open <code>Common/Scenes/ExampleMenu.unity</code> in the imported samples, under <code>Assets/Samples/Jolt Physics for Unity/</code>, and
+press Play.</li>
+</ol>
+<p>The Asset Store copy of the package has the samples already, in <code>Assets/Plugins/JoltPhysics/Samples</code>. See
+<a href="installation.html#import-the-samples">Installation</a> for details. The scenes work in URP, HDRP and the built-in render
+pipeline. They switch to the default material of the pipeline in use when they open.</p>
+<h3 id="the-menu-scene">The menu scene</h3>
+<p>The menu lists every example scene you imported, by group, with its title and first sentence. The panel at the bottom
+shows the full description of the highlighted one. Click a scene, or move with the arrow keys, Page Up, Page Down, Home
+and End, and press Enter. In an example, Esc or the <strong>&lt; Menu</strong> button at the top of the info panel goes back to the
+menu. When the panel is hidden with H, the Menu button stays as a small button. Each switch replaces the scene, and the
+next scene starts a fresh physics world.</p>
+<p>The menu updates its list by itself when you import, move or delete sample scenes. Jolt &gt; Examples &gt; Refresh Example
+Menu does it by hand. Each example scene can also be opened and played on its own.</p>
+<p>For a player build, run Jolt &gt; Examples &gt; Add Example Scenes To Build Settings. It puts the menu first and the example
+scenes after it, and keeps the scenes already listed.</p>
+<h3 id="controls">Controls</h3>
+<p>Right drag orbits, middle drag pans, the wheel zooms and WASD and QE move the camera. R reloads the scene, F1 toggles
+Jolt's <a href="debug-renderer.html">debug renderer</a>, H hides the on-screen info and Esc goes back to the menu. Scenes with a
+car, a character or a ragdoll list their own keys on screen. Vehicles start on an autopilot that any drive key turns
+off.</p>
+<p>The examples read input through the Input System package when it is installed and through the old Input Manager
+otherwise.</p>
 <h2 id="groups">Groups</h2>
 <table>
 <thead>
@@ -146,80 +172,6 @@ of the samples. See <a href="#the-test-bench">The test bench</a> below.</p>
 </tbody>
 </table>
 <p>QueryFiltering shows <code>PhysicsTraceBuilder.WithShapeFilter</code> and <code>IgnoreShape</code> on rays, casts and overlaps.</p>
-<h2 id="opening-them">Opening them</h2>
-<ul>
-<li><strong>Installed package:</strong> Window &gt; Package Manager &gt; Jolt Physics for Unity &gt; Samples. Import <strong>Common</strong> first (camera,
-on-screen info, the menu scene). Every other sample needs it. Then import the groups you want.</li>
-<li><strong>This repository:</strong> the scenes are in <code>Examples/&lt;Group&gt;/Scenes/</code>.</li>
-</ul>
-<h3 id="the-menu-scene">The menu scene</h3>
-<p>The easiest way in is the menu. Open <code>ExampleMenu.unity</code> (Common sample: <code>Common/Scenes/</code>, this repository:
-<code>Examples/_Framework/Scenes/</code>) and press Play. It lists every example scene in the project by group, with its title
-and first sentence. The panel at the bottom shows the full description of the highlighted one. Click a scene, or move
-with the arrow keys (Page Up/Down, Home/End) and press Enter. In an example, Esc or the <strong>&lt; Menu</strong> button at the top
-of the info panel (a small button when the panel is hidden with H) goes back to the menu. Each switch replaces the
-scene. The old scene's bodies leave the Jolt world as it unloads and the next scene starts a fresh world.</p>
-<p>The list comes from <code>Resources/JoltExampleRegistry.asset</code> (an <code>ExampleRegistry</code>). Jolt &gt; Examples &gt; Build All (and the
-other build menus) write it in this repository. It lists the showcase scenes only, never the test bench copies. In a
-project with imported samples an editor script updates its scene paths whenever scenes are imported, moved or deleted,
-so the menu lists the groups you imported. Jolt &gt; Examples &gt; Refresh Example Menu does it by hand. Without the menu
-scene the Menu button and Esc are not shown.</p>
-<p>In the Editor the menu loads scenes straight from the project. For a player build, run Jolt &gt; Examples &gt; Add Example
-Scenes To Build Settings. It puts the menu first and the example scenes after it, keeping the scenes already listed.</p>
-<h3 id="controls">Controls</h3>
-<p>Press Play. Right drag orbits, middle drag pans, the wheel zooms, WASD/QE move the camera. R reloads the scene, F1
-toggles Jolt's debug renderer, H hides the on-screen info, Esc goes back to the menu. Scenes with a car, a character or
-a ragdoll list their own keys on screen. Vehicles start on an autopilot that any drive key turns off.</p>
-<h2 id="how-they-are-made">How they are made</h2>
-<p>The scenes are generated by builder scripts in <code>Examples/&lt;Group&gt;/Editor/</code> (one <code>[JoltExample]</code> class per scene). Each
-builder runs twice and makes two scenes from the same code:</p>
-<table>
-<thead>
-<tr>
-<th>Scene</th>
-<th>Where</th>
-<th>What is in it</th>
-<th>Used by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Showcase</td>
-<td><code>Examples/&lt;Group&gt;/Scenes/&lt;Name&gt;.unity</code></td>
-<td>The example: bodies, joints, user scripts, the HUD with title, description, controls and the Menu button</td>
-<td>Users, the example menu, the samples</td>
-</tr>
-<tr>
-<td>Test bench</td>
-<td><code>Tests/TestBench/Scenes/&lt;Group&gt;/&lt;Name&gt;.unity</code></td>
-<td>The same example plus an <code>ExampleTestBench</code> component, the checks under <code>Example/Checks</code> and any probes the checks read</td>
-<td><code>ExampleSceneTests</code></td>
-</tr>
-</tbody>
-</table>
-<p>Jolt &gt; Examples &gt; Build All rebuilds both scenes of every example, the menu scene
-(<code>Examples/_Framework/Editor/ExampleMenuScene.cs</code>) and the registry. Build Showcase Scenes Only and Build Test Bench
-Only build one side. Each group has its own Build menu items, which build both. The builders are not part of the
-samples.</p>
-<h2 id="the-test-bench">The test bench</h2>
-<p>The test bench is for people working on the package. <code>Tests/TestBench/Scripts</code> holds the test bench assembly: the
-<code>ExampleTestBench</code> component, the <code>ExampleCheck</code> base class with the shared checks, and the checks and probes of each
-group. The showcase scenes never reference these scripts.</p>
-<p><code>ExampleTestBench</code> counts the physics steps and, after the scene's test step count, decides every check plus the
-built-in ones (positions and velocities finite, nothing below the kill plane, no error or Jolt assert logged). The HUD
-then shows a step counter and the PASS/FAIL list. While it is in a scene <code>ExampleScene.IsAutomatedRun</code> is true, so cars
-and characters drive themselves. You can open a test bench scene by hand and press Play to watch its checks.</p>
-<p><code>Tests/PlayMode/ExampleSceneTests</code> runs every scene under <code>Tests/TestBench/Scenes/&lt;Group&gt;/</code> as a PlayMode test, in a
-fresh Jolt world, for the scene's test step count, four physics steps per frame. A test fails when a check fails, an
-error or Jolt assert is logged, a position or velocity is not finite, a body falls below the kill plane, or bodies are
-left in the world after the scene unloads. Run one group from the Test Runner, or with a name filter such as
-<code>Queries/</code>. <code>Tests/PlayMode/ExampleMenuTests</code> checks that the registry lists exactly the showcase scenes, that no
-showcase scene uses a test bench script, and opens two scenes from the menu and goes back, with no errors and no
-bodies left over. The tests read the scenes from this repository, not from imported samples. To run a package's tests
-in another project, add the package to <code>testables</code> in <code>Packages/manifest.json</code>.</p>
-<p>Jolt &gt; Examples &gt; Export to Samples~ copies the showcase scenes and their scripts into <code>Samples~/</code> for packing. The
-menu scene, the registry and the menu's editor script go into the Common sample. Nothing from <code>Tests/TestBench</code> is
-exported.</p>
 
 </article>
 

@@ -504,6 +504,43 @@ calls that ask for a temp allocator.</p>
 
 
 
+  <a id="Jolt_Physics_PhysicsWorld_IsTickRegistered_" data-uid="Jolt.Physics.PhysicsWorld.IsTickRegistered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_IsTickRegistered_Jolt_Physics_IPhysicsTick_" data-uid="Jolt.Physics.PhysicsWorld.IsTickRegistered(Jolt.Physics.IPhysicsTick)">
+    <span dir="auto">IsTickRegistered(IPhysicsTick)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True while <code class="paramref">tick</code> is registered for physics tick calls.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsTickRegistered(IPhysicsTick tick)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tick</code> <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_PhysicsWorld_NotifyTeleported_" data-uid="Jolt.Physics.PhysicsWorld.NotifyTeleported*" data-overload></a>
 
   <h3 id="Jolt_Physics_PhysicsWorld_NotifyTeleported_Jolt_Physics_BodyID_Unity_Mathematics_float4__Unity_Mathematics_quaternion__System_Boolean_" data-uid="Jolt.Physics.PhysicsWorld.NotifyTeleported(Jolt.Physics.BodyID,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,System.Boolean)">
@@ -599,6 +636,79 @@ script move on the next step.</p>
     <dt><code>mode</code> <a class="xref" href="Jolt.Physics.BodySyncMode.html">BodySyncMode</a></dt>
     <dd></dd>
     <dt><code>interpolate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_RegisterTick_" data-uid="Jolt.Physics.PhysicsWorld.RegisterTick*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_" data-uid="Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick)">
+    <span dir="auto">RegisterTick(IPhysicsTick)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Calls the methods of <code class="paramref">tick</code> at every physics step until <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_UnregisterTick_Jolt_Physics_IPhysicsTick_">UnregisterTick(IPhysicsTick)</a>. Use
+it for classes that cannot inherit from <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a>, which does this for you. A
+MonoBehaviour usually registers in OnEnable and unregisters in OnDisable. The order comes from the
+DefaultExecutionOrder attribute of the tick's class, 0 without one. Unlike the static tick events, the
+registration is kept when <a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Reinitialize_Jolt_Physics_Configuration_JoltConfiguration_">Reinitialize(JoltConfiguration)</a> replaces the world, and it works before any world
+is running. Registering an object twice does nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RegisterTick(IPhysicsTick tick)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tick</code> <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsWorld_RegisterTick_" data-uid="Jolt.Physics.PhysicsWorld.RegisterTick*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_System_Int32_" data-uid="Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick,System.Int32)">
+    <span dir="auto">RegisterTick(IPhysicsTick, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Like <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_">RegisterTick(IPhysicsTick)</a>, with an explicit order. Lower orders are called first, and
+ticks with the same order are called in the order they were registered. Registering an object again with a
+different order moves it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void RegisterTick(IPhysicsTick tick, int order)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tick</code> <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a></dt>
+    <dd></dd>
+    <dt><code>order</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
     <dd></dd>
   </dl>
 
@@ -783,6 +893,39 @@ script move on the next step.</p>
 
 
 
+  <a id="Jolt_Physics_PhysicsWorld_UnregisterTick_" data-uid="Jolt.Physics.PhysicsWorld.UnregisterTick*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsWorld_UnregisterTick_Jolt_Physics_IPhysicsTick_" data-uid="Jolt.Physics.PhysicsWorld.UnregisterTick(Jolt.Physics.IPhysicsTick)">
+    <span dir="auto">UnregisterTick(IPhysicsTick)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Stops the calls to <code class="paramref">tick</code>. Takes effect at once, also in the middle of a step. Does nothing
+when it is not registered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void UnregisterTick(IPhysicsTick tick)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>tick</code> <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="events">Events
 </h2>
 
@@ -793,7 +936,8 @@ script move on the next step.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Called directly after Jolt's physics update.</p>
+  <div class="markdown level1 summary"><p>Called directly after Jolt's physics update, before the <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> objects. Handlers are
+removed whenever the world is disposed.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -824,7 +968,8 @@ script move on the next step.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Called after Jolt's physics update, once the changed transforms have been applied.</p>
+  <div class="markdown level1 summary"><p>Called after Jolt's physics update, once the changed transforms have been applied, before the
+<a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> objects. Handlers are removed whenever the world is disposed.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -855,7 +1000,9 @@ script move on the next step.</p>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Called before the physics update.</p>
+  <div class="markdown level1 summary"><p>Called before the physics update, right after the <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> objects got their pre call.
+Handlers are removed whenever the world is disposed. For scripts, <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a> is
+simpler.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

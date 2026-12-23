@@ -98,9 +98,10 @@ rod. The roots are fixed to an object and the rest of each strand swings, bends 
 <p>Jolt marks Hair as work in progress. It has no level of detail and no wind, and it collides with convex hulls only.
 Scalp skinning is not wrapped by this package.</p>
 <h2 id="requirements">Requirements</h2>
-<p>The hair runs once per physics step, after the rigid bodies, on Jolt's CPU compute backend. It needs no GPU, but the
-native library must be built with CPU compute turned on (<code>JPH_USE_CPU_COMPUTE</code>). Without it the hair logs one error
-and does not simulate.</p>
+<p>The hair runs once per physics step, after the rigid bodies, on Jolt's CPU compute backend. It needs no GPU and no
+setup. The libraries that come with the package are built with CPU compute on every platform. If you build the native
+library yourself, keep <code>JPH_USE_CPU_COMPUTE</code> on, or the hair logs one error that hair is unavailable and does not
+simulate.</p>
 <h2 id="making-strands">Making strands</h2>
 <p>Source decides where the strands come from.</p>
 <table>

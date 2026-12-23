@@ -40364,6 +40364,86 @@ references:
   fullName.vb: Jolt.Physics.PhysicsSystem.CType
   nameWithType: PhysicsSystem.implicit operator
   nameWithType.vb: PhysicsSystem.CType
+- uid: Jolt.Physics.PhysicsTickBehaviour
+  name: PhysicsTickBehaviour
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html
+  commentId: T:Jolt.Physics.PhysicsTickBehaviour
+  fullName: Jolt.Physics.PhysicsTickBehaviour
+  nameWithType: PhysicsTickBehaviour
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnDisable
+  name: OnDisable()
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnDisable
+  commentId: M:Jolt.Physics.PhysicsTickBehaviour.OnDisable
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnDisable()
+  nameWithType: PhysicsTickBehaviour.OnDisable()
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnDisable*
+  name: OnDisable
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnDisable_
+  commentId: Overload:Jolt.Physics.PhysicsTickBehaviour.OnDisable
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnDisable
+  nameWithType: PhysicsTickBehaviour.OnDisable
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnEnable
+  name: OnEnable()
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnEnable
+  commentId: M:Jolt.Physics.PhysicsTickBehaviour.OnEnable
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnEnable()
+  nameWithType: PhysicsTickBehaviour.OnEnable()
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnEnable*
+  name: OnEnable
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnEnable_
+  commentId: Overload:Jolt.Physics.PhysicsTickBehaviour.OnEnable
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnEnable
+  nameWithType: PhysicsTickBehaviour.OnEnable
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick(System.Single)
+  name: OnPhysicsTick(float)
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPhysicsTick_System_Single_
+  commentId: M:Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick(System.Single)
+  name.vb: OnPhysicsTick(Single)
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick(float)
+  fullName.vb: Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick(Single)
+  nameWithType: PhysicsTickBehaviour.OnPhysicsTick(float)
+  nameWithType.vb: PhysicsTickBehaviour.OnPhysicsTick(Single)
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick*
+  name: OnPhysicsTick
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPhysicsTick_
+  commentId: Overload:Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPhysicsTick
+  nameWithType: PhysicsTickBehaviour.OnPhysicsTick
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick(System.Single)
+  name: OnPostPhysicsTick(float)
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPostPhysicsTick_System_Single_
+  commentId: M:Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick(System.Single)
+  name.vb: OnPostPhysicsTick(Single)
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick(float)
+  fullName.vb: Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick(Single)
+  nameWithType: PhysicsTickBehaviour.OnPostPhysicsTick(float)
+  nameWithType.vb: PhysicsTickBehaviour.OnPostPhysicsTick(Single)
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick*
+  name: OnPostPhysicsTick
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPostPhysicsTick_
+  commentId: Overload:Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPostPhysicsTick
+  nameWithType: PhysicsTickBehaviour.OnPostPhysicsTick
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick(System.Single)
+  name: OnPrePhysicsTick(float)
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPrePhysicsTick_System_Single_
+  commentId: M:Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick(System.Single)
+  name.vb: OnPrePhysicsTick(Single)
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick(float)
+  fullName.vb: Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick(Single)
+  nameWithType: PhysicsTickBehaviour.OnPrePhysicsTick(float)
+  nameWithType.vb: PhysicsTickBehaviour.OnPrePhysicsTick(Single)
+- uid: Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick*
+  name: OnPrePhysicsTick
+  href: api/Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPrePhysicsTick_
+  commentId: Overload:Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsTickBehaviour.OnPrePhysicsTick
+  nameWithType: PhysicsTickBehaviour.OnPrePhysicsTick
 - uid: Jolt.Physics.PhysicsTrace
   name: PhysicsTrace
   href: api/Jolt.Physics.PhysicsTrace.html
@@ -41094,6 +41174,19 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.PhysicsWorld.IsSyncedBody
   nameWithType: PhysicsWorld.IsSyncedBody
+- uid: Jolt.Physics.PhysicsWorld.IsTickRegistered(Jolt.Physics.IPhysicsTick)
+  name: IsTickRegistered(IPhysicsTick)
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_IsTickRegistered_Jolt_Physics_IPhysicsTick_
+  commentId: M:Jolt.Physics.PhysicsWorld.IsTickRegistered(Jolt.Physics.IPhysicsTick)
+  fullName: Jolt.Physics.PhysicsWorld.IsTickRegistered(Jolt.Physics.IPhysicsTick)
+  nameWithType: PhysicsWorld.IsTickRegistered(IPhysicsTick)
+- uid: Jolt.Physics.PhysicsWorld.IsTickRegistered*
+  name: IsTickRegistered
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_IsTickRegistered_
+  commentId: Overload:Jolt.Physics.PhysicsWorld.IsTickRegistered
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsWorld.IsTickRegistered
+  nameWithType: PhysicsWorld.IsTickRegistered
 - uid: Jolt.Physics.PhysicsWorld.NotifyTeleported(Jolt.Physics.BodyID,Unity.Mathematics.float4@,Unity.Mathematics.quaternion@,System.Boolean)
   name: NotifyTeleported(BodyID, in float4, in quaternion, bool)
   href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_NotifyTeleported_Jolt_Physics_BodyID_Unity_Mathematics_float4__Unity_Mathematics_quaternion__System_Boolean_
@@ -41163,6 +41256,28 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.PhysicsWorld.RegisterBody
   nameWithType: PhysicsWorld.RegisterBody
+- uid: Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick)
+  name: RegisterTick(IPhysicsTick)
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_
+  commentId: M:Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick)
+  fullName: Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick)
+  nameWithType: PhysicsWorld.RegisterTick(IPhysicsTick)
+- uid: Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick,System.Int32)
+  name: RegisterTick(IPhysicsTick, int)
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_System_Int32_
+  commentId: M:Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick,System.Int32)
+  name.vb: RegisterTick(IPhysicsTick, Integer)
+  fullName: Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick, int)
+  fullName.vb: Jolt.Physics.PhysicsWorld.RegisterTick(Jolt.Physics.IPhysicsTick, Integer)
+  nameWithType: PhysicsWorld.RegisterTick(IPhysicsTick, int)
+  nameWithType.vb: PhysicsWorld.RegisterTick(IPhysicsTick, Integer)
+- uid: Jolt.Physics.PhysicsWorld.RegisterTick*
+  name: RegisterTick
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_
+  commentId: Overload:Jolt.Physics.PhysicsWorld.RegisterTick
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsWorld.RegisterTick
+  nameWithType: PhysicsWorld.RegisterTick
 - uid: Jolt.Physics.PhysicsWorld.SetInterpolation(Jolt.Physics.BodyID,System.Boolean)
   name: SetInterpolation(BodyID, bool)
   href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_SetInterpolation_Jolt_Physics_BodyID_System_Boolean_
@@ -41253,6 +41368,19 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.PhysicsWorld.UnregisterBody
   nameWithType: PhysicsWorld.UnregisterBody
+- uid: Jolt.Physics.PhysicsWorld.UnregisterTick(Jolt.Physics.IPhysicsTick)
+  name: UnregisterTick(IPhysicsTick)
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_UnregisterTick_Jolt_Physics_IPhysicsTick_
+  commentId: M:Jolt.Physics.PhysicsWorld.UnregisterTick(Jolt.Physics.IPhysicsTick)
+  fullName: Jolt.Physics.PhysicsWorld.UnregisterTick(Jolt.Physics.IPhysicsTick)
+  nameWithType: PhysicsWorld.UnregisterTick(IPhysicsTick)
+- uid: Jolt.Physics.PhysicsWorld.UnregisterTick*
+  name: UnregisterTick
+  href: api/Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_UnregisterTick_
+  commentId: Overload:Jolt.Physics.PhysicsWorld.UnregisterTick
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsWorld.UnregisterTick
+  nameWithType: PhysicsWorld.UnregisterTick
 - uid: Jolt.Physics.PlanePhysicsShape
   name: PlanePhysicsShape
   href: api/Jolt.Physics.PlanePhysicsShape.html
@@ -66564,18 +66692,39 @@ references:
 - uid: manual-constraints
   name: Constraints
   href: manual/constraints.html
+- uid: manual-contributing
+  name: Working on the package
+  href: manual/contributing.html
 - uid: manual-debug-renderer
   name: Debug renderer
   href: manual/debug-renderer.html
 - uid: manual-events
   name: Collision events
   href: manual/events.html
+- uid: manual-first-scene
+  name: Your first scene
+  href: manual/first-scene.html
 - uid: manual-hair
   name: Hair
   href: manual/hair.html
+- uid: manual-limitations
+  name: Known limitations
+  href: manual/limitations.html
 - uid: manual-materials
   name: Materials
   href: manual/materials.html
+- uid: manual-native-jolt
+  name: Reaching native Jolt
+  href: manual/native-jolt.html
+- uid: manual-performance
+  name: Performance
+  href: manual/performance.html
+- uid: manual-physics-step
+  name: The physics step
+  href: manual/physics-step.html
+- uid: manual-platforms
+  name: Platforms and builds
+  href: manual/platforms.html
 - uid: manual-project-settings
   name: Project settings and the world
   href: manual/project-settings.html
@@ -66591,6 +66740,9 @@ references:
 - uid: manual-soft-bodies
   name: Soft bodies
   href: manual/soft-bodies.html
+- uid: manual-troubleshooting
+  name: Troubleshooting
+  href: manual/troubleshooting.html
 - uid: manual-vehicles
   name: Vehicles
   href: manual/vehicles.html

@@ -126,9 +126,12 @@ if there is none. It has to stay in a Resources folder with that name, because p
 <p>Changes apply the next time a world starts.</p>
 <p>Raise Collision Steps when fast or tall stacks of bodies jitter. The limits are fixed for the life of a world. When
 Jolt runs out of body pairs or contact constraints it drops them and bodies start to pass through each other, so raise
-the limits for large scenes. Raise Temp Allocator Size if Jolt reports that it ran out of temporary memory.</p>
+the limits for large scenes. Raise Temp Allocator Size for very large scenes, so steps do not spill into slower heap memory.</p>
 <p>Use Debug Jolt Library sets the <code>JOLT_NATIVE_DEBUG</code> define and loads the debug build of Jolt, which logs Jolt's
-asserts. It is much slower, so use it only to track down a problem.</p>
+asserts. It is much slower, so use it only to track down a problem. The debug library exists for Windows only.</p>
+<p>The Job System Thread Pool Settings, Max Jobs and Max Barriers, size Jolt's own thread pool. The number of worker
+threads is not a setting. <a href="performance.html#threads-and-the-job-settings">Performance</a> explains what each limit and
+solver setting costs.</p>
 <h2 id="starting-the-world">Starting the world</h2>
 <p>There is one Jolt world at a time. It starts in one of three ways.</p>
 <ul>
@@ -178,9 +181,73 @@ left, and the next Jolt component then replaces it with its own configuration.</
 <p>The same members exist on the <a class="xref" href="../api/Jolt.Physics.Jolt.html">Jolt</a> component class. In a script outside the <code>Jolt</code> namespaces
 <code>Jolt.</code> means the namespace, so write <code>JoltPhysics.</code> there. See
 <a href="physx-to-jolt.html#name-clashes">name clashes</a>.</p>
+<h2 id="running-code-every-physics-step">Running code every physics step</h2>
+<p><code>FixedUpdate</code> runs before the Jolt step. To run code at fixed points of the step itself, inherit from
+<a class="xref" href="../api/Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a> and override the methods you need. The component is called while it is
+enabled, with no registration of your own.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+public class Thruster : PhysicsTickBehaviour
+{
+    [SerializeField] RigidPhysicsBody body;
+    [SerializeField] float force = 500f;
+
+    // Before the step. Forces and velocities set here are used by this step.
+    protected override void OnPrePhysicsTick(float deltaTime)
+    {
+        body.AddForce(transform.forward * force);
+    }
+
+    // After the step, once the Transforms are updated and the collision messages are sent.
+    protected override void OnPostPhysicsTick(float deltaTime)
+    {
+        Debug.Log($&quot;Speed {body.linearVelocity.magnitude:0.0} m/s&quot;);
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnPrePhysicsTick</code></td>
+<td>Before Jolt steps, after <code>FixedUpdate</code> and after moved Transforms were copied to their bodies. Runs before the package's own pre-step work, so input given to a character here is used this step.</td>
+</tr>
+<tr>
+<td><code>OnPhysicsTick</code></td>
+<td>Right after Jolt steps, before the new poses are written to Transforms</td>
+</tr>
+<tr>
+<td><code>OnPostPhysicsTick</code></td>
+<td>At the end of the step, after the Transforms and the collision messages</td>
+</tr>
+</tbody>
+</table>
+<p>The details:</p>
+<ul>
+<li>Scripts are called in the order of their <code>[DefaultExecutionOrder]</code> attribute, lowest first, then in the order they
+were enabled.</li>
+<li>A script enabled during a step starts with the next step. A script disabled during a step is not called again, not
+even later in that step.</li>
+<li>An exception in one script is logged and the others still run.</li>
+<li>The calls continue when the world is replaced with <code>JoltPhysics.Reinitialize</code>.</li>
+<li>If you override <code>OnEnable</code> or <code>OnDisable</code>, call the base method.</li>
+</ul>
+<p>A class that cannot inherit from it, such as a MonoBehaviour with another base class or a plain C# object, implements
+<a class="xref" href="../api/Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> and registers itself with <code>PhysicsWorld.RegisterTick(this)</code>, usually in <code>OnEnable</code>,
+and calls <code>PhysicsWorld.UnregisterTick(this)</code> in <code>OnDisable</code>. <code>RegisterTick(tick, order)</code> sets the order in code. For
+code outside a component there are also the static events <code>PhysicsWorld.OnPrePhysicsTick</code>, <code>OnPhysicsTick</code> and
+<code>OnPostPhysicsTick</code>. Their handlers are removed whenever a world shuts down, so subscribe again in
+<code>JoltPhysics.OnInitialized</code>.</p>
 <h2 id="double-precision">Double precision</h2>
 <p>Add <code>JOLT_DOUBLE_PRECISION</code> to Player Settings &gt; Scripting Define Symbols to use doubles for world positions, for very
-large worlds. The package then loads the double precision build of Jolt. Only Windows x64 has those libraries for now.</p>
+large worlds. The package then loads the double precision build of Jolt. Only Windows x64 and Windows ARM64 have those
+libraries. See <a href="platforms.html#double-precision">Platforms and builds</a>.</p>
 <h2 id="editor-scripting">Editor scripting</h2>
 <p><a class="xref" href="../api/Jolt.Physics.Editor.JoltProjectSettings.html">JoltProjectSettings</a> finds or creates the project configuration and sets scripting defines.
 <a class="xref" href="../api/Jolt.Physics.Editor.JoltLayerMapping.html">JoltLayerMapping</a> adds object layers for Unity layers with their collisions, the same as the

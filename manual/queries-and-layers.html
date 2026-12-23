@@ -102,6 +102,41 @@ Default Static Layer and moving bodies its Default Moving Layer, unless the body
 Unity Physics Layers&quot; in the settings adds an object layer per named Unity layer and copies Unity's collision matrix.
 Layer and matrix changes apply the next time the world starts. See <a href="project-settings.html">Project settings</a>.</p>
 <p><code>GameObject.layer</code> is not used at runtime.</p>
+<h2 id="setting-up-layers-step-by-step">Setting up layers step by step</h2>
+<p>This example adds a Projectile layer whose bodies hit the world and moving bodies but pass through each other.</p>
+<ol>
+<li><strong>Open the layers.</strong> Open Edit &gt; Project Settings &gt; Jolt Physics and expand Layers and Collision Matrix. It edits
+the project configuration, <code>Assets/Resources/JoltConfiguration.asset</code>.</li>
+<li><strong>Add an object layer.</strong> Under Object Layers, press + at the bottom of the list. A new row called Layer 4 appears.
+Rename it Projectile. You can have up to 32 object layers.</li>
+<li><strong>Pick its broad phase layer.</strong> Set the row's Broadphase Layer to 1: Moving, because projectiles move. Use
+0: NonMoving only for layers that hold static bodies. Jolt keeps one bounding volume tree per broad phase layer, so
+static and moving bodies on separate broad phase layers keep the broad phase fast.</li>
+<li><strong>Set the collisions.</strong> The Layer Collision Matrix below the lists has one check box for each pair of object
+layers, like Unity's matrix. Tick Projectile against NonMoving and Moving, and clear Projectile against Projectile.</li>
+<li><strong>Put a body on the layer.</strong> Select the projectile's GameObject. On its Rigid Physics Body turn on Override Object
+Layer and pick Projectile from the Object Layer dropdown. Without the override a body uses Default Static Layer or
+Default Moving Layer from the World section, picked by its motion type. A shape without a body always uses Default
+Static Layer, so give it a Rigid Physics Body with Motion Type Static to put it on another layer.</li>
+<li><strong>Restart play mode.</strong> Layer and matrix changes apply the next time the world starts.</li>
+</ol>
+<p>From a script, set the layer of a body that is already running with <code>ObjectLayerIndex</code>. The body moves to the new layer
+at once and wakes up.</p>
+<pre><code class="lang-csharp">int projectile = JoltLayerMask.NameToLayer(&quot;Projectile&quot;);
+if (projectile &gt;= 0)
+    body.ObjectLayerIndex = (uint)projectile;
+</code></pre>
+<p>Queries select object layers by mask. This ray only hits bodies on the Projectile layer.</p>
+<pre><code class="lang-csharp">JoltLayerMask projectiles = JoltLayerMask.GetMask(&quot;Projectile&quot;);
+if (JoltPhysics.Raycast(origin, direction, out JoltRaycastHit hit, 50f, projectiles))
+    Debug.Log($&quot;Ray hit the projectile {hit.gameObject.name}&quot;);
+</code></pre>
+<p>To skip the typing when a project already uses Unity layers, press Add Object Layers From Unity Physics Layers. It adds
+one object layer for each named Unity layer that has none yet and copies the pairs from Unity's Layer Collision Matrix
+in Project Settings &gt; Physics. The PhysX converter does the same when you tick its layer option.</p>
+<p>A scene can use a different set of layers. Create another configuration with Assets &gt; Create &gt; Jolt &gt; Configuration,
+add GameObject &gt; Jolt &gt; Jolt World to the scene and assign the asset to its Configuration field. The LayersAndFiltering
+example works this way.</p>
 <h2 id="layer-masks">Layer masks</h2>
 <p>Query masks are a <a class="xref" href="../api/Jolt.Physics.JoltLayerMask.html">JoltLayerMask</a>, where bit N selects object layer N. It is the counterpart of
 Unity's LayerMask.</p>
@@ -266,10 +301,21 @@ if (result.Hit)
 something was hit. Sizes follow Unity, so boxes take half extents. World queries see bodies, including the implicit
 static body of a shape with no body. For a ray test against one shape only, use <code>PhysicsShape.CastRay</code>.</p>
 <h2 id="ignoring-collisions-between-bodies">Ignoring collisions between bodies</h2>
-<p>Unity's <code>Physics.IgnoreCollision</code> has no direct match. Use the layer matrix for whole groups of bodies, and collision
-groups for single pairs or sets of bodies. <code>PhysicsBody.SetCollisionGroup</code> puts a body in a group with a group filter,
-a group id and a sub group id. See <a class="xref" href="../api/Jolt.Physics.CollisionGroup.html">CollisionGroup</a>. Two bodies joined by a constraint with Enable
-Collision off already skip each other.</p>
+<p>Unity's <code>Physics.IgnoreCollision</code> works per collider. Jolt filters per body, so there are three ways to do it.</p>
+<ul>
+<li><strong>The layer matrix</strong> for whole groups of bodies.</li>
+<li><strong><code>JointCollisionFilter.Ignore(a, b)</code></strong> for one pair of bodies. It is what constraints with Enable Collision off use.
+Calls are counted per pair, and <code>JointCollisionFilter.Release(a, b, epoch)</code> undoes one call, with the
+<code>JointCollisionFilter.Epoch</code> value you read when you called <code>Ignore</code>. It returns false and changes nothing when either
+body already has a collision group of its own. See <a class="xref" href="../api/Jolt.Physics.JointCollisionFilter.html">JointCollisionFilter</a>.</li>
+<li><strong>Collision groups</strong> for your own sets of bodies. <code>PhysicsBody.SetCollisionGroup</code> puts a body in a group with a group
+filter, a group id and a sub group id. A <a class="xref" href="../api/native/Jolt.Physics.GroupFilterTable.html">GroupFilterTable</a> turns collision off between chosen sub
+groups. See <a class="xref" href="../api/Jolt.Physics.CollisionGroup.html">CollisionGroup</a> and the LayersAndFiltering example.</li>
+</ul>
+<pre><code class="lang-csharp">// Two bodies that pass through each other, for example a gun and the bullet it fires.
+JointCollisionFilter.Ignore(gun.BodyID, bullet.BodyID);
+</code></pre>
+<p>Collision messages between bodies that skip each other are not sent.</p>
 <h2 id="examples">Examples</h2>
 <p>The Queries group has RayAndShapeCasts, Overlaps, QueryFiltering and LayersAndFiltering. LayersAndFiltering uses its
 own configuration with extra layers and shows collision groups. See <a href="examples.html">Examples</a>.</p>

@@ -1205,6 +1205,16 @@ and activation events, and per-body soft body contact handlers.</p>
 </dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a></dt>
+      <dd><p>Base class for scripts that run code at fixed points of every physics step. Override
+<a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPrePhysicsTick_System_Single_">OnPrePhysicsTick(float)</a>, <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPhysicsTick_System_Single_">OnPhysicsTick(float)</a> or <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html#Jolt_Physics_PhysicsTickBehaviour_OnPostPhysicsTick_System_Single_">OnPostPhysicsTick(float)</a>. They are called
+while the component is enabled, with no registration of your own, like FixedUpdate but tied to the Jolt step.</p>
+<p>The component registers itself in OnEnable and unregisters in OnDisable. If your class needs those
+messages too, override them and call the base method. Order between scripts follows their DefaultExecutionOrder
+attribute, lowest first. See <a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a> for the exact timing of each call.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="Jolt.Physics.PhysicsTrace.html">PhysicsTrace</a></dt>
       <dd><p>Fluent world-query entry points against the Jolt physics world. Each method returns a
 <a class="xref" href="Jolt.Physics.PhysicsTraceBuilder.html">PhysicsTraceBuilder</a>. Chain filters, then call <code>Run()</code>, <code>RunAll()</code> or <code>Any()</code>.
@@ -3688,9 +3698,18 @@ fast path queries every registered body in one native call.</p>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Jolt.Physics.IPhysicsTick.html">IPhysicsTick</a></dt>
-      <dd><p>Per-step callbacks with empty default bodies, one before, one right after and one after the physics update. The
-physics loop does not call this interface. Subscribe to <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPrePhysicsTick">OnPrePhysicsTick</a>,
-<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPhysicsTick">OnPhysicsTick</a> and <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPostPhysicsTick">OnPostPhysicsTick</a> instead.</p>
+      <dd><p>Callbacks for the three points of every physics step, like FixedUpdate but tied to the Jolt step. Every method
+has an empty default body, so implement only the ones you need.</p>
+<p>The simplest way to get these calls is to inherit from <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a>, which
+registers itself while it is enabled. A class that cannot inherit from it registers itself with
+<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_">RegisterTick(IPhysicsTick)</a> and unregisters with
+<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_UnregisterTick_Jolt_Physics_IPhysicsTick_">UnregisterTick(IPhysicsTick)</a>, usually from OnEnable and OnDisable. Registrations survive
+<a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Reinitialize_Jolt_Physics_Configuration_JoltConfiguration_">Reinitialize(JoltConfiguration)</a>, so a new world keeps calling the same objects.</p>
+<p>Ticks are called in the order of their DefaultExecutionOrder attribute, lowest first, and in the order
+they were registered when that is the same. A tick registered during a step is first called at the start of
+the next step, so it always sees whole steps. A tick that is unregistered or disabled during a step is not
+called again, not even later in that step. Destroy disables a component at the end of the frame, as it does
+for Unity messages. An exception thrown by one tick is logged and the others still run.</p>
 </dd>
     </dl>
     <dl class="jumplist">

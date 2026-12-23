@@ -200,7 +200,59 @@ while the bodies are locked, so keep them short, do not touch Unity objects and 
 <p>Jolt builds new contact settings every step, so an edit has to be made in both <code>OnContactAdded</code> and
 <code>OnContactPersisted</code> to last. The ContactModification example uses them for a conveyor belt, a different friction for one pair of bodies and changed
 mass scales. The handlers run on worker threads, so it compares body ids only.</p>
+<p>The activation events tell you when bodies wake up and fall asleep. There is no per body interface for them, so filter
+by body id in the handler and hand the result to the main thread.</p>
+<pre><code class="lang-csharp">using System.Collections.Concurrent;
+using Jolt.Physics;
+using UnityEngine;
+
+public class SleepWatcher : MonoBehaviour
+{
+    public RigidPhysicsBody watched;
+
+    readonly ConcurrentQueue&lt;bool&gt; changes = new ConcurrentQueue&lt;bool&gt;();
+    uint watchedId = uint.MaxValue; // No body until Start.
+
+    void Start()
+    {
+        // The body is in the world once every OnEnable has run.
+        watchedId = watched.BodyID.Id;
+    }
+
+    void OnEnable()
+    {
+        JoltPhysics.PhysicsSystem.OnBodyActivated += Activated;
+        JoltPhysics.PhysicsSystem.OnBodyDeactivated += Deactivated;
+    }
+
+    void OnDisable()
+    {
+        if (!JoltPhysics.IsInitialized)
+            return;
+
+        JoltPhysics.PhysicsSystem.OnBodyActivated -= Activated;
+        JoltPhysics.PhysicsSystem.OnBodyDeactivated -= Deactivated;
+    }
+
+    // These run on a worker thread. Compare ids only and queue the result.
+    void Activated(PhysicsSystem system, in BodyID id, ulong userData) =&gt; Note(id, true);
+    void Deactivated(PhysicsSystem system, in BodyID id, ulong userData) =&gt; Note(id, false);
+
+    void Note(BodyID id, bool awake)
+    {
+        if (id.Id == watchedId)
+            changes.Enqueue(awake);
+    }
+
+    void Update()
+    {
+        while (changes.TryDequeue(out bool awake))
+            Debug.Log(awake ? $&quot;{watched.name} woke up&quot; : $&quot;{watched.name} fell asleep&quot;);
+    }
+}
+</code></pre>
 <p>Soft bodies have their own contact events on <a class="xref" href="../api/Jolt.Physics.SoftPhysicsBody.html">SoftPhysicsBody</a>. See <a href="soft-bodies.html">Soft bodies</a>.</p>
+<p>For code that runs at fixed points of every step rather than per contact, see <a href="physics-step.html">The physics step</a>.</p>
 <h2 id="examples">Examples</h2>
 <p>The Queries group has CollisionEvents, SensorsAndTriggers and ContactModification. See <a href="examples.html">Examples</a>.</p>
 

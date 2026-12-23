@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Your first scene | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Your first scene | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="manual-first-scene">
+<h1 id="your-first-scene">Your first scene</h1>
+
+<p>This tutorial starts from an empty scene and ends with a floor, a falling box, a ball that bounces off a material and
+a script that pushes a body and logs its collisions. It takes about ten minutes. Every menu and field named here is
+the one you see in the Editor.</p>
+<h2 id="1-install-the-package-and-create-the-configuration">1. Install the package and create the configuration</h2>
+<p>Install the package as described in <a href="installation.html">Installation</a>. Then open Edit &gt; Project Settings &gt; Jolt Physics
+once. The page creates <code>Assets/Resources/JoltConfiguration.asset</code>, which holds gravity, the object layers and the
+solver settings for the whole project. Leave everything at its defaults for now.</p>
+<h2 id="2-make-a-new-scene">2. Make a new scene</h2>
+<p>Choose File &gt; New Scene and pick a template that has a camera and a light, then save the scene. You do not need to add
+anything for physics. When a scene has no Jolt World object, the physics world starts by itself from the project
+configuration as soon as you press Play. Auto Create World in Project Settings &gt; Jolt Physics controls this.</p>
+<h2 id="3-add-a-floor">3. Add a floor</h2>
+<p>Choose GameObject &gt; Jolt &gt; Static Floor (Box). This adds a GameObject called Floor with a cube mesh scaled to 20 by 1
+by 20 and a Box Physics Shape. In the Inspector set its Position to (0, -0.5, 0), so the top of the floor is at a
+height of 0.</p>
+<p>The floor has a shape but no body. A shape without a body becomes a static collider on its own, the same as a Collider
+without a Rigidbody in Unity.</p>
+<h2 id="4-drop-a-box">4. Drop a box</h2>
+<p>Choose GameObject &gt; Jolt &gt; Dynamic Box and set its Position to (0, 3, 0). The Box GameObject has a Box Physics Shape
+and a Rigid Physics Body with Motion Type set to Dynamic.</p>
+<p>Press Play. The box falls and lands on the floor. Press Play again to stop.</p>
+<p>A few things to know about the body you just made.</p>
+<ul>
+<li>The box is 1 m on each side, and Jolt gives it a mass from its volume at 1000 kg per cubic metre, so it weighs
+1000 kg. To set the mass yourself, change Override Mass Properties to Calculate Inertia and fill in Explicit Mass.</li>
+<li>The world steps at the end of every <code>FixedUpdate</code>, with <code>Time.fixedDeltaTime</code>. Change the rate in Project Settings &gt;
+Time.</li>
+<li>Set Interpolation Mode to Interpolate for smooth motion when the frame rate is higher than the physics rate.</li>
+</ul>
+<h2 id="5-bounce-a-ball-off-a-material">5. Bounce a ball off a material</h2>
+<ol>
+<li>In the Project window choose Assets &gt; Create &gt; Jolt &gt; Physics Material and name it Bouncy.</li>
+<li>Select it and set Bounciness to 0.9 and Bounce Combine to Maximum.</li>
+<li>Choose GameObject &gt; Jolt &gt; Dynamic Sphere and set its Position to (2, 4, 0).</li>
+<li>Drag Bouncy onto the Material slot of the sphere's Sphere Physics Shape.</li>
+</ol>
+<p>Press Play. The ball bounces several times before it settles, while the box lands dead.</p>
+<p>The floor has no material, so its side of the contact uses the default restitution of 0. With the default Bounce
+Combine of Average the ball would get (0.9 + 0) / 2 = 0.45. Maximum uses the larger of the two values, so the ball
+keeps 0.9. When the two sides use different combine modes, the one later in the order Average, Minimum, Multiply,
+Maximum wins. A contact only bounces above 1 m/s, which is Min Velocity For Restitution in the configuration, so the
+last small hops are absorbed. See <a href="materials.html">Materials</a> for the details.</p>
+<h2 id="6-push-a-body-and-log-its-collisions">6. Push a body and log its collisions</h2>
+<p>Create a C# script called <code>PushAndReport</code> in your Assets folder with this code, and add it to the Box GameObject.</p>
+<pre><code class="lang-csharp">using Jolt.Physics;
+using UnityEngine;
+
+[RequireComponent(typeof(RigidPhysicsBody))]
+public class PushAndReport : MonoBehaviour
+{
+    // Velocity added once at the start, in metres per second.
+    public Vector3 push = new Vector3(3f, 2f, 0f);
+
+    RigidPhysicsBody body;
+
+    void Awake()
+    {
+        body = GetComponent&lt;RigidPhysicsBody&gt;();
+    }
+
+    void Start()
+    {
+        body.AddForce(push, ForceMode.VelocityChange);
+    }
+
+    void OnJoltCollisionEnter(JoltCollision collision)
+    {
+        Debug.Log($&quot;{name} hit {collision.gameObject.name}, impulse {collision.impulse.magnitude:F0} N·s&quot;);
+    }
+
+    void OnJoltCollisionExit(JoltCollision collision)
+    {
+        Debug.Log($&quot;{name} left {collision.gameObject.name}&quot;);
+    }
+}
+</code></pre>
+<p>Press Play. The box is thrown to the side, and the Console shows a line each time it touches or leaves the floor or the
+ball.</p>
+<ul>
+<li><code>RigidPhysicsBody</code> has the same force API as Unity's Rigidbody, with <code>AddForce</code>, <code>AddTorque</code>, <code>linearVelocity</code>,
+<code>MovePosition</code> and the rest. Call it from <code>Start</code>, <code>FixedUpdate</code> or later, once the body exists.</li>
+<li>The collision messages start with <code>OnJolt</code>, so they never clash with PhysX messages. They are sent on the main
+thread after each physics step to scripts on the body's GameObject and on the shape's GameObject.</li>
+<li><code>collision.gameObject</code> is the other object. <code>collision.body</code> is its body, which is null for a static collider
+without a body such as the floor.</li>
+</ul>
+<p>See <a href="events.html">Collision events</a> for every message, the trigger messages and the C# event alternatives.</p>
+<h3 id="pushing-with-a-key">Pushing with a key</h3>
+<p>The sample above reads no input, so it works with any Active Input Handling setting. To push with a key, read the key
+through the Input System when the project uses it and through the old Input Manager otherwise. Put the <code>using</code> lines
+at the top of the file and the rest inside the class.</p>
+<pre><code class="lang-csharp">#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+// Inside the class:
+bool jumpPressed;
+
+void Update()
+{
+    // Input is read in Update and used in FixedUpdate, so no key press is missed.
+    jumpPressed |= SpacePressed();
+}
+
+void FixedUpdate()
+{
+    if (jumpPressed)
+        body.AddForce(Vector3.up * 5f, ForceMode.VelocityChange);
+
+    jumpPressed = false;
+}
+
+static bool SpacePressed()
+{
+#if ENABLE_INPUT_SYSTEM
+    return Keyboard.current != null &amp;&amp; Keyboard.current.spaceKey.wasPressedThisFrame;
+#else
+    return Input.GetKeyDown(KeyCode.Space);
+#endif
+}
+</code></pre>
+<p>Unity defines <code>ENABLE_INPUT_SYSTEM</code> when Active Input Handling in Player Settings is Input System Package (New) or
+Both, and the old <code>Input</code> class is used when it is Input Manager (Old).</p>
+<h2 id="7-see-what-jolt-sees">7. See what Jolt sees</h2>
+<p>Add an empty GameObject and give it Add Component &gt; Jolt &gt; Debug &gt; Debug Renderer. In play mode it draws the collision
+shapes as Jolt simulates them, colored by motion type. See <a href="debug-renderer.html">Debug renderer</a>.</p>
+<h2 id="8-next-steps">8. Next steps</h2>
+<p>The package comes with 70 example scenes, one per topic, grouped like the manual. Import them from Window &gt;
+Package Manager &gt; Jolt Physics for Unity &gt; Samples. Import Common first, then the groups you want, open
+<code>Common/Scenes/ExampleMenu.unity</code> in the imported sample folder and press Play. The menu lists every example you
+imported. See <a href="examples.html">Examples</a> for the controls.</p>
+<p>From here, read these pages next.</p>
+<ul>
+<li><a href="queries-and-layers.html#setting-up-layers-step-by-step">Layers</a> to decide what collides with what.</li>
+<li><a href="physx-to-jolt.html">Coming from PhysX</a> if you are porting a scene that uses Unity's physics.</li>
+<li><a href="bodies.html">Bodies</a> and <a href="shapes.html">Shapes</a> for the components you used here.</li>
+<li><a href="troubleshooting.html">Troubleshooting</a> when something does not behave as expected.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

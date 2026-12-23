@@ -127,8 +127,12 @@ velocity, slides along what it hits, walks up steps, sticks to the floor on the 
 up to Max Strength newtons. It has two ways to drive it.</p>
 <p><strong>Like a CharacterController.</strong> Call <code>Move(motion)</code> with a distance in metres, or <code>SimpleMove(speed)</code> with a speed in
 metres per second. <code>Move</code> adds no gravity, the same as Unity. <code>SimpleMove</code> adds gravity and moves along the ground.</p>
-<pre><code class="lang-csharp">using Jolt.Physics.Characters;
+<pre><code class="lang-csharp">using Jolt.Physics;
+using Jolt.Physics.Characters;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public class Walker : MonoBehaviour
 {
@@ -139,15 +143,34 @@ public class Walker : MonoBehaviour
 
     void Update()
     {
-        Vector3 input = new Vector3(Input.GetAxis(&quot;Horizontal&quot;), 0f, Input.GetAxis(&quot;Vertical&quot;));
+        Vector2 move = ReadMove();
+        Vector3 input = new Vector3(move.x, 0f, move.y);
         if (character.isGrounded)
             velocity.y = 0f;
 
-        velocity.y += Physics.gravity.y * Time.deltaTime;
+        velocity.y += JoltPhysics.gravity.y * Time.deltaTime;
         character.Move((input * speed + Vector3.up * velocity.y) * Time.deltaTime);
+    }
+
+    // WASD with the Input System, the Horizontal and Vertical axes with the old Input Manager.
+    static Vector2 ReadMove()
+    {
+#if ENABLE_INPUT_SYSTEM
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+            return Vector2.zero;
+
+        float x = (keyboard.dKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed ? 1f : 0f);
+        float y = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
+        return new Vector2(x, y);
+#else
+        return new Vector2(Input.GetAxis(&quot;Horizontal&quot;), Input.GetAxis(&quot;Vertical&quot;));
+#endif
     }
 }
 </code></pre>
+<p>The sample reads the keyboard through the Input System when Active Input Handling includes it, and through the old
+<code>Input</code> class otherwise, so it compiles with either setting.</p>
 <p><strong>By velocity.</strong> Set <code>DesiredVelocity</code> and leave <code>AutoUpdate</code> on. The character then updates itself every physics step
 with gravity, <code>Jump(speed)</code> and the ground's velocity. The first <code>Move</code> or <code>SimpleMove</code> call turns <code>AutoUpdate</code> off, so
 drive a character from one place only.</p>

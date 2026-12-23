@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface IPhysicsTick | Jolt Physics for Unity ">
       
-      <meta name="description" content="Per-step callbacks with empty default bodies, one before, one right after and one after the physics update. The physics loop does not call this interface. Subscribe to ,  and  instead.">
+      <meta name="description" content="Callbacks for the three points of every physics step, like FixedUpdate but tied to the Jolt step. Every method has an empty default body, so implement only the ones you need. The simplest way to get these calls is to inherit from , which registers itself while it is enabled. A class that cannot inherit from it registers itself with  and unregisters with , usually from OnEnable and OnDisable. Registrations survive , so a new world keeps calling the same objects. Ticks are called in the order of their DefaultExecutionOrder attribute, lowest first, and in the order they were registered when that is the same. A tick registered during a step is first called at the start of the next step, so it always sees whole steps. A tick that is unregistered or disabled during a step is not called again, not even later in that step. Destroy disables a component at the end of the frame, as it does for Unity messages. An exception thrown by one tick is logged and the others still run.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -104,9 +104,18 @@
   
   </div>
 
-  <div class="markdown summary"><p>Per-step callbacks with empty default bodies, one before, one right after and one after the physics update. The
-physics loop does not call this interface. Subscribe to <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPrePhysicsTick">OnPrePhysicsTick</a>,
-<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPhysicsTick">OnPhysicsTick</a> and <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPostPhysicsTick">OnPostPhysicsTick</a> instead.</p>
+  <div class="markdown summary"><p>Callbacks for the three points of every physics step, like FixedUpdate but tied to the Jolt step. Every method
+has an empty default body, so implement only the ones you need.</p>
+<p>The simplest way to get these calls is to inherit from <a class="xref" href="Jolt.Physics.PhysicsTickBehaviour.html">PhysicsTickBehaviour</a>, which
+registers itself while it is enabled. A class that cannot inherit from it registers itself with
+<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_RegisterTick_Jolt_Physics_IPhysicsTick_">RegisterTick(IPhysicsTick)</a> and unregisters with
+<a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_UnregisterTick_Jolt_Physics_IPhysicsTick_">UnregisterTick(IPhysicsTick)</a>, usually from OnEnable and OnDisable. Registrations survive
+<a class="xref" href="Jolt.Physics.Jolt.html#Jolt_Physics_Jolt_Reinitialize_Jolt_Physics_Configuration_JoltConfiguration_">Reinitialize(JoltConfiguration)</a>, so a new world keeps calling the same objects.</p>
+<p>Ticks are called in the order of their DefaultExecutionOrder attribute, lowest first, and in the order
+they were registered when that is the same. A tick registered during a step is first called at the start of
+the next step, so it always sees whole steps. A tick that is unregistered or disabled during a step is not
+called again, not even later in that step. Destroy disables a component at the end of the frame, as it does
+for Unity messages. An exception thrown by one tick is logged and the others still run.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -137,17 +146,20 @@ physics loop does not call this interface. Subscribe to <a class="xref" href="Jo
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Called right after Jolt has stepped the simulation, before the new poses are written to Transforms. Bodies
+already report their new positions and velocities. Runs after <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPhysicsTick">OnPhysicsTick</a>.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void OnPhysicsTick(float dt)</code></pre>
+    <pre><code class="lang-csharp hljs">void OnPhysicsTick(float deltaTime)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>dt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
-    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The length of the step in seconds, Time.fixedDeltaTime.</p>
+</dd>
   </dl>
 
 
@@ -168,17 +180,21 @@ physics loop does not call this interface. Subscribe to <a class="xref" href="Jo
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Called at the end of the step, once the new poses are on the Transforms and the collision and trigger
+messages of this step have been sent. Bodies with interpolation get their blended pose later in the frame.
+Runs after <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPostPhysicsTick">OnPostPhysicsTick</a>.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void OnPostPhysicsTick(float dt)</code></pre>
+    <pre><code class="lang-csharp hljs">void OnPostPhysicsTick(float deltaTime)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>dt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
-    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The length of the step in seconds, Time.fixedDeltaTime.</p>
+</dd>
   </dl>
 
 
@@ -199,17 +215,21 @@ physics loop does not call this interface. Subscribe to <a class="xref" href="Jo
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Called before Jolt steps the simulation, after FixedUpdate and after moved Transforms have been copied to
+their bodies. Forces, velocities and character input set here are used by this step. Runs before the
+package's own pre-step work such as the character updates, and before <a class="xref" href="Jolt.Physics.PhysicsWorld.html#Jolt_Physics_PhysicsWorld_OnPrePhysicsTick">OnPrePhysicsTick</a>.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">void OnPrePhysicsTick(float dt)</code></pre>
+    <pre><code class="lang-csharp hljs">void OnPrePhysicsTick(float deltaTime)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
-    <dt><code>dt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
-    <dd></dd>
+    <dt><code>deltaTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd><p>The length of the step in seconds, Time.fixedDeltaTime.</p>
+</dd>
   </dl>
 
 

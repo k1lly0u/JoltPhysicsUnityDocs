@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Installation | Jolt Physics for Unity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Installation | Jolt Physics for Unity ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/logo.svg" alt="Jolt Physics for Unity">
+            Jolt Physics for Unity
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="installation">Installation</h1>
+
+<p>Jolt Physics for Unity can be installed four ways. Three of them go through the Package Manager and install the
+package into the <code>Packages</code> folder: a Git URL, a tarball from GitHub Releases, and the OpenUPM registry. The fourth is
+the Unity Asset Store, which imports the package into your <code>Assets</code> folder. Pick one route per project. The routes
+share the same files and GUIDs, so two copies in one project clash.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unity</td>
+<td>6000.3 or later</td>
+</tr>
+<tr>
+<td>Packages</td>
+<td>Burst 1.8.28, Collections 2.6.2 and Mathematics 1.3.3 or later. The Package Manager routes install them for you.</td>
+</tr>
+<tr>
+<td>Platforms</td>
+<td>Windows x64 and arm64, macOS, Linux x64 and arm64, Android arm64 and x86_64, iOS arm64</td>
+</tr>
+<tr>
+<td>Scripting backends</td>
+<td>Mono and IL2CPP</td>
+</tr>
+<tr>
+<td>Render pipeline</td>
+<td>Any. The example scenes work in URP, HDRP and the built-in render pipeline.</td>
+</tr>
+</tbody>
+</table>
+<p>Double precision builds (<code>JOLT_DOUBLE_PRECISION</code>) have native libraries for Windows only. See
+<a href="features.html#platforms">Features</a> for the library of each platform.</p>
+<h2 id="install-from-a-git-url">Install from a Git URL</h2>
+<p>This route needs <a href="https://git-scm.com/">Git</a> installed and on your PATH, because the Package Manager clones the
+repository.</p>
+<ol>
+<li>In Unity, open Window &gt; Package Manager.</li>
+<li>Click the + button at the top left and choose Install package from git URL.</li>
+<li>Enter <code>https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.0</code> and click Install.</li>
+</ol>
+<p>The part after <code>#</code> is the release tag. Without it you get the newest commit of the default branch, which may not be a
+release. You can also add the line to <code>Packages/manifest.json</code> yourself:</p>
+<pre><code class="lang-json">{
+  &quot;dependencies&quot;: {
+    &quot;com.blackout.joltphysics&quot;: &quot;https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.0&quot;
+  }
+}
+</code></pre>
+<h2 id="install-from-a-tarball">Install from a tarball</h2>
+<ol>
+<li>Open the <a href="https://github.com/k1lly0u/JoltPhysicsUnity/releases">Releases page</a> and download
+<code>com.blackout.joltphysics-1.0.0.tgz</code> from the release you want.</li>
+<li>Put the file where it can stay. Unity reads it from that path every time the project resolves its packages.</li>
+<li>In Unity, open Window &gt; Package Manager, click + and choose Install package from tarball, then pick the file.</li>
+</ol>
+<p>To share the project with a team, keep the tarball inside the project folder and commit it. Unity writes the path to
+<code>Packages/manifest.json</code>. A relative path there is relative to the <code>Packages</code> folder, for example
+<code>&quot;com.blackout.joltphysics&quot;: &quot;file:../Tarballs/com.blackout.joltphysics-1.0.0.tgz&quot;</code>.</p>
+<h2 id="install-from-openupm">Install from OpenUPM</h2>
+<p><a href="https://openupm.com/">OpenUPM</a> is a public package registry. Install the package with the openupm command line tool
+or by adding the registry by hand.</p>
+<p>With the command line tool, which needs <a href="https://nodejs.org/">Node.js</a>, run these in your project folder:</p>
+<pre><code>npm install -g openupm-cli
+openupm add com.blackout.joltphysics
+</code></pre>
+<p>By hand:</p>
+<ol>
+<li>Open Edit &gt; Project Settings &gt; Package Manager.</li>
+<li>Under Scoped Registries, click + and fill in Name <code>package.openupm.com</code>, URL <code>https://package.openupm.com</code> and
+Scope(s) <code>com.blackout</code>. Click Save.</li>
+<li>Open Window &gt; Package Manager, choose My Registries in the list on the left, select Jolt Physics for Unity and click
+Install.</li>
+</ol>
+<p>Both ways leave this in <code>Packages/manifest.json</code>:</p>
+<pre><code class="lang-json">{
+  &quot;scopedRegistries&quot;: [
+    {
+      &quot;name&quot;: &quot;package.openupm.com&quot;,
+      &quot;url&quot;: &quot;https://package.openupm.com&quot;,
+      &quot;scopes&quot;: [ &quot;com.blackout&quot; ]
+    }
+  ],
+  &quot;dependencies&quot;: {
+    &quot;com.blackout.joltphysics&quot;: &quot;1.0.0&quot;
+  }
+}
+</code></pre>
+<h2 id="install-from-the-unity-asset-store">Install from the Unity Asset Store</h2>
+<p>The Asset Store listing is not live yet. This section describes how it will work.</p>
+<ol>
+<li>Install the dependencies first, so the package compiles as soon as it is imported. In Window &gt; Package Manager,
+click + and choose Install package by name, then install <code>com.unity.burst</code>, <code>com.unity.collections</code> and
+<code>com.unity.mathematics</code> one at a time. Leave the version empty to get the newest one.</li>
+<li>Add Jolt Physics for Unity to your assets on the Asset Store.</li>
+<li>In Unity, open Window &gt; Package Manager, choose My Assets on the left, select Jolt Physics for Unity, click Download
+and then Import. Import every file in the list.</li>
+</ol>
+<p>The package goes to <code>Assets/Plugins/JoltPhysics</code>. The example scenes come with it in
+<code>Assets/Plugins/JoltPhysics/Samples</code>, already imported. Delete that Samples folder if you do not want them. If you keep
+any group, keep <code>Samples/Common</code> too.</p>
+<h2 id="after-installing">After installing</h2>
+<p>Open Edit &gt; Project Settings &gt; Jolt Physics once. It creates <code>Assets/Resources/JoltConfiguration.asset</code>, which holds
+gravity, the object layers, the collision matrix and the solver settings. Then continue with
+<a href="getting-started.html">Getting started</a>.</p>
+<h2 id="import-the-samples">Import the samples</h2>
+<p>The samples are the example scenes, one sample per group, plus the Common sample with the camera, the on-screen info
+and the example menu. Every group needs Common.</p>
+<ol>
+<li>Open Window &gt; Package Manager and select Jolt Physics for Unity.</li>
+<li>Open the Samples tab and click Import next to Common.</li>
+<li>Click Import next to each group you want, such as Basics or Vehicles.</li>
+</ol>
+<p>The Package Manager copies them to <code>Assets/Samples/Jolt Physics for Unity/1.0.0/</code>. To look around, open
+<code>Common/Scenes/ExampleMenu.unity</code> there and press Play. The menu lists every example scene you imported. Click one to
+open it, and press Esc in an example to come back. Jolt &gt; Examples &gt; Add Example Scenes To Build Settings puts the menu
+and the example scenes into the build settings for a player build. <a href="examples.html">Examples</a> describes every scene and
+the controls.</p>
+<p>The Asset Store copy has the samples in <code>Assets/Plugins/JoltPhysics/Samples</code> already, so open
+<code>Samples/Common/Scenes/ExampleMenu.unity</code> there.</p>
+<p>The example scenes work in the Universal Render Pipeline (URP), HDRP and the built-in render pipeline. They are saved
+with URP materials, and in a project on another pipeline the Example Pipeline Materials component on each scene's
+Example object gives every object the default material of the pipeline in use when the scene opens, keeping its
+color. A player build gets the same materials. The lighting is set up for URP, so in HDRP the objects look right but
+the sky is dark, since HDRP measures the sun in lux. The examples read input through the Input System package when it is
+installed, and through the old Input Manager otherwise.</p>
+<h2 id="update">Update</h2>
+<p>Read the <a href="https://github.com/k1lly0u/JoltPhysicsUnity/blob/main/CHANGELOG.md">changelog</a> before you update.</p>
+<ul>
+<li><strong>Git URL.</strong> Change the tag in <code>Packages/manifest.json</code>, for example to <code>#v1.1.0</code>, or add the package again from the
+Git URL with the new tag.</li>
+<li><strong>Tarball.</strong> Download the new tarball and install it from tarball as before. Delete the old file afterwards.</li>
+<li><strong>OpenUPM.</strong> Select the package in the Package Manager and click Update, or run
+<code>openupm add com.blackout.joltphysics@&lt;version&gt;</code>.</li>
+<li><strong>Asset Store.</strong> In the Package Manager, under My Assets, select the package, click Update and then Import.</li>
+</ul>
+<p>Imported samples are not updated with the package. Import them again from the Samples tab. They go to a new folder
+named after the new version, so delete the old version's folder under <code>Assets/Samples/Jolt Physics for Unity/</code>.</p>
+<h2 id="uninstall">Uninstall</h2>
+<ol>
+<li>Remove the package. For the Package Manager routes, select it in Window &gt; Package Manager and click Remove. For the
+Asset Store copy, delete <code>Assets/Plugins/JoltPhysics</code>.</li>
+<li>Delete <code>Assets/Samples/Jolt Physics for Unity</code> if you imported samples.</li>
+<li>Delete <code>Assets/Resources/JoltConfiguration.asset</code> if you no longer need the settings.</li>
+<li>Remove <code>JOLT_DOUBLE_PRECISION</code> and <code>JOLT_NATIVE_DEBUG</code> from Player Settings &gt; Scripting Define Symbols if you added
+them.</li>
+<li>If you added the OpenUPM registry only for this package, remove it in Project Settings &gt; Package Manager.</li>
+</ol>
+<p>Jolt components left on GameObjects become missing scripts, so remove them or swap them for Unity's physics components
+before you uninstall. Burst, Collections and Mathematics stay installed, since other packages often use them.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <a href="https://k1lly0u.github.io/JoltPhysicsUnityDocs/">Jolt Physics for Unity</a>. Built on <a href="https://github.com/jrouwe/JoltPhysics">Jolt Physics</a> by Jorrit Rouwe (<a href="https://github.com/jrouwe/JoltPhysics/blob/master/LICENSE">MIT</a>).
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
