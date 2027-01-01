@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PhysicsRagdoll | Jolt Physics for Unity ">
       
-      <meta name="description" content="Builds a Jolt Ragdoll from the  components in this GameObject&#39;s child hierarchy. Each part becomes its own Jolt body. At runtime you address them through the  components themselves, for example to apply forces, set velocity or query position.  There is exactly one root, the  on this GameObject, which  guarantees. A part&#39;s parent in the skeleton is the closest ancestor GameObject that also has a . GameObjects in between are skipped. A part with no part ancestor is attached to this GameObject&#39;s part with a warning.   To follow an animation, put the parts on the bones of an animated character and turn on Follow Animation. The Jolt menu Create Ragdoll From Humanoid does this for a humanoid Animator. Each frame the ragdoll reads the animated bone pose after the Animator ran and drives the bodies toward it with  or . It then writes the visual pose back as a blend between the animation and the bodies, set by . Use  to fall over and  to recover. Use the Animator&#39;s Normal update mode.  https://jrouwe.github.io/JoltPhysics/class_ragdoll.html">
+      <meta name="description" content="Builds a Jolt Ragdoll from the  components in this GameObject&#39;s child hierarchy. Each part becomes its own Jolt body. At runtime you address them through the  components themselves, for example to apply forces, set velocity or query position.  There is exactly one root, the  on this GameObject, which  guarantees. A part&#39;s parent in the skeleton is the closest ancestor GameObject that also has a . GameObjects in between are skipped. A part with no part ancestor is attached to this GameObject&#39;s part with a warning.   To follow an animation, put the parts on the bones of an animated character and turn on Follow Animation. The Jolt menu Create Ragdoll From Humanoid does this for a humanoid Animator. Each frame the ragdoll reads the animated bone pose after the Animator ran and drives the bodies toward it with  or . It then writes the visual pose back as a blend between the animation and the bodies, set by . Use  to fall over and  to recover. Use the Animator&#39;s Normal update mode.   The bones move smoothly every frame because the parts are interpolated between physics steps by default. See .  https://jrouwe.github.io/JoltPhysics/class_ragdoll.html">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -121,6 +121,10 @@ Each frame the ragdoll reads the animated bone pose after the Animator ran and d
 back as a blend between the animation and the bodies, set by <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_PhysicsBlend">PhysicsBlend</a>. Use
 <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_GoLimp_System_Single_">GoLimp(float)</a> to fall over and <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_BlendToAnimation_System_Single_Jolt_Physics_RagdollDriveMode_">BlendToAnimation(float, RagdollDriveMode)</a> to recover. Use the Animator's Normal
 update mode.
+</p>
+<p>
+The bones move smoothly every frame because the parts are interpolated between physics steps by default. See
+<a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation">interpolation</a>.
 </p>
 <p><a href="https://jrouwe.github.io/JoltPhysics/class_ragdoll.html">https://jrouwe.github.io/JoltPhysics/class_ragdoll.html</a></p>
 </div>
@@ -798,6 +802,43 @@ public class PhysicsRagdoll : NativeBehaviour&lt;Ragdoll&gt;</code></pre>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsRagdoll_interpolation_" data-uid="Jolt.Physics.PhysicsRagdoll.interpolation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsRagdoll_interpolation" data-uid="Jolt.Physics.PhysicsRagdoll.interpolation">
+    <span dir="auto">interpolation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Render interpolation for every part, like Rigidbody.interpolation. With Interpolate, which is the default,
+the bones are blended between the last two physics steps every frame and trail the simulation by up to one
+step. When the ragdoll follows an animation, parts that are moved kinematically to the animated pose show
+that pose itself, so they never lag the Animator, and motor driven parts move with the animated root.
+<a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_Teleport_UnityEngine_Vector3_UnityEngine_Quaternion_">Teleport(Vector3, Quaternion)</a>, <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_SetPose_Jolt_Physics_SkeletonPose_System_Boolean_">SetPose(SkeletonPose, bool)</a> and <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_TeleportToAnimation">TeleportToAnimation()</a> jump without blending.
+Can be changed at runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterpolation interpolation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a></dt>
     <dd></dd>
   </dl>
 
@@ -1879,7 +1920,9 @@ public void RefreshParts()</code></pre>
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Switches how the bodies follow the animation and sets the parts' motion types to match.</p>
+  <div class="markdown level1 summary"><p>Switches how the bodies follow the animation and sets the parts' motion types to match. With interpolation
+the bones ease over 0.1 s from what the old mode showed. Leaving <a class="xref" href="Jolt.Physics.RagdollDriveMode.html#Jolt_Physics_RagdollDriveMode_Simulated">Simulated</a>
+moves the bodies straight to the animated pose instead.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1904,6 +1947,43 @@ public void RefreshParts()</code></pre>
 
 
 
+  <a id="Jolt_Physics_PhysicsRagdoll_SetPose_" data-uid="Jolt.Physics.PhysicsRagdoll.SetPose*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsRagdoll_SetPose_Jolt_Physics_SkeletonPose_System_Boolean_" data-uid="Jolt.Physics.PhysicsRagdoll.SetPose(Jolt.Physics.SkeletonPose,System.Boolean)">
+    <span dir="auto">SetPose(SkeletonPose, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves every body to <code class="paramref">pose</code> at once, like Jolt's Ragdoll::SetPose. The bones jump there
+without interpolating from the old pose. Velocities are kept and sleeping bodies stay asleep. Call
+<a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_ResetWarmStart">ResetWarmStart()</a> afterwards when the pose changes a lot. Throws an InvalidOperationException
+before the ragdoll is created.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetPose(SkeletonPose pose, bool lockBodies = true)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>pose</code> <a class="xref" href="native/Jolt.Physics.SkeletonPose.html">SkeletonPose</a></dt>
+    <dd></dd>
+    <dt><code>lockBodies</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_PhysicsRagdoll_Teleport_" data-uid="Jolt.Physics.PhysicsRagdoll.Teleport*" data-overload></a>
 
   <h3 id="Jolt_Physics_PhysicsRagdoll_Teleport_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="Jolt.Physics.PhysicsRagdoll.Teleport(UnityEngine.Vector3,UnityEngine.Quaternion)">
@@ -1912,8 +1992,8 @@ public void RefreshParts()</code></pre>
   </h3>
 
   <div class="markdown level1 summary"><p>Teleports the ragdoll so the root part ends up at <code class="paramref">position</code> with <code class="paramref">rotation</code>.
-Every other part is carried rigidly along by the same delta, and the root GameObject's transform is
-updated immediately so there is no flicker before the next physics step.</p>
+Every other part is carried rigidly along by the same delta. The bones move there at once, without
+interpolating from the old pose, so there is no flicker before the next physics step.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1928,6 +2008,35 @@ updated immediately so there is no flicker before the next physics step.</p>
     <dt><code>rotation</code> <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_PhysicsRagdoll_TeleportToAnimation_" data-uid="Jolt.Physics.PhysicsRagdoll.TeleportToAnimation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_PhysicsRagdoll_TeleportToAnimation" data-uid="Jolt.Physics.PhysicsRagdoll.TeleportToAnimation">
+    <span dir="auto">TeleportToAnimation()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Moves every body straight to the animated pose at the next physics step, with zero velocity, instead of
+driving it there. Call it after moving an animation-following character far in one go, so the bodies do
+not sweep through the scene on their way. A limp ragdoll does this when it next follows the animation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void TeleportToAnimation()</code></pre>
+  </div>
+
 
 
 

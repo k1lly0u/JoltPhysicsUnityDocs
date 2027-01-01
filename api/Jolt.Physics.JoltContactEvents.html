@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class JoltContactEvents | Jolt Physics for Unity ">
       
-      <meta name="description" content="Settings and per-object C# events for the main-thread collision and trigger callbacks. After every physics step, contacts gathered on Jolt&#39;s worker threads are turned into Enter, Stay and Exit callbacks per body pair. They are sent to the scripts on the collider&#39;s GameObject and on the body&#39;s GameObject that implement  or the other handler interfaces, and to the events returned by . Like Unity, contacts removed because a body went to sleep do not cause Exit. Exit follows when the body wakes up away from the other object, or when either object is removed, disabled or destroyed.">
+      <meta name="description" content="Settings and per-object C# events for the main-thread collision and trigger callbacks. After every physics step, contacts gathered on Jolt&#39;s worker threads are turned into Enter, Stay and Exit callbacks per body pair. They are sent to the scripts on the collider&#39;s GameObject and on the body&#39;s GameObject that implement  or the other handler interfaces, and to the events returned by . Like Unity, contacts removed because a body went to sleep do not cause Exit. Exit follows when the body wakes up away from the other object, or when either object is removed, disabled or destroyed. A body that is enabled again gets Enter for what it touches, like a re-enabled Unity collider. Also like Unity, scripts that are disabled still receive the callbacks, so disabling and enabling a receiver script changes nothing.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -110,7 +110,9 @@ Exit callbacks per body pair. They are sent to the scripts on the collider's Gam
 GameObject that implement <a class="xref" href="Jolt.Physics.IJoltCollisionEnterHandler.html">IJoltCollisionEnterHandler</a> or the other handler interfaces, and to the
 events returned by <a class="xref" href="Jolt.Physics.JoltContactEvents.html#Jolt_Physics_JoltContactEvents_For_UnityEngine_GameObject_">For(GameObject)</a>.</p>
 <p>Like Unity, contacts removed because a body went to sleep do not cause Exit. Exit follows when the body
-wakes up away from the other object, or when either object is removed, disabled or destroyed.</p>
+wakes up away from the other object, or when either object is removed, disabled or destroyed. A body that is
+enabled again gets Enter for what it touches, like a re-enabled Unity collider. Also like Unity, scripts that are
+disabled still receive the callbacks, so disabling and enabling a receiver script changes nothing.</p>
 </div>
   <div class="markdown conceptual">
 <p>See <a href="../manual/events.html">Collision events</a> in the manual.</p>
@@ -176,7 +178,9 @@ wakes up away from the other object, or when either object is removed, disabled 
   </h3>
 
   <div class="markdown level1 summary"><p>Turns the main-thread callbacks on or off. The synchronous <a class="xref" href="Jolt.Physics.PhysicsSystem.html#Jolt_Physics_PhysicsSystem_OnContactAdded">OnContactAdded</a>
-family is not affected. Turning it off forgets all touching pairs without sending Exit.</p>
+family is not affected. While off nothing is sent, not even Exit for pairs that stop touching. Turning it back
+on sends Enter at the next step for every pair that still touches, then Stay as usual. A pair that is asleep
+at that point gets its Enter without contact points.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

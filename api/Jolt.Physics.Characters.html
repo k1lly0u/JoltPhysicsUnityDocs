@@ -112,6 +112,9 @@ moving, like Unity's <code>ControllerColliderHit</code>. The instance is reused,
 default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with
 <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SimpleMove_UnityEngine_Vector3_">SimpleMove(Vector3)</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_velocity">velocity</a> and <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_Jump_System_Single_System_Boolean_">Jump(float, bool)</a>. Use it for AI and NPCs. For a precise
 player controller with stair walking see <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a>.</p>
+<p>With <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on, which is the default, the Transform moves smoothly
+every frame and trails the body by up to one physics step. Like a Rigidbody, a Transform moved by script
+teleports the character at the next step.</p>
 <p>Its body has no PhysicsBody component. <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_TryGetFromBodyID_Jolt_Physics_BodyID_Jolt_Physics_Characters_PhysicsCharacterBase__">TryGetFromBodyID(BodyID, out PhysicsCharacterBase)</a> maps it back.</p>
 <p><a href="https://jrouwe.github.io/JoltPhysics/class_character.html">https://jrouwe.github.io/JoltPhysics/class_character.html</a></p>
 </dd>
@@ -152,6 +155,10 @@ call <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#
 handled the way Jolt's samples do.</p>
 <p>The Transform drives the pose between updates. Moving or rotating the Transform from script moves the
 character there before its next update, so parenting the character to a moving object works.</p>
+<p>The automatic update runs at the physics rate. With <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on,
+which is the default, it and any update made from FixedUpdate are blended into the Transform every frame, so the
+Transform trails the character by up to one step. Move and SimpleMove from Update and every teleport move the
+Transform at once.</p>
 <p>Hit objects get <code>OnJoltCollisionEnter/Stay/Exit</code>, and trigger messages when the character has no
 inner body. The character's own GameObject gets the same messages plus <code>OnJoltControllerColliderHit</code>.
 The C# events are <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactAdded">ContactAdded</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactPersisted">ContactPersisted</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactRemoved">ContactRemoved</a> and

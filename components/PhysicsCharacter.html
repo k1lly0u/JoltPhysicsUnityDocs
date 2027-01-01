@@ -98,6 +98,9 @@
 default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with
 <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SimpleMove_UnityEngine_Vector3_">SimpleMove(Vector3)</a>, <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_velocity">velocity</a> and <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_Jump_System_Single_System_Boolean_">Jump(float, bool)</a>. Use it for AI and NPCs. For a precise
 player controller with stair walking see <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a>.</p>
+<p>With <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on, which is the default, the Transform moves smoothly
+every frame and trails the body by up to one physics step. Like a Rigidbody, a Transform moved by script
+teleports the character at the next step.</p>
 <p>Its body has no PhysicsBody component. <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_TryGetFromBodyID_Jolt_Physics_BodyID_Jolt_Physics_Characters_PhysicsCharacterBase__">TryGetFromBodyID(BodyID, out PhysicsCharacterBase)</a> maps it back.</p>
 https://jrouwe.github.io/JoltPhysics/class_character.html
 <table>
@@ -193,6 +196,12 @@ https://jrouwe.github.io/JoltPhysics/class_character.html
 <td>Integer</td>
 <td>0</td>
 <td>User-defined 64-bit value carried by this character.</td>
+</tr>
+<tr>
+<td>Interpolation Mode</td>
+<td><a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a> (enum)</td>
+<td>Interpolate</td>
+<td>With None the Transform is set after every physics step. With Interpolate the Transform is blended between the last two physics steps every frame, for smooth motion at any frame rate. A virtual character moved by Move or SimpleMove from Update already moves every frame.</td>
 </tr>
 <tr>
 <td>Capsule Center</td>
@@ -334,7 +343,7 @@ https://jrouwe.github.io/JoltPhysics/class_character.html
 </tr>
 <tr>
 <td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_Position">Position</a></td>
-<td>World-space position of the character's body.</td>
+<td>World-space position of the character's body after the last physics step.</td>
 </tr>
 <tr>
 <td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_RigidCharacter">RigidCharacter</a></td>
@@ -401,7 +410,7 @@ https://jrouwe.github.io/JoltPhysics/class_character.html
 </tr>
 <tr>
 <td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SetRotation_">SetRotation</a></td>
-<td>Teleports the character to a new world-space rotation.</td>
+<td>Turns the character to a new world-space rotation.</td>
 </tr>
 <tr>
 <td><a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SetShape_">SetShape</a></td>

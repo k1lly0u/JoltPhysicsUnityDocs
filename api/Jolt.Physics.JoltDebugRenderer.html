@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class JoltDebugRenderer | Jolt Physics for Unity ">
       
-      <meta name="description" content="Bridges Jolt&#39;s  into Unity&#39;s renderer. After a physics step it resets the native debug renderer and the per-frame buffers, calls the enabled PhysicsSystem.DrawX methods, which fan out line, triangle and text callbacks into managed buffers, and uploads the buffers into two dynamic  objects, one for lines and one for triangles. The meshes are drawn by child MeshRenderers, so the overlay appears in every camera whose culling mask matches , in both the game view and the scene view. Text labels are drawn with  in  and with GUI.Label in the game view.  Jolt draws the simulated state of the last physics step. The vertices of each body with interpolation are recorded once per step, with a  marking where each body starts. Every rendered frame they are moved by the difference between the interpolated pose and the pose they were drawn at, so the outline stays on the interpolated mesh. Constraints and text labels show the simulated state.   The hot path makes no managed allocations. Callbacks append into pre-sized  instances, and the identity index buffer is cached and grown geometrically. A typical scene with a few hundred bodies and wireframes on produces about 5,000 line callbacks per step, costs about 0.5 ms and uses about 200 KB of vertex buffer space.   Requires  to be initialized. The component disables itself with a warning if the world isn&#39;t up yet. It only runs in play mode, since an edit mode preview would need Jolt to initialize outside Awake.">
+      <meta name="description" content="Bridges Jolt&#39;s  into Unity&#39;s renderer. After a physics step it clears the native debug renderer, calls the enabled draw methods and uploads the result into two dynamic  objects, one for lines and one for triangles. The native renderer runs in buffered mode. Jolt writes every line and triangle vertex into native arrays, and the meshes are filled from those arrays in one copy, with no call into managed code per line or triangle. The meshes are drawn by child MeshRenderers, so the overlay appears in every camera whose culling mask matches , in both the game view and the scene view. Text labels are drawn with  in  and with GUI.Label in the game view.  Jolt draws the simulated state of the last physics step. For each body with interpolation the native renderer records which vertices the body drew and the pose it was drawn at. Every rendered frame those vertices are moved by the difference between the interpolated pose and the drawn pose, so the outline stays on the interpolated mesh. Each constraint is drawn on its own and follows one body the same way. A vehicle follows its chassis, and a joint follows its first body that is not static. Text labels show the simulated state.   The hot path makes no managed allocations. Text labels still arrive through a callback, which is fine because Jolt draws few of them. The identity index buffer is cached and grown geometrically.   Requires  to be initialized. The component disables itself with a warning if the world isn&#39;t up yet. It only runs in play mode, since an edit mode preview would need Jolt to initialize outside Awake.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -104,24 +104,24 @@
   
   </div>
 
-  <div class="markdown summary"><p>Bridges Jolt's <a class="xref" href="native/Jolt.Physics.DebugRendererSimple.html">DebugRendererSimple</a> into Unity's renderer. After a physics step it resets the
-native debug renderer and the per-frame buffers, calls the enabled <code>PhysicsSystem.DrawX</code> methods, which
-fan out line, triangle and text callbacks into managed buffers, and uploads the buffers into two dynamic
-<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a> objects, one for lines and one for triangles.</p>
+  <div class="markdown summary"><p>Bridges Jolt's <a class="xref" href="native/Jolt.Physics.DebugRendererSimple.html">DebugRendererSimple</a> into Unity's renderer. After a physics step it clears the
+native debug renderer, calls the enabled draw methods and uploads the result into two dynamic
+<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a> objects, one for lines and one for triangles. The native renderer runs in buffered mode.
+Jolt writes every line and triangle vertex into native arrays, and the meshes are filled from those arrays
+in one copy, with no call into managed code per line or triangle.</p>
 <p>The meshes are drawn by child MeshRenderers, so the overlay appears in every camera whose culling mask
 matches <span class="xref">Jolt.Physics.JoltDebugRenderer.layer</span>, in both the game view and the scene view. Text labels are drawn with
 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Label(Vector3, string)</a> in <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/sceneview/duringscenegui">duringSceneGui</a> and with GUI.Label in the game view.</p>
 <p>
-Jolt draws the simulated state of the last physics step. The vertices of each body with interpolation are
-recorded once per step, with a <a class="xref" href="native/Jolt.Physics.BodyDrawFilter.html">BodyDrawFilter</a> marking where each body starts. Every rendered
-frame they are moved by the difference between the interpolated pose and the pose they were drawn at, so the
-outline stays on the interpolated mesh. Constraints and text labels show the simulated state.
+Jolt draws the simulated state of the last physics step. For each body with interpolation the native renderer
+records which vertices the body drew and the pose it was drawn at. Every rendered frame those vertices are
+moved by the difference between the interpolated pose and the drawn pose, so the outline stays on the
+interpolated mesh. Each constraint is drawn on its own and follows one body the same way. A vehicle follows
+its chassis, and a joint follows its first body that is not static. Text labels show the simulated state.
 </p>
 <p>
-The hot path makes no managed allocations. Callbacks append into pre-sized <span class="xref">Unity.Collections.NativeList&lt;T&gt;</span>
-instances, and the identity index buffer is cached and grown geometrically. A typical scene with a few
-hundred bodies and wireframes on produces about 5,000 line callbacks per step, costs about 0.5 ms and uses
-about 200 KB of vertex buffer space.
+The hot path makes no managed allocations. Text labels still arrive through a callback, which is fine because
+Jolt draws few of them. The identity index buffer is cached and grown geometrically.
 </p>
 <p>
 Requires <a class="xref" href="Jolt.Physics.Jolt.html">Jolt</a> to be initialized. The component disables itself with a warning if the world

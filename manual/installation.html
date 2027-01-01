@@ -136,26 +136,26 @@ repository.</p>
 <ol>
 <li>In Unity, open Window &gt; Package Manager.</li>
 <li>Click the + button at the top left and choose Install package from git URL.</li>
-<li>Enter <code>https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.0</code> and click Install.</li>
+<li>Enter <code>https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.1</code> and click Install.</li>
 </ol>
 <p>The part after <code>#</code> is the release tag. Without it you get the newest commit of the default branch, which may not be a
 release. You can also add the line to <code>Packages/manifest.json</code> yourself:</p>
 <pre><code class="lang-json">{
   &quot;dependencies&quot;: {
-    &quot;com.blackout.joltphysics&quot;: &quot;https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.0&quot;
+    &quot;com.blackout.joltphysics&quot;: &quot;https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.1&quot;
   }
 }
 </code></pre>
 <h2 id="install-from-a-tarball">Install from a tarball</h2>
 <ol>
 <li>Open the <a href="https://github.com/k1lly0u/JoltPhysicsUnity/releases">Releases page</a> and download
-<code>com.blackout.joltphysics-1.0.0.tgz</code> from the release you want.</li>
+<code>com.blackout.joltphysics-1.0.1.tgz</code> from the release you want.</li>
 <li>Put the file where it can stay. Unity reads it from that path every time the project resolves its packages.</li>
 <li>In Unity, open Window &gt; Package Manager, click + and choose Install package from tarball, then pick the file.</li>
 </ol>
 <p>To share the project with a team, keep the tarball inside the project folder and commit it. Unity writes the path to
 <code>Packages/manifest.json</code>. A relative path there is relative to the <code>Packages</code> folder, for example
-<code>&quot;com.blackout.joltphysics&quot;: &quot;file:../Tarballs/com.blackout.joltphysics-1.0.0.tgz&quot;</code>.</p>
+<code>&quot;com.blackout.joltphysics&quot;: &quot;file:../Tarballs/com.blackout.joltphysics-1.0.1.tgz&quot;</code>.</p>
 <h2 id="install-from-openupm">Install from OpenUPM</h2>
 <p><a href="https://openupm.com/">OpenUPM</a> is a public package registry. Install the package with the openupm command line tool
 or by adding the registry by hand.</p>
@@ -181,7 +181,7 @@ Install.</li>
     }
   ],
   &quot;dependencies&quot;: {
-    &quot;com.blackout.joltphysics&quot;: &quot;1.0.0&quot;
+    &quot;com.blackout.joltphysics&quot;: &quot;1.0.1&quot;
   }
 }
 </code></pre>
@@ -210,7 +210,7 @@ and the example menu. Every group needs Common.</p>
 <li>Open the Samples tab and click Import next to Common.</li>
 <li>Click Import next to each group you want, such as Basics or Vehicles.</li>
 </ol>
-<p>The Package Manager copies them to <code>Assets/Samples/Jolt Physics for Unity/1.0.0/</code>. To look around, open
+<p>The Package Manager copies them to <code>Assets/Samples/Jolt Physics for Unity/1.0.1/</code>. To look around, open
 <code>Common/Scenes/ExampleMenu.unity</code> there and press Play. The menu lists every example scene you imported. Click one to
 open it, and press Esc in an example to come back. Jolt &gt; Examples &gt; Add Example Scenes To Build Settings puts the menu
 and the example scenes into the build settings for a player build. <a href="examples.html">Examples</a> describes every scene and

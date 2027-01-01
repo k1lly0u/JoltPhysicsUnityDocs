@@ -308,6 +308,225 @@ from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.Native
 
 
 
+  <a id="Jolt_Physics_DebugRendererSimple_DrawBodies_" data-uid="Jolt.Physics.DebugRendererSimple.DrawBodies*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_DrawBodies_Jolt_Physics_PhysicsSystem_Jolt_Physics_BodyDrawSettings__System_Boolean_" data-uid="Jolt.Physics.DebugRendererSimple.DrawBodies(Jolt.Physics.PhysicsSystem,Jolt.Physics.BodyDrawSettings@,System.Boolean)">
+    <span dir="auto">DrawBodies(PhysicsSystem, in BodyDrawSettings, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the bodies of a physics system into this renderer. With recordBodyRanges on a buffered renderer also records which vertices each body that is not static drew, so the caller can move them later, for example to an interpolated pose. Pass settings = null to use Jolt's defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawBodies(PhysicsSystem system, in BodyDrawSettings settings, bool recordBodyRanges)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>system</code> <a class="xref" href="../Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+    <dt><code>settings</code> <a class="xref" href="Jolt.Physics.BodyDrawSettings.html">BodyDrawSettings</a></dt>
+    <dd></dd>
+    <dt><code>recordBodyRanges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_DrawConstraints_" data-uid="Jolt.Physics.DebugRendererSimple.DrawConstraints*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_DrawConstraints_Jolt_Physics_PhysicsSystem_System_Boolean_System_Boolean_System_Boolean_System_Boolean_" data-uid="Jolt.Physics.DebugRendererSimple.DrawConstraints(Jolt.Physics.PhysicsSystem,System.Boolean,System.Boolean,System.Boolean,System.Boolean)">
+    <span dir="auto">DrawConstraints(PhysicsSystem, bool, bool, bool, bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draw the constraints of a physics system into this renderer, one constraint at a time. drawConstraints, drawLimits and drawReferenceFrames pick what is drawn, like PhysicsSystem DrawConstraints, DrawConstraintLimits and DrawConstraintReferenceFrame. With recordBodyRanges on a buffered renderer also records a body range per constraint, for the vehicle body of a vehicle or the first body of a two body constraint that is not static, so the caller can move the drawing with that body.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void DrawConstraints(PhysicsSystem system, bool drawConstraints, bool drawLimits, bool drawReferenceFrames, bool recordBodyRanges)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>system</code> <a class="xref" href="../Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a></dt>
+    <dd></dd>
+    <dt><code>drawConstraints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>drawLimits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>drawReferenceFrames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+    <dt><code>recordBodyRanges</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_GetBodyRanges_" data-uid="Jolt.Physics.DebugRendererSimple.GetBodyRanges*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_GetBodyRanges_System_UInt32__" data-uid="Jolt.Physics.DebugRendererSimple.GetBodyRanges(System.UInt32*)">
+    <span dir="auto">GetBodyRanges(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the body ranges that JPH_DebugRendererSimple_DrawBodies and DrawConstraints recorded, in draw order. Valid until the next draw call, NextFrame or SetBuffered. Returns null with count 0 when empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DebugBodyRange* GetBodyRanges(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.DebugBodyRange.html">DebugBodyRange</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_GetLineVertices_" data-uid="Jolt.Physics.DebugRendererSimple.GetLineVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_GetLineVertices_System_UInt32__" data-uid="Jolt.Physics.DebugRendererSimple.GetLineVertices(System.UInt32*)">
+    <span dir="auto">GetLineVertices(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the line vertices of a buffered renderer, two per line. Valid until the next draw call, NextFrame or SetBuffered. Returns null with count 0 when empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DebugVertex* GetLineVertices(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.DebugVertex.html">DebugVertex</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_GetTriangleVertices_" data-uid="Jolt.Physics.DebugRendererSimple.GetTriangleVertices*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_GetTriangleVertices_System_UInt32__" data-uid="Jolt.Physics.DebugRendererSimple.GetTriangleVertices(System.UInt32*)">
+    <span dir="auto">GetTriangleVertices(uint*)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Borrowed pointer to the triangle vertices of a buffered renderer, three per triangle. Valid until the next draw call, NextFrame or SetBuffered. Returns null with count 0 when empty.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DebugVertex* GetTriangleVertices(uint* outCount)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>outCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>*</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.DebugVertex.html">DebugVertex</a>*</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_IsBuffered_" data-uid="Jolt.Physics.DebugRendererSimple.IsBuffered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_IsBuffered" data-uid="Jolt.Physics.DebugRendererSimple.IsBuffered">
+    <span dir="auto">IsBuffered()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>True when the renderer stores lines and triangles in buffers instead of calling the procs.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsBuffered()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_DebugRendererSimple_NextFrame_" data-uid="Jolt.Physics.DebugRendererSimple.NextFrame*" data-overload></a>
 
   <h3 id="Jolt_Physics_DebugRendererSimple_NextFrame" data-uid="Jolt.Physics.DebugRendererSimple.NextFrame">
@@ -315,13 +534,46 @@ from the finalizer thread, so check <a class="xref" href="../Jolt.Physics.Native
   
   </h3>
 
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Start a new frame. A buffered renderer also empties its line, triangle and body range buffers.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void NextFrame()</code></pre>
   </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_DebugRendererSimple_SetBuffered_" data-uid="Jolt.Physics.DebugRendererSimple.SetBuffered*" data-overload></a>
+
+  <h3 id="Jolt_Physics_DebugRendererSimple_SetBuffered_System_Boolean_" data-uid="Jolt.Physics.DebugRendererSimple.SetBuffered(System.Boolean)">
+    <span dir="auto">SetBuffered(bool)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Store lines and triangles in buffers that JPH_DebugRendererSimple_GetLineVertices and GetTriangleVertices return, instead of calling the DrawLine and DrawTriangle procs. Text still goes to the DrawText3D proc. Off by default.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetBuffered(bool buffered)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>buffered</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
 
 
 

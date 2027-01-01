@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PhysicsCharacter | Jolt Physics for Unity ">
       
-      <meta name="description" content="Rigid body character. It is a real dynamic Jolt body with ground detection, and its rotation is locked by default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with ,  and . Use it for AI and NPCs. For a precise player controller with stair walking see . Its body has no PhysicsBody component.  maps it back. https://jrouwe.github.io/JoltPhysics/class_character.html">
+      <meta name="description" content="Rigid body character. It is a real dynamic Jolt body with ground detection, and its rotation is locked by default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with ,  and . Use it for AI and NPCs. For a precise player controller with stair walking see . With  on, which is the default, the Transform moves smoothly every frame and trails the body by up to one physics step. Like a Rigidbody, a Transform moved by script teleports the character at the next step. Its body has no PhysicsBody component.  maps it back. https://jrouwe.github.io/JoltPhysics/class_character.html">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -108,6 +108,9 @@
 default. Physics moves it, so it pushes and is pushed like any body. Drive it by velocity with
 <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_SimpleMove_UnityEngine_Vector3_">SimpleMove(Vector3)</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_velocity">velocity</a> and <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_Jump_System_Single_System_Boolean_">Jump(float, bool)</a>. Use it for AI and NPCs. For a precise
 player controller with stair walking see <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html">PhysicsCharacterVirtual</a>.</p>
+<p>With <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on, which is the default, the Transform moves smoothly
+every frame and trails the body by up to one physics step. Like a Rigidbody, a Transform moved by script
+teleports the character at the next step.</p>
 <p>Its body has no PhysicsBody component. <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_TryGetFromBodyID_Jolt_Physics_BodyID_Jolt_Physics_Characters_PhysicsCharacterBase__">TryGetFromBodyID(BodyID, out PhysicsCharacterBase)</a> maps it back.</p>
 <p><a href="https://jrouwe.github.io/JoltPhysics/class_character.html">https://jrouwe.github.io/JoltPhysics/class_character.html</a></p>
 </div>
@@ -187,6 +190,9 @@ public class PhysicsCharacter : PhysicsCharacterBase, IBodyTransformSync</code><
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_userData">PhysicsCharacterBase.userData</a>
     </div>
     <div>
+      <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolationMode">PhysicsCharacterBase.interpolationMode</a>
+    </div>
+    <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_CharacterOrThrow">PhysicsCharacterBase.CharacterOrThrow</a>
     </div>
     <div>
@@ -215,6 +221,9 @@ public class PhysicsCharacter : PhysicsCharacterBase, IBodyTransformSync</code><
     </div>
     <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_radius">PhysicsCharacterBase.radius</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">PhysicsCharacterBase.interpolation</a>
     </div>
     <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_Up">PhysicsCharacterBase.Up</a>
@@ -924,7 +933,8 @@ public class PhysicsCharacter : PhysicsCharacterBase, IBodyTransformSync</code><
   
   </h3>
 
-  <div class="markdown level1 summary"><p>World-space position of the character's body. Falls back to the Transform position before the character exists.</p>
+  <div class="markdown level1 summary"><p>World-space position of the character's body after the last physics step. An interpolated Transform trails
+it by up to one step. Falls back to the Transform position before the character exists.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1562,6 +1572,33 @@ required setting is missing.</p>
 
 
 
+  <a id="Jolt_Physics_Characters_PhysicsCharacter_OnInterpolationChanged_" data-uid="Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_PhysicsCharacter_OnInterpolationChanged" data-uid="Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged">
+    <span dir="auto">OnInterpolationChanged()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called when <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> changes while the character exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnInterpolationChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_Characters_PhysicsCharacter_OnPostCreate_" data-uid="Jolt.Physics.Characters.PhysicsCharacter.OnPostCreate*" data-overload></a>
 
   <h3 id="Jolt_Physics_Characters_PhysicsCharacter_OnPostCreate" data-uid="Jolt.Physics.Characters.PhysicsCharacter.OnPostCreate">
@@ -1685,7 +1722,8 @@ Vector3.up, and pushes the slope limit and up direction to a running character. 
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Teleports the character to a new world-space position.</p>
+  <div class="markdown level1 summary"><p>Teleports the character to a new world-space position. The Transform jumps there at once, without
+interpolating from the old position. Setting transform.position does the same at the next physics step.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1721,7 +1759,8 @@ Vector3.up, and pushes the slope limit and up direction to a running character. 
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Teleports the character to a new world-space pose in one call.</p>
+  <div class="markdown level1 summary"><p>Teleports the character to a new world-space pose in one call. The Transform jumps there at once, without
+interpolating from the old pose.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -1759,7 +1798,8 @@ Vector3.up, and pushes the slope limit and up direction to a running character. 
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Teleports the character to a new world-space rotation.</p>
+  <div class="markdown level1 summary"><p>Turns the character to a new world-space rotation. The Transform turns at once and keeps its interpolated
+position, so it can be called every frame to face the walking direction.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

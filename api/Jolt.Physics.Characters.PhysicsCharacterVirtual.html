@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PhysicsCharacterVirtual | Jolt Physics for Unity ">
       
-      <meta name="description" content="Jolt&#39;s virtual character. A player-style controller that moves by collision checks instead of being simulated, with stair walking, slope limits, moving platforms and character-vs-character collision. Use it like Unity&#39;s CharacterController. JoltCollisionFlags flags = character.Move(velocity * Time.deltaTime); if (character.isGrounded) ... There are two ways to drive it. In Unity style you call  or , usually from Update. The character moves right away and its Transform is updated. The first call turns the automatic update off. In velocity style you leave Auto Update on, set  and call . Every fixed step the character is moved with gravity, ground velocity and jumping handled the way Jolt&#39;s samples do. The Transform drives the pose between updates. Moving or rotating the Transform from script moves the character there before its next update, so parenting the character to a moving object works. Hit objects get OnJoltCollisionEnter/Stay/Exit, and trigger messages when the character has no inner body. The character&#39;s own GameObject gets the same messages plus OnJoltControllerColliderHit. The C# events are , ,  and . The hooks ,  and  run inside the Jolt update. The raw Jolt listener is . https://jrouwe.github.io/JoltPhysics/class_character_virtual.html">
+      <meta name="description" content="Jolt&#39;s virtual character. A player-style controller that moves by collision checks instead of being simulated, with stair walking, slope limits, moving platforms and character-vs-character collision. Use it like Unity&#39;s CharacterController. JoltCollisionFlags flags = character.Move(velocity * Time.deltaTime); if (character.isGrounded) ... There are two ways to drive it. In Unity style you call  or , usually from Update. The character moves right away and its Transform is updated. The first call turns the automatic update off. In velocity style you leave Auto Update on, set  and call . Every fixed step the character is moved with gravity, ground velocity and jumping handled the way Jolt&#39;s samples do. The Transform drives the pose between updates. Moving or rotating the Transform from script moves the character there before its next update, so parenting the character to a moving object works. The automatic update runs at the physics rate. With  on, which is the default, it and any update made from FixedUpdate are blended into the Transform every frame, so the Transform trails the character by up to one step. Move and SimpleMove from Update and every teleport move the Transform at once. Hit objects get OnJoltCollisionEnter/Stay/Exit, and trigger messages when the character has no inner body. The character&#39;s own GameObject gets the same messages plus OnJoltControllerColliderHit. The C# events are , ,  and . The hooks ,  and  run inside the Jolt update. The raw Jolt listener is . https://jrouwe.github.io/JoltPhysics/class_character_virtual.html">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -116,6 +116,10 @@ call <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#
 handled the way Jolt's samples do.</p>
 <p>The Transform drives the pose between updates. Moving or rotating the Transform from script moves the
 character there before its next update, so parenting the character to a moving object works.</p>
+<p>The automatic update runs at the physics rate. With <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on,
+which is the default, it and any update made from FixedUpdate are blended into the Transform every frame, so the
+Transform trails the character by up to one step. Move and SimpleMove from Update and every teleport move the
+Transform at once.</p>
 <p>Hit objects get <code>OnJoltCollisionEnter/Stay/Exit</code>, and trigger messages when the character has no
 inner body. The character's own GameObject gets the same messages plus <code>OnJoltControllerColliderHit</code>.
 The C# events are <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactAdded">ContactAdded</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactPersisted">ContactPersisted</a>, <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactRemoved">ContactRemoved</a> and
@@ -200,6 +204,9 @@ public class PhysicsCharacterVirtual : PhysicsCharacterBase, IBodyTransformSync<
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_userData">PhysicsCharacterBase.userData</a>
     </div>
     <div>
+      <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolationMode">PhysicsCharacterBase.interpolationMode</a>
+    </div>
+    <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_CharacterOrThrow">PhysicsCharacterBase.CharacterOrThrow</a>
     </div>
     <div>
@@ -228,6 +235,9 @@ public class PhysicsCharacterVirtual : PhysicsCharacterBase, IBodyTransformSync<
     </div>
     <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_radius">PhysicsCharacterBase.radius</a>
+    </div>
+    <div>
+      <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">PhysicsCharacterBase.interpolation</a>
     </div>
     <div>
       <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_Up">PhysicsCharacterBase.Up</a>
@@ -1621,7 +1631,9 @@ height. Setting it teleports without refreshing contacts, see <a class="xref" hr
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Rotation of the character. Setting it turns the character and its Transform right away. Before the character exists it reads and writes the Transform.</p>
+  <div class="markdown level1 summary"><p>Rotation of the character. Setting it turns the character and its Transform right away. While the Transform
+is interpolated, setting it during a fixed step turns the Transform smoothly over the next update instead.
+Before the character exists it reads and writes the Transform.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -2750,6 +2762,33 @@ required setting is missing.</p>
 
 
 
+  <a id="Jolt_Physics_Characters_PhysicsCharacterVirtual_OnInterpolationChanged_" data-uid="Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_PhysicsCharacterVirtual_OnInterpolationChanged" data-uid="Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged">
+    <span dir="auto">OnInterpolationChanged()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called when <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> changes while the character exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnInterpolationChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_Characters_PhysicsCharacterVirtual_OnPostCreate_" data-uid="Jolt.Physics.Characters.PhysicsCharacterVirtual.OnPostCreate*" data-overload></a>
 
   <h3 id="Jolt_Physics_Characters_PhysicsCharacterVirtual_OnPostCreate" data-uid="Jolt.Physics.Characters.PhysicsCharacterVirtual.OnPostCreate">
@@ -3190,7 +3229,8 @@ and returns true. Otherwise leaves it and returns false. Use it to crouch and st
   <div class="markdown level1 summary"><p>Runs Jolt's character update once with the current <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_LinearVelocity">LinearVelocity</a>, without adding gravity to
 it. This is the building block of <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_Move_UnityEngine_Vector3_">Move(Vector3)</a> for custom movement code. Uses ExtendedUpdate when
 enabled. Jolt gets the character's <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_Gravity">Gravity</a>, which follows <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_Up">Up</a>
-by default.</p>
+by default. Called from FixedUpdate with interpolation on, the Transform is blended every frame. Called
+from Update, the Transform moves at once.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

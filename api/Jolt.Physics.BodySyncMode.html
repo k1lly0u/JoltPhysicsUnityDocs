@@ -127,12 +127,13 @@
     <dt id="Jolt_Physics_BodySyncMode_WriteOnly"><code>WriteOnly = 0</code></dt>
   
   <dd><p>The body's pose is written to the Transform after every step. Script moves of the Transform are not
-detected. Used for characters and ragdoll parts.</p>
+detected. Used for the parts of a ragdoll that does not follow an animation.</p>
 </dd>
     <dt id="Jolt_Physics_BodySyncMode_Dynamic"><code>Dynamic = 1</code></dt>
   
   <dd><p>The body's pose is written to the Transform after every step, and a Transform moved by script teleports
-the body. Used for dynamic bodies.</p>
+the body. A Transform that was only turned keeps the body's position. Used for dynamic bodies and rigid
+characters.</p>
 </dd>
     <dt id="Jolt_Physics_BodySyncMode_Kinematic"><code>Kinematic = 2</code></dt>
   
@@ -148,6 +149,12 @@ and implicit static colliders.</p>
   
   <dd><p>A kinematic body that does not follow its Transform. It moves by its own velocity or by MovePosition and
 MoveRotation targets, its pose is written to the Transform, and a Transform moved by script teleports it.</p>
+</dd>
+    <dt id="Jolt_Physics_BodySyncMode_External"><code>External = 5</code></dt>
+  
+  <dd><p>The sync keeps the body's previous and latest step pose, for interpolation and the debug overlay, but never
+reads or writes the Transform. The owner writes the Transform itself. Used for the parts of a ragdoll that
+follows an animation.</p>
 </dd>
   </dl>
 

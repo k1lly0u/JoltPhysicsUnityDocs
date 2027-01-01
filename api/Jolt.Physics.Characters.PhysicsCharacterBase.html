@@ -797,6 +797,40 @@ so the serialized default does not read as a magic number.</p>
 
 
 
+  <h3 id="Jolt_Physics_Characters_PhysicsCharacterBase_interpolationMode" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.interpolationMode">
+    <span dir="auto">interpolationMode</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>How the Transform follows the character between physics steps. Defaults to Interpolate, so the character
+moves smoothly every frame like a CharacterController. Read and change it through <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[SerializeField]
+[Tooltip(&quot;With None the Transform is set after every physics step. With Interpolate the Transform is blended between the last two physics steps every frame, for smooth motion at any frame rate. A virtual character moved by Move or SimpleMove from Update already moves every frame.&quot;)]
+protected BodyInterpolation interpolationMode</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
   <h3 id="Jolt_Physics_Characters_PhysicsCharacterBase_maxSlopeAngle" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.maxSlopeAngle">
     <span dir="auto">maxSlopeAngle</span>
   
@@ -1420,6 +1454,41 @@ switches the shape right away without checking for room. Use <code>CanResizeCaps
 
 
 
+  <a id="Jolt_Physics_Characters_PhysicsCharacterBase_interpolation_" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.interpolation*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_PhysicsCharacterBase_interpolation" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.interpolation">
+    <span dir="auto">interpolation</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Render interpolation, like Rigidbody.interpolation. With Interpolate, which is the default, the Transform is
+blended between the last two physics steps every frame and trails the simulation by up to one step.
+<code>Position</code> and <code>Rotation</code> read the simulated pose. Teleports and Transform moves from script jump
+there without blending. Can be changed at runtime.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public BodyInterpolation interpolation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="Jolt_Physics_Characters_PhysicsCharacterBase_isGrounded_" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.isGrounded*" data-overload></a>
 
   <h3 id="Jolt_Physics_Characters_PhysicsCharacterBase_isGrounded" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.isGrounded">
@@ -1811,6 +1880,33 @@ Standing on a slope steeper than <a class="xref" href="Jolt.Physics.Characters.P
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">protected abstract void OnCapsuleChanged()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Jolt_Physics_Characters_PhysicsCharacterBase_OnInterpolationChanged_" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged*" data-overload></a>
+
+  <h3 id="Jolt_Physics_Characters_PhysicsCharacterBase_OnInterpolationChanged" data-uid="Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged">
+    <span dir="auto">OnInterpolationChanged()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Called when <a class="xref" href="Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> changes while the character exists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract void OnInterpolationChanged()</code></pre>
   </div>
 
 

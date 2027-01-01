@@ -715,29 +715,31 @@ Exit callbacks per body pair. They are sent to the scripts on the collider's Gam
 GameObject that implement <a class="xref" href="Jolt.Physics.IJoltCollisionEnterHandler.html">IJoltCollisionEnterHandler</a> or the other handler interfaces, and to the
 events returned by <a class="xref" href="Jolt.Physics.JoltContactEvents.html#Jolt_Physics_JoltContactEvents_For_UnityEngine_GameObject_">For(GameObject)</a>.</p>
 <p>Like Unity, contacts removed because a body went to sleep do not cause Exit. Exit follows when the body
-wakes up away from the other object, or when either object is removed, disabled or destroyed.</p>
+wakes up away from the other object, or when either object is removed, disabled or destroyed. A body that is
+enabled again gets Enter for what it touches, like a re-enabled Unity collider. Also like Unity, scripts that are
+disabled still receive the callbacks, so disabling and enabling a receiver script changes nothing.</p>
 </dd>
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="Jolt.Physics.JoltDebugRenderer.html">JoltDebugRenderer</a></dt>
-      <dd><p>Bridges Jolt's <a class="xref" href="native/Jolt.Physics.DebugRendererSimple.html">DebugRendererSimple</a> into Unity's renderer. After a physics step it resets the
-native debug renderer and the per-frame buffers, calls the enabled <code>PhysicsSystem.DrawX</code> methods, which
-fan out line, triangle and text callbacks into managed buffers, and uploads the buffers into two dynamic
-<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a> objects, one for lines and one for triangles.</p>
+      <dd><p>Bridges Jolt's <a class="xref" href="native/Jolt.Physics.DebugRendererSimple.html">DebugRendererSimple</a> into Unity's renderer. After a physics step it clears the
+native debug renderer, calls the enabled draw methods and uploads the result into two dynamic
+<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/mesh">Mesh</a> objects, one for lines and one for triangles. The native renderer runs in buffered mode.
+Jolt writes every line and triangle vertex into native arrays, and the meshes are filled from those arrays
+in one copy, with no call into managed code per line or triangle.</p>
 <p>The meshes are drawn by child MeshRenderers, so the overlay appears in every camera whose culling mask
 matches <span class="xref">Jolt.Physics.JoltDebugRenderer.layer</span>, in both the game view and the scene view. Text labels are drawn with
 <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">Label(Vector3, string)</a> in <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/sceneview/duringscenegui">duringSceneGui</a> and with GUI.Label in the game view.</p>
 <p>
-Jolt draws the simulated state of the last physics step. The vertices of each body with interpolation are
-recorded once per step, with a <a class="xref" href="native/Jolt.Physics.BodyDrawFilter.html">BodyDrawFilter</a> marking where each body starts. Every rendered
-frame they are moved by the difference between the interpolated pose and the pose they were drawn at, so the
-outline stays on the interpolated mesh. Constraints and text labels show the simulated state.
+Jolt draws the simulated state of the last physics step. For each body with interpolation the native renderer
+records which vertices the body drew and the pose it was drawn at. Every rendered frame those vertices are
+moved by the difference between the interpolated pose and the drawn pose, so the outline stays on the
+interpolated mesh. Each constraint is drawn on its own and follows one body the same way. A vehicle follows
+its chassis, and a joint follows its first body that is not static. Text labels show the simulated state.
 </p>
 <p>
-The hot path makes no managed allocations. Callbacks append into pre-sized <span class="xref">Unity.Collections.NativeList&lt;T&gt;</span>
-instances, and the identity index buffer is cached and grown geometrically. A typical scene with a few
-hundred bodies and wireframes on produces about 5,000 line callbacks per step, costs about 0.5 ms and uses
-about 200 KB of vertex buffer space.
+The hot path makes no managed allocations. Text labels still arrive through a callback, which is fine because
+Jolt draws few of them. The identity index buffer is cached and grown geometrically.
 </p>
 <p>
 Requires <a class="xref" href="Jolt.Physics.Jolt.html">Jolt</a> to be initialized. The component disables itself with a warning if the world
@@ -1126,6 +1128,10 @@ back as a blend between the animation and the bodies, set by <a class="xref" hre
 <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_GoLimp_System_Single_">GoLimp(float)</a> to fall over and <a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_BlendToAnimation_System_Single_Jolt_Physics_RagdollDriveMode_">BlendToAnimation(float, RagdollDriveMode)</a> to recover. Use the Animator's Normal
 update mode.
 </p>
+<p>
+The bones move smoothly every frame because the parts are interpolated between physics steps by default. See
+<a class="xref" href="Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation">interpolation</a>.
+</p>
 <p><a href="https://jrouwe.github.io/JoltPhysics/class_ragdoll.html">https://jrouwe.github.io/JoltPhysics/class_ragdoll.html</a></p>
 </dd>
     </dl>
@@ -1237,7 +1243,8 @@ them. Those bodies are teleported, and kinematic bodies are driven toward their 
 MovePosition target with MoveKinematic. After each step, one batched native call to
 <a class="xref" href="native/Jolt.Physics.BodyInterface.html#Jolt_Physics_BodyInterface_GetPositionsAndRotations_Jolt_Physics_BodyID__Jolt_Physics_JPH_RVec3__Jolt_Physics_JPH_Quat__System_UInt32_">GetPositionsAndRotations(BodyID*, JPH_RVec3*, JPH_Quat*, uint)</a> reads the simulated poses and a parallel job writes
 them to the Transforms. Bodies with interpolation keep the previous and current step's pose and are written
-once per frame, before Update, with the pose blended by how far the frame is into the next step.
+once per frame, before Update, with the pose blended by how far the frame is into the next step. A Transform
+that a script moved is not overwritten by the blend, so the next step teleports the body there.
 </p>
 </dd>
     </dl>
@@ -2027,7 +2034,15 @@ Use it for things the layer matrix cannot express, such as stopping neighbouring
       <dd></dd>
     </dl>
     <dl class="jumplist">
+      <dt><a class="xref" href="native/Jolt.Physics.DebugBodyRange.html">DebugBodyRange</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
       <dt><a class="xref" href="native/Jolt.Physics.DebugRendererSimple_Procs.html">DebugRendererSimple_Procs</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="native/Jolt.Physics.DebugVertex.html">DebugVertex</a></dt>
       <dd></dd>
     </dl>
     <dl class="jumplist">

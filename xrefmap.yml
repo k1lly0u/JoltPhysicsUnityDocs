@@ -4863,6 +4863,12 @@ references:
   commentId: F:Jolt.Physics.BodySyncMode.Dynamic
   fullName: Jolt.Physics.BodySyncMode.Dynamic
   nameWithType: BodySyncMode.Dynamic
+- uid: Jolt.Physics.BodySyncMode.External
+  name: External
+  href: api/Jolt.Physics.BodySyncMode.html#Jolt_Physics_BodySyncMode_External
+  commentId: F:Jolt.Physics.BodySyncMode.External
+  fullName: Jolt.Physics.BodySyncMode.External
+  nameWithType: BodySyncMode.External
 - uid: Jolt.Physics.BodySyncMode.Kinematic
   name: Kinematic
   href: api/Jolt.Physics.BodySyncMode.html#Jolt_Physics_BodySyncMode_Kinematic
@@ -9884,6 +9890,19 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.Characters.PhysicsCharacter.OnEnable
   nameWithType: PhysicsCharacter.OnEnable
+- uid: Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged
+  name: OnInterpolationChanged()
+  href: api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_OnInterpolationChanged
+  commentId: M:Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged
+  fullName: Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged()
+  nameWithType: PhysicsCharacter.OnInterpolationChanged()
+- uid: Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged*
+  name: OnInterpolationChanged
+  href: api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_OnInterpolationChanged_
+  commentId: Overload:Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged
+  isSpec: "True"
+  fullName: Jolt.Physics.Characters.PhysicsCharacter.OnInterpolationChanged
+  nameWithType: PhysicsCharacter.OnInterpolationChanged
 - uid: Jolt.Physics.Characters.PhysicsCharacter.OnPostCreate
   name: OnPostCreate()
   href: api/Jolt.Physics.Characters.PhysicsCharacter.html#Jolt_Physics_Characters_PhysicsCharacter_OnPostCreate
@@ -10358,6 +10377,19 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.Characters.PhysicsCharacterBase.OnCapsuleChanged
   nameWithType: PhysicsCharacterBase.OnCapsuleChanged
+- uid: Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged
+  name: OnInterpolationChanged()
+  href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_OnInterpolationChanged
+  commentId: M:Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged
+  fullName: Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged()
+  nameWithType: PhysicsCharacterBase.OnInterpolationChanged()
+- uid: Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged*
+  name: OnInterpolationChanged
+  href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_OnInterpolationChanged_
+  commentId: Overload:Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged
+  isSpec: "True"
+  fullName: Jolt.Physics.Characters.PhysicsCharacterBase.OnInterpolationChanged
+  nameWithType: PhysicsCharacterBase.OnInterpolationChanged
 - uid: Jolt.Physics.Characters.PhysicsCharacterBase.OnValidate
   name: OnValidate()
   href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_OnValidate
@@ -10502,6 +10534,25 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.Characters.PhysicsCharacterBase.height
   nameWithType: PhysicsCharacterBase.height
+- uid: Jolt.Physics.Characters.PhysicsCharacterBase.interpolation
+  name: interpolation
+  href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation
+  commentId: P:Jolt.Physics.Characters.PhysicsCharacterBase.interpolation
+  fullName: Jolt.Physics.Characters.PhysicsCharacterBase.interpolation
+  nameWithType: PhysicsCharacterBase.interpolation
+- uid: Jolt.Physics.Characters.PhysicsCharacterBase.interpolation*
+  name: interpolation
+  href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation_
+  commentId: Overload:Jolt.Physics.Characters.PhysicsCharacterBase.interpolation
+  isSpec: "True"
+  fullName: Jolt.Physics.Characters.PhysicsCharacterBase.interpolation
+  nameWithType: PhysicsCharacterBase.interpolation
+- uid: Jolt.Physics.Characters.PhysicsCharacterBase.interpolationMode
+  name: interpolationMode
+  href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolationMode
+  commentId: F:Jolt.Physics.Characters.PhysicsCharacterBase.interpolationMode
+  fullName: Jolt.Physics.Characters.PhysicsCharacterBase.interpolationMode
+  nameWithType: PhysicsCharacterBase.interpolationMode
 - uid: Jolt.Physics.Characters.PhysicsCharacterBase.isGrounded
   name: isGrounded
   href: api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_isGrounded
@@ -11269,6 +11320,19 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnEnable
   nameWithType: PhysicsCharacterVirtual.OnEnable
+- uid: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged
+  name: OnInterpolationChanged()
+  href: api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_OnInterpolationChanged
+  commentId: M:Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged
+  fullName: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged()
+  nameWithType: PhysicsCharacterVirtual.OnInterpolationChanged()
+- uid: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged*
+  name: OnInterpolationChanged
+  href: api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_OnInterpolationChanged_
+  commentId: Overload:Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged
+  isSpec: "True"
+  fullName: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnInterpolationChanged
+  nameWithType: PhysicsCharacterVirtual.OnInterpolationChanged
 - uid: Jolt.Physics.Characters.PhysicsCharacterVirtual.OnPostCreate
   name: OnPostCreate()
   href: api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_OnPostCreate
@@ -15850,6 +15914,73 @@ references:
   fullName.vb: Jolt.Physics.CylinderShapeSettings.CType
   nameWithType: CylinderShapeSettings.implicit operator
   nameWithType.vb: CylinderShapeSettings.CType
+- uid: Jolt.Physics.DebugBodyRange
+  name: DebugBodyRange
+  href: api/native/Jolt.Physics.DebugBodyRange.html
+  commentId: T:Jolt.Physics.DebugBodyRange
+  fullName: Jolt.Physics.DebugBodyRange
+  nameWithType: DebugBodyRange
+- uid: Jolt.Physics.DebugBodyRange.#ctor(Jolt.Physics.BodyID,System.UInt32,System.UInt32,System.UInt32,System.UInt32,Unity.Mathematics.float3,Unity.Mathematics.quaternion)
+  name: DebugBodyRange(BodyID, uint, uint, uint, uint, float3, quaternion)
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange__ctor_Jolt_Physics_BodyID_System_UInt32_System_UInt32_System_UInt32_System_UInt32_Unity_Mathematics_float3_Unity_Mathematics_quaternion_
+  commentId: M:Jolt.Physics.DebugBodyRange.#ctor(Jolt.Physics.BodyID,System.UInt32,System.UInt32,System.UInt32,System.UInt32,Unity.Mathematics.float3,Unity.Mathematics.quaternion)
+  name.vb: New(BodyID, UInteger, UInteger, UInteger, UInteger, float3, quaternion)
+  fullName: Jolt.Physics.DebugBodyRange.DebugBodyRange(Jolt.Physics.BodyID, uint, uint, uint, uint, Unity.Mathematics.float3, Unity.Mathematics.quaternion)
+  fullName.vb: Jolt.Physics.DebugBodyRange.New(Jolt.Physics.BodyID, UInteger, UInteger, UInteger, UInteger, Unity.Mathematics.float3, Unity.Mathematics.quaternion)
+  nameWithType: DebugBodyRange.DebugBodyRange(BodyID, uint, uint, uint, uint, float3, quaternion)
+  nameWithType.vb: DebugBodyRange.New(BodyID, UInteger, UInteger, UInteger, UInteger, float3, quaternion)
+- uid: Jolt.Physics.DebugBodyRange.#ctor*
+  name: DebugBodyRange
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange__ctor_
+  commentId: Overload:Jolt.Physics.DebugBodyRange.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Jolt.Physics.DebugBodyRange.DebugBodyRange
+  fullName.vb: Jolt.Physics.DebugBodyRange.New
+  nameWithType: DebugBodyRange.DebugBodyRange
+  nameWithType.vb: DebugBodyRange.New
+- uid: Jolt.Physics.DebugBodyRange.BodyID
+  name: BodyID
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_BodyID
+  commentId: F:Jolt.Physics.DebugBodyRange.BodyID
+  fullName: Jolt.Physics.DebugBodyRange.BodyID
+  nameWithType: DebugBodyRange.BodyID
+- uid: Jolt.Physics.DebugBodyRange.LineEnd
+  name: LineEnd
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_LineEnd
+  commentId: F:Jolt.Physics.DebugBodyRange.LineEnd
+  fullName: Jolt.Physics.DebugBodyRange.LineEnd
+  nameWithType: DebugBodyRange.LineEnd
+- uid: Jolt.Physics.DebugBodyRange.LineStart
+  name: LineStart
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_LineStart
+  commentId: F:Jolt.Physics.DebugBodyRange.LineStart
+  fullName: Jolt.Physics.DebugBodyRange.LineStart
+  nameWithType: DebugBodyRange.LineStart
+- uid: Jolt.Physics.DebugBodyRange.Position
+  name: Position
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_Position
+  commentId: F:Jolt.Physics.DebugBodyRange.Position
+  fullName: Jolt.Physics.DebugBodyRange.Position
+  nameWithType: DebugBodyRange.Position
+- uid: Jolt.Physics.DebugBodyRange.Rotation
+  name: Rotation
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_Rotation
+  commentId: F:Jolt.Physics.DebugBodyRange.Rotation
+  fullName: Jolt.Physics.DebugBodyRange.Rotation
+  nameWithType: DebugBodyRange.Rotation
+- uid: Jolt.Physics.DebugBodyRange.TriangleEnd
+  name: TriangleEnd
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_TriangleEnd
+  commentId: F:Jolt.Physics.DebugBodyRange.TriangleEnd
+  fullName: Jolt.Physics.DebugBodyRange.TriangleEnd
+  nameWithType: DebugBodyRange.TriangleEnd
+- uid: Jolt.Physics.DebugBodyRange.TriangleStart
+  name: TriangleStart
+  href: api/native/Jolt.Physics.DebugBodyRange.html#Jolt_Physics_DebugBodyRange_TriangleStart
+  commentId: F:Jolt.Physics.DebugBodyRange.TriangleStart
+  fullName: Jolt.Physics.DebugBodyRange.TriangleStart
+  nameWithType: DebugBodyRange.TriangleStart
 - uid: Jolt.Physics.DebugRenderer
   name: DebugRenderer
   href: api/native/Jolt.Physics.DebugRenderer.html
@@ -16008,6 +16139,99 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.DebugRendererSimple.DisposeNative
   nameWithType: DebugRendererSimple.DisposeNative
+- uid: Jolt.Physics.DebugRendererSimple.DrawBodies(Jolt.Physics.PhysicsSystem,Jolt.Physics.BodyDrawSettings@,System.Boolean)
+  name: DrawBodies(PhysicsSystem, in BodyDrawSettings, bool)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_DrawBodies_Jolt_Physics_PhysicsSystem_Jolt_Physics_BodyDrawSettings__System_Boolean_
+  commentId: M:Jolt.Physics.DebugRendererSimple.DrawBodies(Jolt.Physics.PhysicsSystem,Jolt.Physics.BodyDrawSettings@,System.Boolean)
+  name.vb: DrawBodies(PhysicsSystem, BodyDrawSettings, Boolean)
+  fullName: Jolt.Physics.DebugRendererSimple.DrawBodies(Jolt.Physics.PhysicsSystem, in Jolt.Physics.BodyDrawSettings, bool)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.DrawBodies(Jolt.Physics.PhysicsSystem, Jolt.Physics.BodyDrawSettings, Boolean)
+  nameWithType: DebugRendererSimple.DrawBodies(PhysicsSystem, in BodyDrawSettings, bool)
+  nameWithType.vb: DebugRendererSimple.DrawBodies(PhysicsSystem, BodyDrawSettings, Boolean)
+- uid: Jolt.Physics.DebugRendererSimple.DrawBodies*
+  name: DrawBodies
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_DrawBodies_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.DrawBodies
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.DrawBodies
+  nameWithType: DebugRendererSimple.DrawBodies
+- uid: Jolt.Physics.DebugRendererSimple.DrawConstraints(Jolt.Physics.PhysicsSystem,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+  name: DrawConstraints(PhysicsSystem, bool, bool, bool, bool)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_DrawConstraints_Jolt_Physics_PhysicsSystem_System_Boolean_System_Boolean_System_Boolean_System_Boolean_
+  commentId: M:Jolt.Physics.DebugRendererSimple.DrawConstraints(Jolt.Physics.PhysicsSystem,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+  name.vb: DrawConstraints(PhysicsSystem, Boolean, Boolean, Boolean, Boolean)
+  fullName: Jolt.Physics.DebugRendererSimple.DrawConstraints(Jolt.Physics.PhysicsSystem, bool, bool, bool, bool)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.DrawConstraints(Jolt.Physics.PhysicsSystem, Boolean, Boolean, Boolean, Boolean)
+  nameWithType: DebugRendererSimple.DrawConstraints(PhysicsSystem, bool, bool, bool, bool)
+  nameWithType.vb: DebugRendererSimple.DrawConstraints(PhysicsSystem, Boolean, Boolean, Boolean, Boolean)
+- uid: Jolt.Physics.DebugRendererSimple.DrawConstraints*
+  name: DrawConstraints
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_DrawConstraints_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.DrawConstraints
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.DrawConstraints
+  nameWithType: DebugRendererSimple.DrawConstraints
+- uid: Jolt.Physics.DebugRendererSimple.GetBodyRanges(System.UInt32*)
+  name: GetBodyRanges(uint*)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetBodyRanges_System_UInt32__
+  commentId: M:Jolt.Physics.DebugRendererSimple.GetBodyRanges(System.UInt32*)
+  name.vb: GetBodyRanges(UInteger*)
+  fullName: Jolt.Physics.DebugRendererSimple.GetBodyRanges(uint*)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.GetBodyRanges(UInteger*)
+  nameWithType: DebugRendererSimple.GetBodyRanges(uint*)
+  nameWithType.vb: DebugRendererSimple.GetBodyRanges(UInteger*)
+- uid: Jolt.Physics.DebugRendererSimple.GetBodyRanges*
+  name: GetBodyRanges
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetBodyRanges_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.GetBodyRanges
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.GetBodyRanges
+  nameWithType: DebugRendererSimple.GetBodyRanges
+- uid: Jolt.Physics.DebugRendererSimple.GetLineVertices(System.UInt32*)
+  name: GetLineVertices(uint*)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetLineVertices_System_UInt32__
+  commentId: M:Jolt.Physics.DebugRendererSimple.GetLineVertices(System.UInt32*)
+  name.vb: GetLineVertices(UInteger*)
+  fullName: Jolt.Physics.DebugRendererSimple.GetLineVertices(uint*)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.GetLineVertices(UInteger*)
+  nameWithType: DebugRendererSimple.GetLineVertices(uint*)
+  nameWithType.vb: DebugRendererSimple.GetLineVertices(UInteger*)
+- uid: Jolt.Physics.DebugRendererSimple.GetLineVertices*
+  name: GetLineVertices
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetLineVertices_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.GetLineVertices
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.GetLineVertices
+  nameWithType: DebugRendererSimple.GetLineVertices
+- uid: Jolt.Physics.DebugRendererSimple.GetTriangleVertices(System.UInt32*)
+  name: GetTriangleVertices(uint*)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetTriangleVertices_System_UInt32__
+  commentId: M:Jolt.Physics.DebugRendererSimple.GetTriangleVertices(System.UInt32*)
+  name.vb: GetTriangleVertices(UInteger*)
+  fullName: Jolt.Physics.DebugRendererSimple.GetTriangleVertices(uint*)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.GetTriangleVertices(UInteger*)
+  nameWithType: DebugRendererSimple.GetTriangleVertices(uint*)
+  nameWithType.vb: DebugRendererSimple.GetTriangleVertices(UInteger*)
+- uid: Jolt.Physics.DebugRendererSimple.GetTriangleVertices*
+  name: GetTriangleVertices
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_GetTriangleVertices_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.GetTriangleVertices
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.GetTriangleVertices
+  nameWithType: DebugRendererSimple.GetTriangleVertices
+- uid: Jolt.Physics.DebugRendererSimple.IsBuffered
+  name: IsBuffered()
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_IsBuffered
+  commentId: M:Jolt.Physics.DebugRendererSimple.IsBuffered
+  fullName: Jolt.Physics.DebugRendererSimple.IsBuffered()
+  nameWithType: DebugRendererSimple.IsBuffered()
+- uid: Jolt.Physics.DebugRendererSimple.IsBuffered*
+  name: IsBuffered
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_IsBuffered_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.IsBuffered
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.IsBuffered
+  nameWithType: DebugRendererSimple.IsBuffered
 - uid: Jolt.Physics.DebugRendererSimple.NextFrame
   name: NextFrame()
   href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_NextFrame
@@ -16021,6 +16245,22 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.DebugRendererSimple.NextFrame
   nameWithType: DebugRendererSimple.NextFrame
+- uid: Jolt.Physics.DebugRendererSimple.SetBuffered(System.Boolean)
+  name: SetBuffered(bool)
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_SetBuffered_System_Boolean_
+  commentId: M:Jolt.Physics.DebugRendererSimple.SetBuffered(System.Boolean)
+  name.vb: SetBuffered(Boolean)
+  fullName: Jolt.Physics.DebugRendererSimple.SetBuffered(bool)
+  fullName.vb: Jolt.Physics.DebugRendererSimple.SetBuffered(Boolean)
+  nameWithType: DebugRendererSimple.SetBuffered(bool)
+  nameWithType.vb: DebugRendererSimple.SetBuffered(Boolean)
+- uid: Jolt.Physics.DebugRendererSimple.SetBuffered*
+  name: SetBuffered
+  href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_SetBuffered_
+  commentId: Overload:Jolt.Physics.DebugRendererSimple.SetBuffered
+  isSpec: "True"
+  fullName: Jolt.Physics.DebugRendererSimple.SetBuffered
+  nameWithType: DebugRendererSimple.SetBuffered
 - uid: Jolt.Physics.DebugRendererSimple.SetCameraPos(Unity.Mathematics.float4@)
   name: SetCameraPos(in float4)
   href: api/native/Jolt.Physics.DebugRendererSimple.html#Jolt_Physics_DebugRendererSimple_SetCameraPos_Unity_Mathematics_float4__
@@ -16194,6 +16434,43 @@ references:
   commentId: T:Jolt.Physics.DebugRendererSimple_Procs
   fullName: Jolt.Physics.DebugRendererSimple_Procs
   nameWithType: DebugRendererSimple_Procs
+- uid: Jolt.Physics.DebugVertex
+  name: DebugVertex
+  href: api/native/Jolt.Physics.DebugVertex.html
+  commentId: T:Jolt.Physics.DebugVertex
+  fullName: Jolt.Physics.DebugVertex
+  nameWithType: DebugVertex
+- uid: Jolt.Physics.DebugVertex.#ctor(Unity.Mathematics.float3,UnityEngine.Color32)
+  name: DebugVertex(float3, Color32)
+  href: api/native/Jolt.Physics.DebugVertex.html#Jolt_Physics_DebugVertex__ctor_Unity_Mathematics_float3_UnityEngine_Color32_
+  commentId: M:Jolt.Physics.DebugVertex.#ctor(Unity.Mathematics.float3,UnityEngine.Color32)
+  name.vb: New(float3, Color32)
+  fullName: Jolt.Physics.DebugVertex.DebugVertex(Unity.Mathematics.float3, UnityEngine.Color32)
+  fullName.vb: Jolt.Physics.DebugVertex.New(Unity.Mathematics.float3, UnityEngine.Color32)
+  nameWithType: DebugVertex.DebugVertex(float3, Color32)
+  nameWithType.vb: DebugVertex.New(float3, Color32)
+- uid: Jolt.Physics.DebugVertex.#ctor*
+  name: DebugVertex
+  href: api/native/Jolt.Physics.DebugVertex.html#Jolt_Physics_DebugVertex__ctor_
+  commentId: Overload:Jolt.Physics.DebugVertex.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: Jolt.Physics.DebugVertex.DebugVertex
+  fullName.vb: Jolt.Physics.DebugVertex.New
+  nameWithType: DebugVertex.DebugVertex
+  nameWithType.vb: DebugVertex.New
+- uid: Jolt.Physics.DebugVertex.Color
+  name: Color
+  href: api/native/Jolt.Physics.DebugVertex.html#Jolt_Physics_DebugVertex_Color
+  commentId: F:Jolt.Physics.DebugVertex.Color
+  fullName: Jolt.Physics.DebugVertex.Color
+  nameWithType: DebugVertex.Color
+- uid: Jolt.Physics.DebugVertex.Position
+  name: Position
+  href: api/native/Jolt.Physics.DebugVertex.html#Jolt_Physics_DebugVertex_Position
+  commentId: F:Jolt.Physics.DebugVertex.Position
+  fullName: Jolt.Physics.DebugVertex.Position
+  nameWithType: DebugVertex.Position
 - uid: Jolt.Physics.DecoratedShape
   name: DecoratedShape
   href: api/native/Jolt.Physics.DecoratedShape.html
@@ -17732,6 +18009,12 @@ references:
   commentId: F:Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.includeHands
   fullName: Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.includeHands
   nameWithType: PhysicsRagdollBuilder.Options.includeHands
+- uid: Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.interpolation
+  name: interpolation
+  href: api/Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.html#Jolt_Physics_Editor_PhysicsRagdollBuilder_Options_interpolation
+  commentId: F:Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.interpolation
+  fullName: Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.interpolation
+  nameWithType: PhysicsRagdollBuilder.Options.interpolation
 - uid: Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.objectLayer
   name: objectLayer
   href: api/Jolt.Physics.Editor.PhysicsRagdollBuilder.Options.html#Jolt_Physics_Editor_PhysicsRagdollBuilder_Options_objectLayer
@@ -37438,6 +37721,22 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.PhysicsRagdoll.SetDriveMode
   nameWithType: PhysicsRagdoll.SetDriveMode
+- uid: Jolt.Physics.PhysicsRagdoll.SetPose(Jolt.Physics.SkeletonPose,System.Boolean)
+  name: SetPose(SkeletonPose, bool)
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_SetPose_Jolt_Physics_SkeletonPose_System_Boolean_
+  commentId: M:Jolt.Physics.PhysicsRagdoll.SetPose(Jolt.Physics.SkeletonPose,System.Boolean)
+  name.vb: SetPose(SkeletonPose, Boolean)
+  fullName: Jolt.Physics.PhysicsRagdoll.SetPose(Jolt.Physics.SkeletonPose, bool)
+  fullName.vb: Jolt.Physics.PhysicsRagdoll.SetPose(Jolt.Physics.SkeletonPose, Boolean)
+  nameWithType: PhysicsRagdoll.SetPose(SkeletonPose, bool)
+  nameWithType.vb: PhysicsRagdoll.SetPose(SkeletonPose, Boolean)
+- uid: Jolt.Physics.PhysicsRagdoll.SetPose*
+  name: SetPose
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_SetPose_
+  commentId: Overload:Jolt.Physics.PhysicsRagdoll.SetPose
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsRagdoll.SetPose
+  nameWithType: PhysicsRagdoll.SetPose
 - uid: Jolt.Physics.PhysicsRagdoll.Settings
   name: Settings
   href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_Settings
@@ -37477,6 +37776,32 @@ references:
   isSpec: "True"
   fullName: Jolt.Physics.PhysicsRagdoll.Teleport
   nameWithType: PhysicsRagdoll.Teleport
+- uid: Jolt.Physics.PhysicsRagdoll.TeleportToAnimation
+  name: TeleportToAnimation()
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_TeleportToAnimation
+  commentId: M:Jolt.Physics.PhysicsRagdoll.TeleportToAnimation
+  fullName: Jolt.Physics.PhysicsRagdoll.TeleportToAnimation()
+  nameWithType: PhysicsRagdoll.TeleportToAnimation()
+- uid: Jolt.Physics.PhysicsRagdoll.TeleportToAnimation*
+  name: TeleportToAnimation
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_TeleportToAnimation_
+  commentId: Overload:Jolt.Physics.PhysicsRagdoll.TeleportToAnimation
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsRagdoll.TeleportToAnimation
+  nameWithType: PhysicsRagdoll.TeleportToAnimation
+- uid: Jolt.Physics.PhysicsRagdoll.interpolation
+  name: interpolation
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation
+  commentId: P:Jolt.Physics.PhysicsRagdoll.interpolation
+  fullName: Jolt.Physics.PhysicsRagdoll.interpolation
+  nameWithType: PhysicsRagdoll.interpolation
+- uid: Jolt.Physics.PhysicsRagdoll.interpolation*
+  name: interpolation
+  href: api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation_
+  commentId: Overload:Jolt.Physics.PhysicsRagdoll.interpolation
+  isSpec: "True"
+  fullName: Jolt.Physics.PhysicsRagdoll.interpolation
+  nameWithType: PhysicsRagdoll.interpolation
 - uid: Jolt.Physics.PhysicsRagdollPart
   name: PhysicsRagdollPart
   href: api/Jolt.Physics.PhysicsRagdollPart.html

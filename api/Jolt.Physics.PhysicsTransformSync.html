@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class PhysicsTransformSync | Jolt Physics for Unity ">
       
-      <meta name="description" content="Keeps Jolt bodies and their Unity Transforms in step.  Before each physics step, a read-only  reads every registered Transform and flags the ones that a script, an Animator or a parent moved since the sync last wrote or saw them. Those bodies are teleported, and kinematic bodies are driven toward their Transform or their MovePosition target with MoveKinematic. After each step, one batched native call to  reads the simulated poses and a parallel job writes them to the Transforms. Bodies with interpolation keep the previous and current step&#39;s pose and are written once per frame, before Update, with the pose blended by how far the frame is into the next step.">
+      <meta name="description" content="Keeps Jolt bodies and their Unity Transforms in step.  Before each physics step, a read-only  reads every registered Transform and flags the ones that a script, an Animator or a parent moved since the sync last wrote or saw them. Those bodies are teleported, and kinematic bodies are driven toward their Transform or their MovePosition target with MoveKinematic. After each step, one batched native call to  reads the simulated poses and a parallel job writes them to the Transforms. Bodies with interpolation keep the previous and current step&#39;s pose and are written once per frame, before Update, with the pose blended by how far the frame is into the next step. A Transform that a script moved is not overwritten by the blend, so the next step teleports the body there.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -112,7 +112,8 @@ them. Those bodies are teleported, and kinematic bodies are driven toward their 
 MovePosition target with MoveKinematic. After each step, one batched native call to
 <a class="xref" href="native/Jolt.Physics.BodyInterface.html#Jolt_Physics_BodyInterface_GetPositionsAndRotations_Jolt_Physics_BodyID__Jolt_Physics_JPH_RVec3__Jolt_Physics_JPH_Quat__System_UInt32_">GetPositionsAndRotations(BodyID*, JPH_RVec3*, JPH_Quat*, uint)</a> reads the simulated poses and a parallel job writes
 them to the Transforms. Bodies with interpolation keep the previous and current step's pose and are written
-once per frame, before Update, with the pose blended by how far the frame is into the next step.
+once per frame, before Update, with the pose blended by how far the frame is into the next step. A Transform
+that a script moved is not overwritten by the blend, so the next step teleports the body there.
 </p>
 </div>
   <div class="markdown conceptual"></div>

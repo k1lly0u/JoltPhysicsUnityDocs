@@ -106,6 +106,10 @@ call <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtua
 handled the way Jolt's samples do.</p>
 <p>The Transform drives the pose between updates. Moving or rotating the Transform from script moves the
 character there before its next update, so parenting the character to a moving object works.</p>
+<p>The automatic update runs at the physics rate. With <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterBase.html#Jolt_Physics_Characters_PhysicsCharacterBase_interpolation">interpolation</a> on,
+which is the default, it and any update made from FixedUpdate are blended into the Transform every frame, so the
+Transform trails the character by up to one step. Move and SimpleMove from Update and every teleport move the
+Transform at once.</p>
 <p>Hit objects get <code>OnJoltCollisionEnter/Stay/Exit</code>, and trigger messages when the character has no
 inner body. The character's own GameObject gets the same messages plus <code>OnJoltControllerColliderHit</code>.
 The C# events are <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactAdded">ContactAdded</a>, <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactPersisted">ContactPersisted</a>, <a class="xref" href="../api/Jolt.Physics.Characters.PhysicsCharacterVirtual.html#Jolt_Physics_Characters_PhysicsCharacterVirtual_ContactRemoved">ContactRemoved</a> and
@@ -210,6 +214,12 @@ https://jrouwe.github.io/JoltPhysics/class_character_virtual.html
 <td>Integer</td>
 <td>0</td>
 <td>User-defined 64-bit value carried by this character.</td>
+</tr>
+<tr>
+<td>Interpolation Mode</td>
+<td><a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a> (enum)</td>
+<td>Interpolate</td>
+<td>With None the Transform is set after every physics step. With Interpolate the Transform is blended between the last two physics steps every frame, for smooth motion at any frame rate. A virtual character moved by Move or SimpleMove from Update already moves every frame.</td>
 </tr>
 <tr>
 <td>Shape Offset</td>

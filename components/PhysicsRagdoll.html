@@ -112,6 +112,10 @@ back as a blend between the animation and the bodies, set by <a class="xref" hre
 <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_GoLimp_System_Single_">GoLimp(float)</a> to fall over and <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_BlendToAnimation_System_Single_Jolt_Physics_RagdollDriveMode_">BlendToAnimation(float, RagdollDriveMode)</a> to recover. Use the Animator's Normal
 update mode.
 </p>
+<p>
+The bones move smoothly every frame because the parts are interpolated between physics steps by default. See
+<a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation">interpolation</a>.
+</p>
 https://jrouwe.github.io/JoltPhysics/class_ragdoll.html
 <table>
 <thead>
@@ -175,6 +179,25 @@ https://jrouwe.github.io/JoltPhysics/class_ragdoll.html
 <td>Integer</td>
 <td>0</td>
 <td>User-defined 64-bit value carried by this ragdoll for game-side bookkeeping.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interpolation">Interpolation</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpolation Mode</td>
+<td><a class="xref" href="../api/Jolt.Physics.BodyInterpolation.html">BodyInterpolation</a> (enum)</td>
+<td>Interpolate</td>
+<td>With None the bones are set to the bodies after every physics step. With Interpolate they are blended between the last two physics steps every frame, for smooth motion at any frame rate. Parts that are moved kinematically to an animated pose show that pose itself, so they never lag the Animator.</td>
 </tr>
 </tbody>
 </table>
@@ -325,6 +348,10 @@ https://jrouwe.github.io/JoltPhysics/class_ragdoll.html
 <td>True once the native ragdoll exists.</td>
 </tr>
 <tr>
+<td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_interpolation">interpolation</a></td>
+<td>Render interpolation for every part, like Rigidbody.interpolation.</td>
+</tr>
+<tr>
 <td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_IsBlending">IsBlending</a></td>
 <td>True while <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_BlendTo_System_Single_System_Single_">BlendTo(float, float)</a> is animating <a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_PhysicsBlend">PhysicsBlend</a>.</td>
 </tr>
@@ -440,8 +467,16 @@ https://jrouwe.github.io/JoltPhysics/class_ragdoll.html
 <td>Switches how the bodies follow the animation and sets the parts' motion types to match.</td>
 </tr>
 <tr>
+<td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_SetPose_">SetPose</a></td>
+<td>Moves every body to <code class="paramref">pose</code> at once, like Jolt's Ragdoll::SetPose.</td>
+</tr>
+<tr>
 <td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_Teleport_">Teleport</a></td>
 <td>Teleports the ragdoll so the root part ends up at <code class="paramref">position</code> with <code class="paramref">rotation</code>.</td>
+</tr>
+<tr>
+<td><a class="xref" href="../api/Jolt.Physics.PhysicsRagdoll.html#Jolt_Physics_PhysicsRagdoll_TeleportToAnimation_">TeleportToAnimation</a></td>
+<td>Moves every body straight to the animated pose at the next physics step, with zero velocity, instead of driving it there.</td>
 </tr>
 </tbody>
 </table>

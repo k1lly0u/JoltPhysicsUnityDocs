@@ -167,6 +167,49 @@ same calls as the messages.</p>
 <pre><code class="lang-csharp">JoltContactEvents.For(door).TriggerEnter += other =&gt; Debug.Log(&quot;Door sensor entered&quot;);
 </code></pre>
 <p><code>JoltContactEvents.Enabled</code> turns the main thread callbacks off for the whole world when you do not use them.</p>
+<h2 id="which-callback-route-to-use">Which callback route to use</h2>
+<p>Message methods, handler interfaces and C# events all cost about the same, so use the one that reads best. Message
+methods are not sent with <code>SendMessage</code>. The package finds them once per script type and binds them to a delegate, so
+each call is a plain delegate call.</p>
+<p>Measured on Windows x64 with Unity 6000.3, 500 resting boxes that never sleep, each with one <code>OnJoltCollisionStay</code>
+receiver. The time is the whole main thread dispatch per step divided by the 500 callbacks.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>IL2CPP release, ns per callback</th>
+<th>Mono in the Editor, ns per callback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C# event from <code>JoltContactEvents.For</code></td>
+<td>60</td>
+<td>170</td>
+</tr>
+<tr>
+<td>Message method</td>
+<td>68</td>
+<td>175</td>
+</tr>
+<tr>
+<td>Handler interface</td>
+<td>68</td>
+<td>178</td>
+</tr>
+<tr>
+<td>Unity <code>OnCollisionStay</code> with PhysX, for comparison</td>
+<td>505</td>
+<td>690</td>
+</tr>
+</tbody>
+</table>
+<p>The route itself adds only 4 to 9 ns in IL2CPP. For comparison, <code>GameObject.SendMessage</code> takes about 85 ns per call
+on its own, and a direct virtual call about 2 ns. The rest is the fixed work per touching pair, such as matching the
+contact to its pair and filling the <code>JoltCollision</code>. Delivering callbacks allocates no memory. Pairs whose objects have
+no receivers cost almost nothing, and resting contacts are only gathered for objects that have a Stay receiver, so
+leave out <code>OnJoltCollisionStay</code> and <code>OnJoltTriggerStay</code> when you do not need them. Contact points are copied only when
+you read them, so a callback that just counts hits skips that work.</p>
 <h2 id="contact-events-during-the-step">Contact events during the step</h2>
 <p>The running <a class="xref" href="../api/Jolt.Physics.PhysicsSystem.html">PhysicsSystem</a>, which JoltPhysics.PhysicsSystem returns, has Jolt's contact listener as
 C# events. They run on a worker thread
