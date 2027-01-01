@@ -119,7 +119,7 @@ the inspector hides them for wheeled vehicles.</li>
 <ul>
 <li><code>PhysicsRagdoll</code> on the root and a <code>PhysicsRagdollPart</code> with a shape on each bone; each part becomes its own
 body. A part's parent is the nearest ancestor with a part.</li>
-<li>Jolt &gt; Ragdoll &gt; Create Ragdoll From Humanoid (also under GameObject &gt; Jolt) builds the parts for a humanoid
+<li>Tools &gt; Jolt &gt; Ragdoll &gt; Create Ragdoll From Humanoid (also under GameObject &gt; Jolt) builds the parts for a humanoid
 Animator: capsule limbs, box pelvis and chest, sphere head, swing-twist joints with human limits.</li>
 <li>Follow Animation drives the bodies toward the animated pose (Kinematic or Motors) and blends the visual pose
 between animation and physics. <code>GoLimp()</code> falls over, <code>BlendToAnimation()</code> recovers. Use the Animator's Normal
@@ -137,7 +137,7 @@ throws back what lands on it.</li>
 <li>Pin vertices by vertex color alpha, boxes or indices; a Pin Anchor makes the pinned vertices follow a Transform.
 With a Skin Source (an animated SkinnedMeshRenderer) each vertex stays within Skin Max Distance of the skinned pose.</li>
 <li>Contacts with rigid bodies are sent as the usual <code>OnJolt...</code> messages and the <code>ContactsUpdated</code> event.</li>
-<li>Jolt &gt; Soft Body Primitives creates a plane, box, sphere, cylinder, torus, pinned cloth or pressure balloon.</li>
+<li>Tools &gt; Jolt &gt; Soft Body Primitives creates a plane, box, sphere, cylinder, torus, pinned cloth or pressure balloon.</li>
 </ul>
 <h2 id="hair">Hair</h2>
 <ul>
